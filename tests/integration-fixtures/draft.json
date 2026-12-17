@@ -1,0 +1,68 @@
+{
+  "name": "真实SSD内部运行验证",
+  "notes": "",
+  "workflow": "catalog-testing-v1",
+  "executionMode": "dataset",
+  "executionPurpose": "engineering-validation",
+  "model": "601bfdad-b4df-48aa-9fff-e0c862e5699d",
+  "adapter": "4a79541c-f184-4114-bf84-73e56ceb42f2",
+  "selected": [
+    "TC-ACC-02"
+  ],
+  "caseConfigs": {
+    "TC-ACC-02": {
+      "fields": {
+        "iou_threshold": 0.5
+      },
+      "overrides": {},
+      "selectedMetrics": [
+        "precision",
+        "recall",
+        "ap50"
+      ],
+      "thresholds": {},
+      "decisionMode": "result-only",
+      "ruleRef": null,
+      "metricVersion": "v3-metrics-20261117",
+      "templateVersion": "detection2d-accuracy-v1",
+      "levels": [],
+      "note": ""
+    }
+  },
+  "dataset": {
+    "id": "545f68aa-7aa3-4ba9-b2f3-eb3504ddf250",
+    "split": "all",
+    "scope": "all",
+    "start": null,
+    "end": null,
+    "excludeReason": "",
+    "mapping": {
+      "bus": "bus",
+      "car": "car",
+      "pedestrian": "pedestrian",
+      "truck": "truck"
+    },
+    "mappingConfirmed": true,
+    "specialHandling": {},
+    "additionalClassMappings": {},
+    "baseline": "new",
+    "baselineRun": null
+  },
+  "simulation": null,
+  "ood": null,
+  "repeat": 1,
+  "seed": 0,
+  "step": 3,
+  "draftId": "b1751412-53ac-4a02-a127-bf878f7a6276",
+  "project": "e8751159-f643-49c4-b68a-b77e6dcd2ce1",
+  "taskId": "d5b9af7d-9ea5-4da4-ab57-36dfdc5c2297",
+  "revision": 7,
+  "status": "draft",
+  "owner": "integration-owner",
+  "selectedVersionIds": {
+    "TC-ACC-02": "583ea5c6-f21c-4d1b-ac82-00f7e7a6039a"
+  },
+  "preflight": null,
+  "createdAt": "2026-11-17T03:03:00.451602+00:00",
+  "updatedAt": "2026-11-17T03:10:36.317156+00:00"
+}

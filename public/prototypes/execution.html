@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-business-page data-ui-version="project-20261008-3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>规衡 AI · 统一测试执行</title>
+  <link rel="stylesheet" href="assets/03-execution/prototype.css?v=project-20261008-3">
+  <script data-page-src="assets/shared/demo-projects.js?v=demo-projects-20261020-v1"></script><script data-page-src="assets/shared/project-gallery-data.js?v=project-gallery-20261105-1"></script><script data-page-src="assets/shared/project-sidebar.js?v=project-info-20261022-26"></script><script data-page-src="assets/07-projects/projects-store.js?v=nav-speed-20261124-1"></script><script data-page-src="assets/05-tasks/task-store.js?v=run-history-20261104-1"></script>
+  <script data-page-src="assets/09-knowledge/knowledge-store.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/09-knowledge/knowledge-drawer.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/03-execution/case-procedure.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/03-execution/case-examples.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/03-execution/simulation-media.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/03-execution/case-execution.js?v=project-sidebar-20261021-6"></script>
+  <script data-page-src="assets/05-tasks/project-overview.js?v=project-gallery-20261105-1"></script><script data-page-src="assets/08-reports/report-store.js?v=result-reports-20261105-1"></script>
+  <script data-page-src="assets/03-execution/stage-details.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/04-configuration/project-context.js?v=v3-align-20261201-1"></script><script data-page-src="assets/04-configuration/configuration-run.js?v=v3-align-20261201-1"></script>
+  <script data-page-src="assets/03-execution/prototype.js?v=project-20261008-3"></script>
+<link rel="stylesheet" href="assets/07-projects/projects.css?v=project-20261008-3"><link rel="stylesheet" href="assets/shared/bright-theme.css?v=project-20261008-3"><link rel="stylesheet" href="assets/03-execution/stage-details.css?v=project-20261008-3"><link rel="stylesheet" href="assets/03-execution/case-execution.css?v=project-20261008-3"><link rel="stylesheet" href="assets/09-knowledge/knowledge.css?v=project-20261008-3"><link rel="stylesheet" href="assets/03-execution/simulation-media.css?v=project-20261008-3">
+<link rel="stylesheet" href="assets/shared/navigation-glass.css?v=brand-cam-20261130-1">
+<link rel="stylesheet" href="assets/shared/typography.css?v=project-20261008-3">
+<script data-page-src="assets/shared/liquid-glass.js?v=project-20261008-3"></script>
+<script data-page-src="assets/shared/navigation-glass.js?v=brand-cam-20261130-1"></script>
+<link rel="stylesheet" href="assets/shared/interaction-detail.css?v=model-summary-20261020-2"><link rel="stylesheet" href="assets/shared/project-sidebar.css?v=case-actions-20261021-15"><script defer src="assets/shared/load-page.js?v=nav-speed-20261124-1"></script></head>
+<body>
+  <a class="skip-link" href="#main">跳到测试执行内容</a>
+  <header class="app-header title-spec-header">
+    <div class="brand"><img class="title-spec-brand" src="assets/shared/title-bar/brand.png?v=brand-cam-20261130-1" width="120" height="30" alt="规衡AI"></div>
+    <nav class="global-nav liquid-glass-nav" aria-label="全局导航">
+      <button type="button" data-nav="首页"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/home-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/home-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">首页</span></button>
+      <button type="button" data-nav="工作台" class="selected" aria-current="page"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/workbench-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/workbench-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">工作台</span></button>
+      <button type="button" data-nav="知识库"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/knowledge-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/knowledge-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">知识库</span></button>
+      <button type="button" data-nav="结果与报告"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/reports-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/reports-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">报告与结果</span></button>
+      <button type="button" data-nav="系统管理"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/system-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/system-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">系统管理</span></button>
+    </nav>
+    <div class="header-user"><button type="button" class="title-notification" aria-label="查看通知" data-action="notifications"><img src="assets/shared/title-bar/notification.svg" width="38" height="38" alt=""></button><span class="avatar" id="roleAvatar" aria-hidden="true" style="background-image:url('assets/shared/title-bar/user-avatar.png')">A</span><span id="roleName">测试负责人 A</span><button type="button" class="title-user-toggle" aria-label="切换演示角色" aria-controls="demoToolsPanel" aria-expanded="false"><img src="assets/shared/title-bar/chevron.svg" width="16" height="16" alt=""></button></div>
+  </header>
+  <main id="main" class="workspace"></main>
+  <footer class="prototype-footer"><span>演示原型 · 本地交互，无真实模型或 CARLA 连接</span><span>道路图像由 AI 生成；图层、扰动和指标均为演示</span><span>刷新恢复所选初始快照</span></footer>
+
+  <details class="demo-tools" id="demoTools">
+    <summary id="demoToolsToggle" aria-controls="demoToolsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>原型演示</summary>
+    <aside class="prototype-bar" id="demoToolsPanel" aria-label="原型演示设置">
+      <div class="prototype-label"><span class="prototype-dot"></span><strong>03 / 高保真原型</strong><span>演示数据</span><button class="icon-button" id="closeDemoTools" aria-label="收起原型演示设置">×</button></div>
+      <p class="demo-tools-hint">切换快照会恢复该状态的初始数据。</p>
+      <div class="snapshots" aria-label="切换演示快照"><button data-snapshot="A1">A1 执行中</button><button data-snapshot="A2" aria-pressed="true">A2 待复核</button><button data-snapshot="A3">A3 已复核</button></div>
+      <div class="prototype-options"><label for="demoRole">演示角色</label><select id="demoRole"><option value="lead">测试负责人</option><option value="engineer">测试工程师</option><option value="viewer">只读查看者</option></select><label class="timeout-option"><input type="checkbox" id="demoTimeout">模拟回执未知</label><button id="advanceDemo" title="仅演示：把 A1 推进到执行完成">推进至完成</button></div>
+    </aside>
+  </details>
+
+  <dialog id="infoDialog" class="dialog" aria-labelledby="infoTitle"><header><div><p class="eyebrow" id="infoEyebrow">运行详情</p><h2 id="infoTitle">详情</h2></div><button class="icon-button" data-close aria-label="关闭详情">×</button></header><div id="infoBody" class="dialog-body"></div><footer id="infoFooter"><button data-close>关闭</button></footer></dialog>
+  <dialog id="controlDialog" class="dialog control-dialog" aria-labelledby="controlTitle"><header><div><p class="eyebrow">运行控制</p><h2 id="controlTitle">暂停运行</h2></div><button class="icon-button" data-close aria-label="关闭控制确认">×</button></header><form id="controlForm"><div class="dialog-body"><div id="controlSummary"></div><label id="stopReasonField" class="field" hidden>终止原因 <span class="required">*</span><textarea id="stopReason" rows="3" aria-describedby="stopError" placeholder="说明终止原因，已生成的记录和证据会保留。"></textarea></label><p id="stopError" class="form-error" role="alert"></p></div><footer><button type="button" data-close>取消</button><button type="submit" id="controlConfirm" class="primary">确认暂停</button></footer></form></dialog>
+  <dialog id="reviewDialog" class="dialog review-modal" aria-labelledby="reviewTitle"><form id="reviewForm"><header><div><p class="eyebrow">RESULT-DEMO-001 · 结果复核</p><h2 id="reviewTitle" tabindex="-1">结果复核</h2></div><button class="icon-button" type="button" data-review-close aria-label="关闭结果复核弹窗">×</button></header><div class="dialog-body"><div class="review-context"><span class="status-label purple">复核与自动判定分别留存</span><p class="mono">RUN-DEMO-001 / SNAP-DEMO-001</p></div><label class="field">复核范围<select id="reviewCase"><option value="c1">用例 1 · 基础准确性验证</option><option value="c2">用例 2 · 噪声与亮度鲁棒性验证</option></select></label><div class="review-auto" id="reviewAuto"></div><div class="callout amber" id="selfReviewHint">本次为自复核：当前负责人也是本次项目的提交者，将记录自复核标记。</div><label class="field" id="reviewModeField">处理方式<select id="reviewMode"><option value="agree">认可自动判定</option><option value="manual">补充人工结论</option></select></label><label class="field" id="manualField" hidden>人工结论<select id="manualVerdict"><option>未通过</option><option>通过</option><option>无法判定</option><option>不适用</option></select></label><label class="field" id="reviewNoteLabel">复核意见与依据<textarea id="reviewNote" rows="4" aria-describedby="reviewError" placeholder="说明复核依据。修改结论或追加新版本时必须填写。"></textarea></label><label class="field file-field">说明附件<input id="reviewFiles" type="file" multiple><span>仅保存本次浏览器会话中的附件名称，不上传文件。</span></label><p id="reviewError" class="form-error" role="alert"></p><section class="review-history"><h3>说明与复核历史</h3><div id="reviewHistory"></div></section></div><footer><button type="button" data-review-close>取消</button><button type="submit" id="reviewSubmit" class="primary">提交最终复核</button></footer></form></dialog>
+  <dialog id="dirtyDialog" class="dialog small-dialog" aria-labelledby="dirtyTitle"><header><h2 id="dirtyTitle">尚有未保存内容</h2></header><div class="dialog-body"><p>复核说明或表单选择已修改，请选择保存或继续编辑。</p></div><footer><button id="discardReview">放弃修改</button><button id="continueReview">继续编辑</button><button class="primary" id="saveAndClose">保存并关闭</button></footer></dialog>
+  <dialog id="imageDialog" class="dialog wide-dialog" aria-labelledby="imageTitle"><header><div><p class="eyebrow">同样本 / 同标注版本</p><h2 id="imageTitle">输入与预测对照</h2></div><button class="icon-button" data-close aria-label="关闭图像对照">×</button></header><div class="dialog-body" id="largeImages"></div></dialog>
+  <dialog id="reportDialog" class="dialog wide-dialog" aria-labelledby="reportTitle"><header><div><p class="eyebrow">冻结快照 · 演示预览</p><h2 id="reportTitle">测试报告</h2></div><button class="icon-button" data-close aria-label="关闭报告预览">×</button></header><div class="dialog-body" id="reportBody"></div><footer><button data-close>关闭预览</button><button id="downloadReport" class="primary">下载演示报告 HTML</button></footer></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "inputCheckId": "ec156095-e225-45f5-9df0-f597058b2462",
+  "draftId": "b1751412-53ac-4a02-a127-bf878f7a6276",
+  "revision": 6,
+  "bindingId": "9c5ae416-9b9a-43fc-ac0a-ff6ceb64bf0f",
+  "fingerprint": "e8ecaf62442c2e5de5dc85242c4d5ebaf82b915f5ade2792e9579462f34571c9",
+  "valid": true,
+  "errors": [],
+  "facts": {
+    "schema": "v3.draft.input-check.v1",
+    "sampleInferenceVerified": false,
+    "formalAcceptance": false,
+    "manifestSha256": "94c33b20f9cbdb7367ca39dda5fe2a17411a6282189107a15213e6331274fa85",
+    "registeredIdentitySha256": "379f28cc2771892bcd741e3d99670f80dd152e52d0d1f208e4a1eecb6fc0f47f",
+    "sampleCount": 12,
+    "groundTruthCount": 55,
+    "classes": [
+      "bus",
+      "car",
+      "pedestrian",
+      "truck"
+    ],
+    "modelSha256": "b417a8186967f1e78670b0075aa72a10e5c7d1a6d5c08af9d13dc97f3d29ef0d",
+    "selectedInputSha256": "94c33b20f9cbdb7367ca39dda5fe2a17411a6282189107a15213e6331274fa85",
+    "modelOutputMapping": {
+      "1": "pedestrian",
+      "3": "car",
+      "6": "bus",
+      "8": "truck"
+    },
+    "ignoredOutputClassIds": [
+      "0",
+      "2",
+      "4",
+      "5",
+      "7",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "77",
+      "78",
+      "79",
+      "80"
+    ],
+    "ignoreReason": "Frozen road4 evaluation scope; other model outputs excluded and counted; no GT discarded.",
+    "images": [
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-2accb1bb8d4bf0bf",
+        "sha256": "a11b41b894899e94952269bf215c9938cea582b060e6a7b8520eb60c615f2e8c",
+        "width": 380,
+        "height": 315
+      },
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-86cf240adb1303b2",
+        "sha256": "51bc65af3c0ecefbbd362c9dd9a097d24287d34f3fdcf35fd0bf070abac50388",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-70a8d8c7b542849c",
+        "sha256": "aa19e3f863a26b7fe3a307e2550bfa991dc15055765e64b20bfc701623f8f799",
+        "width": 1000,
+        "height": 563
+      },
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-f20ad0993878c427",
+        "sha256": "83644e7b19c227df5cb5997175e6a4c38c534d20bac84b46503b69c7658e0239",
+        "width": 1574,
+        "height": 1054
+      },
+      {
+        "caseId": "data001-replacement-open-images-d32dd202ccf68892",
+        "sha256": "cd9ccba7f14b272bcef12dcd1c1a72ca76dc1f09e760379a98fb6759a10c6196",
+        "width": 640,
+        "height": 425
+      },
+      {
+        "caseId": "data001-replacement-open-images-ed402095559e0374",
+        "sha256": "3c074d611eb5db292b7cf7d306667990887ad33805f0e53e924cc42f30bf7fbf",
+        "width": 1045,
+        "height": 742
+      },
+      {
+        "caseId": "data001-replacement-open-images-d37dbfff20c852f0",
+        "sha256": "5cd211b9055ec3f6fe1154195f6bba66f9a6672128f66f3cf5f50d77b7408912",
+        "width": 1024,
+        "height": 739
+      },
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-ec35dec191751e02",
+        "sha256": "17f48e9b42149f093e58f624a4294aaf9bc8771a07c2383ba740be78c8327bde",
+        "width": 640,
+        "height": 429
+      },
+      {
+        "caseId": "open-images-v6-validation-66dd64145318f4eb-batch-b",
+        "sha256": "ffd95c4ea799a473b0a48fb37605ea0a638715d17fc81bb91faf3a6fd21b3034",
+        "width": 1024,
+        "height": 754
+      },
+      {
+        "caseId": "open-images-v6-validation-d0ffc5d3a209d1f0-batch-d",
+        "sha256": "1c71592f5caad61ce0a467f5398440b906f3fa13376b472f245332689f1390a1",
+        "width": 1024,
+        "height": 687
+      },
+      {
+        "caseId": "open-images-v6-validation-90c7d4c7ca26197b-batch-d",
+        "sha256": "c9a5a942924cf0b7c1e37e00e22daf675b402358607638e7be49eed2aa474ef3",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "caseId": "open-images-license-first-candidate-20260830-c-detection2d-1599c65b23b6f4b4",
+        "sha256": "443db185e96efdb17da5494d04231320267f7a12977bb6d573b73bec17bec8dd",
+        "width": 1400,
+        "height": 937
+      }
+    ],
+    "runtime": {
+      "packages": {
+        "numpy": "2.2.6",
+        "Pillow": "12.3.0",
+        "onnxruntime": "1.23.2"
+      },
+      "provider": "CPUExecutionProvider",
+      "sampleInferenceVerified": false
+    }
+  },
+  "at": "2026-11-17T03:10:35.757006+00:00"
+}

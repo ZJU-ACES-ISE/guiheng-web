@@ -1,0 +1,2666 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "规衡前端协作契约（待后端确认）",
+    "version": "0.1.0",
+    "description": "从产品规范及原型提取的前端契约草案，不表示现有服务器已经实现。"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/workspace": {
+      "get": {
+        "operationId": "getWorkspace",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前授权范围的数据与快照",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSnapshot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commands": {
+      "post": {
+        "operationId": "executeCommand",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "幂等命令结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "快照版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{run_id}/events": {
+      "get": {
+        "operationId": "getRunEvents",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按 sequence 升序补拉；后续 WebSocket 从 after 续订",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "has_more"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "organization",
+          "description",
+          "members",
+          "createdAt",
+          "status",
+          "updatedAt"
+        ]
+      },
+      "CaseSnapshot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "m": {
+            "type": "number"
+          },
+          "decay": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "rule",
+          "m",
+          "decay"
+        ]
+      },
+      "Unit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "caseId": {
+            "type": "string"
+          },
+          "caseName": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "number",
+            "nullable": true
+          },
+          "parameterText": {
+            "type": "string"
+          },
+          "repeat": {
+            "type": "number"
+          },
+          "n": {
+            "type": "number"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "m": {
+            "type": "number"
+          },
+          "decay": {
+            "type": "number",
+            "nullable": true
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "seed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "caseId",
+          "caseName",
+          "method",
+          "label",
+          "parameter",
+          "parameterText",
+          "repeat",
+          "n",
+          "rule",
+          "m",
+          "decay"
+        ]
+      },
+      "RunSnapshot": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "demo": {
+            "type": "boolean"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "taskName": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "modelName": {
+            "type": "string"
+          },
+          "modelLabel": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "total": {
+                "type": "number"
+              },
+              "selected": {
+                "type": "number"
+              },
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "excluded": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "annotation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "version",
+              "source",
+              "total",
+              "selected",
+              "start",
+              "end",
+              "excluded",
+              "reason",
+              "annotation"
+            ]
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseSnapshot"
+            }
+          },
+          "ruleSources": {
+            "type": "object",
+            "properties": {
+              "common": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "nullable": true
+                  },
+                  "decay": {
+                    "nullable": true
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              },
+              "overrides": {
+                "type": "object",
+                "properties": {
+                  "c2": {
+                    "type": "object",
+                    "properties": {
+                      "m": {
+                        "nullable": true
+                      },
+                      "decay": {
+                        "nullable": true
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "m",
+                      "decay",
+                      "reason"
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "history": {
+                "type": "array",
+                "items": {}
+              }
+            },
+            "required": [
+              "common",
+              "overrides",
+              "history"
+            ]
+          },
+          "seed": {
+            "type": "number"
+          },
+          "repeat": {
+            "type": "number"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            }
+          },
+          "role": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "configId": {
+            "type": "string"
+          },
+          "modelBindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "modelVersion": {
+                  "type": "string"
+                },
+                "adapter": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "modelVersion",
+                "adapter"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "demo",
+          "taskId",
+          "taskName",
+          "projectId",
+          "projectName",
+          "owner",
+          "type",
+          "priority",
+          "schedule",
+          "notes",
+          "modelVersion",
+          "modelName",
+          "modelLabel",
+          "adapter",
+          "environment",
+          "execution",
+          "data",
+          "cases",
+          "ruleSources",
+          "seed",
+          "repeat",
+          "units",
+          "role",
+          "createdAt",
+          "runId",
+          "configId"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "self": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision",
+          "verdict",
+          "note",
+          "mode",
+          "author",
+          "self",
+          "files",
+          "at"
+        ]
+      },
+      "Runtime": {
+        "type": "object",
+        "properties": {
+          "run": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "reviews": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "comments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "reports": {
+            "type": "array",
+            "items": {}
+          },
+          "command": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          },
+          "technical": {
+            "type": "string"
+          },
+          "reviewed": {
+            "type": "number"
+          },
+          "caseCount": {
+            "type": "number"
+          },
+          "evidenceComplete": {
+            "type": "boolean"
+          },
+          "sealed": {
+            "type": "boolean"
+          },
+          "topology": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "state",
+                    "detail"
+                  ]
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "target"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ]
+          }
+        },
+        "required": [
+          "run",
+          "snapshot",
+          "reviews",
+          "comments",
+          "reports",
+          "command",
+          "technical",
+          "reviewed",
+          "caseCount"
+        ]
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "snapshot": {
+            "$ref": "#/components/schemas/RunSnapshot"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/Runtime"
+          }
+        },
+        "required": [
+          "snapshot",
+          "runtime"
+        ]
+      },
+      "TaskDraft": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "number"
+          },
+          "draftId": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "timing": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "modelReady": {
+            "type": "boolean"
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caseConfigs": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CaseConfig"
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "dataName": {
+            "type": "string"
+          },
+          "dataId": {
+            "type": "string"
+          },
+          "dataCount": {
+            "type": "number"
+          },
+          "registered": {
+            "type": "boolean"
+          },
+          "uploadFile": {
+            "type": "string"
+          },
+          "storage": {
+            "type": "string"
+          },
+          "storageObject": {
+            "type": "string"
+          },
+          "annotation": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "excludeReason": {
+            "type": "string"
+          },
+          "inputCheck": {
+            "type": "string"
+          },
+          "common": {
+            "type": "object",
+            "properties": {
+              "m": {
+                "type": "number",
+                "nullable": true
+              },
+              "decay": {
+                "type": "number",
+                "nullable": true
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "m",
+              "decay",
+              "reason"
+            ]
+          },
+          "override": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "m": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "decay": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "m",
+                "decay",
+                "reason"
+              ]
+            }
+          },
+          "methods": {
+            "type": "object",
+            "properties": {
+              "noise": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "levels": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "custom": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "mode",
+                  "levels",
+                  "custom"
+                ]
+              },
+              "brightness": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "levels": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "custom": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "mode",
+                  "levels",
+                  "custom"
+                ]
+              }
+            },
+            "required": [
+              "noise",
+              "brightness"
+            ]
+          },
+          "repeat": {
+            "type": "number"
+          },
+          "seed": {
+            "type": "number"
+          },
+          "history": {
+            "type": "array",
+            "items": {}
+          },
+          "revision": {
+            "type": "number"
+          },
+          "preflight": {
+            "type": "boolean"
+          },
+          "submitted": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunSnapshot"
+              }
+            ],
+            "nullable": true
+          },
+          "pending": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          },
+          "modelBindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "modelVersion": {
+                  "type": "string"
+                },
+                "adapter": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "modelVersion",
+                "adapter"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "draftId",
+          "taskId",
+          "name",
+          "project",
+          "owner",
+          "type",
+          "priority",
+          "timing",
+          "schedule",
+          "notes",
+          "model",
+          "adapter",
+          "modelReady",
+          "selected",
+          "caseConfigs",
+          "source",
+          "dataName",
+          "dataId",
+          "dataCount",
+          "registered",
+          "uploadFile",
+          "storage",
+          "storageObject",
+          "annotation",
+          "range",
+          "start",
+          "end",
+          "excludeReason",
+          "inputCheck",
+          "common",
+          "override",
+          "methods",
+          "repeat",
+          "seed",
+          "history",
+          "revision",
+          "preflight",
+          "submitted",
+          "pending"
+        ]
+      },
+      "CaseConfig": {
+        "type": "object",
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          },
+          "range": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "annotation": {
+            "type": "string"
+          },
+          "m": {
+            "type": "number"
+          },
+          "decay": {
+            "type": "number",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string"
+          },
+          "repeat": {
+            "type": "number"
+          },
+          "seed": {
+            "type": "number"
+          },
+          "methods": {
+            "type": "object",
+            "properties": {
+              "noise": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "levels": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "custom": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "mode",
+                  "levels",
+                  "custom"
+                ]
+              },
+              "brightness": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "levels": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "custom": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "mode",
+                  "levels",
+                  "custom"
+                ]
+              }
+            },
+            "required": [
+              "noise",
+              "brightness"
+            ]
+          }
+        },
+        "required": [
+          "configured",
+          "range",
+          "start",
+          "end",
+          "annotation",
+          "m",
+          "decay",
+          "reason",
+          "repeat",
+          "seed",
+          "methods"
+        ]
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/TaskDraft"
+          },
+          "step": {
+            "type": "number"
+          },
+          "savedAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Run"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "draft",
+          "step",
+          "savedAt",
+          "updatedAt",
+          "runs"
+        ]
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "imageDigest": {
+            "type": "string"
+          },
+          "args": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "number"
+          },
+          "memory": {
+            "type": "number"
+          },
+          "gpu": {
+            "type": "number"
+          },
+          "timeout": {
+            "type": "number"
+          },
+          "inputName": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "preprocess": {
+            "type": "string"
+          },
+          "resize": {
+            "type": "string"
+          },
+          "normalization": {
+            "type": "string"
+          },
+          "outputParser": {
+            "type": "string"
+          },
+          "boxes": {
+            "type": "string"
+          },
+          "scores": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "string"
+          },
+          "coordinates": {
+            "type": "string"
+          },
+          "mapping": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "ignoreReason": {
+            "type": "string"
+          },
+          "sampleSet": {
+            "type": "string"
+          },
+          "annotation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "image",
+          "imageDigest",
+          "args",
+          "environment",
+          "cpu",
+          "memory",
+          "gpu",
+          "timeout",
+          "inputName",
+          "shape",
+          "layout",
+          "color",
+          "preprocess",
+          "resize",
+          "normalization",
+          "outputParser",
+          "boxes",
+          "scores",
+          "labels",
+          "coordinates",
+          "mapping",
+          "ignoreReason",
+          "sampleSet",
+          "annotation"
+        ]
+      },
+      "ModelRevision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "config": {
+            "$ref": "#/components/schemas/Manifest"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "envRevision": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "state",
+                      "detail"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "state",
+                "envRevision",
+                "at",
+                "items"
+              ]
+            }
+          },
+          "preRuns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "checkId": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "envRevision": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "state",
+                      "detail"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "checkId",
+                "state",
+                "envRevision",
+                "at",
+                "items"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "config",
+          "identity",
+          "at",
+          "source",
+          "checks",
+          "preRuns"
+        ]
+      },
+      "ModelVersion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "taskType": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "identityLocked": {
+            "type": "boolean"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "adaptation": {
+            "type": "string"
+          },
+          "draft": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "config": {
+                "$ref": "#/components/schemas/Manifest"
+              },
+              "source": {
+                "type": "string",
+                "nullable": true
+              },
+              "savedAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "config",
+              "source",
+              "savedAt"
+            ]
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelRevision"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "framework",
+          "format",
+          "taskType",
+          "identity",
+          "identityLocked",
+          "disabled",
+          "adaptation",
+          "draft",
+          "revisions"
+        ]
+      },
+      "Model": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelVersion"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "project",
+          "name",
+          "owner",
+          "organization",
+          "description",
+          "versions"
+        ]
+      },
+      "KnowledgeEntry": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "input": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected": {
+            "type": "string"
+          },
+          "caseId": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "nullable": true
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "executable": {
+            "type": "boolean"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "retiredAt": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "demoSample": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task",
+          "execution",
+          "input",
+          "publisher",
+          "scope",
+          "basis",
+          "evidence",
+          "prerequisites",
+          "expected",
+          "caseId",
+          "code",
+          "name",
+          "type",
+          "description",
+          "rule",
+          "methods",
+          "executable",
+          "steps",
+          "version",
+          "state",
+          "change",
+          "id"
+        ]
+      },
+      "Knowledge": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeEntry"
+            }
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "name",
+                "type",
+                "status",
+                "description",
+                "params",
+                "order"
+              ]
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "m": {
+                  "type": "number"
+                },
+                "decay": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "basis": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "version",
+                "m",
+                "decay",
+                "locked",
+                "basis",
+                "note"
+              ]
+            }
+          },
+          "bases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "category",
+                "description"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entries",
+          "methods",
+          "rules",
+          "bases"
+        ]
+      },
+      "UnitResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "caseId": {
+            "type": "string"
+          },
+          "caseName": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "number",
+            "nullable": true
+          },
+          "parameterText": {
+            "type": "string"
+          },
+          "repeat": {
+            "type": "number"
+          },
+          "n": {
+            "type": "number"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "m": {
+            "type": "number"
+          },
+          "decay": {
+            "type": "number",
+            "nullable": true
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "processed": {
+            "type": "number"
+          },
+          "value": {
+            "type": "number",
+            "nullable": true
+          },
+          "actualDecay": {
+            "type": "number",
+            "nullable": true
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "seed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "caseId",
+          "caseName",
+          "method",
+          "label",
+          "parameter",
+          "parameterText",
+          "repeat",
+          "n",
+          "rule",
+          "m",
+          "decay",
+          "done",
+          "processed",
+          "value",
+          "actualDecay",
+          "verdict"
+        ]
+      },
+      "ResultSnapshot": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/RunSnapshot"
+          },
+          "runState": {
+            "type": "string"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnitResult"
+            }
+          },
+          "reviews": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "comments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "evidenceComplete": {
+            "type": "boolean"
+          },
+          "sealed": {
+            "type": "boolean"
+          },
+          "resultId": {
+            "type": "string"
+          },
+          "technical": {
+            "type": "string"
+          },
+          "capturedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "config",
+          "runState",
+          "complete",
+          "units",
+          "reviews",
+          "comments",
+          "evidenceComplete",
+          "sealed",
+          "resultId",
+          "technical",
+          "capturedAt"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "previousId": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "template": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "id",
+              "version"
+            ]
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/ResultSnapshot"
+          },
+          "author": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "fileState": {
+            "type": "string"
+          },
+          "sourceAvailable": {
+            "type": "boolean"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "state",
+                "message"
+              ]
+            }
+          },
+          "seedDemo": {
+            "type": "boolean"
+          },
+          "pdfUrl": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "由授权服务返回的固定版本 PDF 地址；演示数据没有此字段"
+          }
+        },
+        "required": [
+          "id",
+          "groupId",
+          "version",
+          "previousId",
+          "title",
+          "kind",
+          "template",
+          "formats",
+          "range",
+          "source",
+          "author",
+          "createdAt",
+          "state",
+          "fileState",
+          "sourceAvailable",
+          "attempts",
+          "seedDemo"
+        ]
+      },
+      "System": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                },
+                "avatar": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "user",
+                "avatar",
+                "note"
+              ]
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "host": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "cpu": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "cpuCores": {
+                  "type": "number"
+                },
+                "memory": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "memoryTotal": {
+                  "type": "number"
+                },
+                "gpuUsed": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "gpuTotal": {
+                  "type": "number"
+                },
+                "gpuModel": {
+                  "type": "string"
+                },
+                "slotsUsed": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "slotsTotal": {
+                  "type": "number"
+                },
+                "heartbeat": {
+                  "type": "string"
+                },
+                "runtime": {
+                  "type": "string"
+                },
+                "agent": {
+                  "type": "string"
+                },
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "projects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "check": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "host",
+                "kind",
+                "state",
+                "cpu",
+                "cpuCores",
+                "memory",
+                "memoryTotal",
+                "gpuUsed",
+                "gpuTotal",
+                "gpuModel",
+                "slotsUsed",
+                "slotsTotal",
+                "heartbeat",
+                "runtime",
+                "agent",
+                "capabilities",
+                "reason",
+                "projects",
+                "check"
+              ]
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "organization": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "projects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "login": {
+                  "type": "string"
+                },
+                "auth": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role",
+                "organization",
+                "state",
+                "projects",
+                "login",
+                "auth"
+              ]
+            }
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "storages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "alias": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "used": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total": {
+                  "type": "number"
+                },
+                "access": {
+                  "type": "string"
+                },
+                "projects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "purpose": {
+                  "type": "string"
+                },
+                "checked": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "alias",
+                "kind",
+                "state",
+                "used",
+                "total",
+                "access",
+                "projects",
+                "purpose",
+                "checked",
+                "detail"
+              ]
+            }
+          },
+          "adapters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "capability": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "type",
+                "version",
+                "state",
+                "capability",
+                "scope",
+                "note"
+              ]
+            }
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "object": {
+                  "type": "string"
+                },
+                "objectId": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "request": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "actor",
+                "action",
+                "object",
+                "objectId",
+                "result",
+                "reason",
+                "before",
+                "after",
+                "project",
+                "request"
+              ]
+            }
+          }
+        },
+        "required": [
+          "roles",
+          "nodes",
+          "users",
+          "permissions",
+          "storages",
+          "adapters",
+          "logs"
+        ]
+      },
+      "Regulations": {
+        "type": "object",
+        "properties": {
+          "sourceName": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "headers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceRow": {
+                        "type": "number"
+                      },
+                      "cells": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "sourceRow",
+                      "cells"
+                    ]
+                  }
+                },
+                "range": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "headers",
+                "rows",
+                "range"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sourceName",
+          "sha256",
+          "status",
+          "sheets"
+        ]
+      },
+      "AuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "objectId": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "actor",
+          "action",
+          "objectId",
+          "project",
+          "reason",
+          "result"
+        ]
+      },
+      "PlatformSnapshot": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "demo",
+              "service"
+            ]
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Model"
+            }
+          },
+          "knowledge": {
+            "$ref": "#/components/schemas/Knowledge"
+          },
+          "regulations": {
+            "$ref": "#/components/schemas/Regulations"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            }
+          },
+          "system": {
+            "$ref": "#/components/schemas/System"
+          },
+          "audit": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            }
+          },
+          "results": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ResultSnapshot"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "mode",
+          "projects",
+          "tasks",
+          "models",
+          "knowledge",
+          "regulations",
+          "reports",
+          "system",
+          "audit"
+        ]
+      },
+      "Command": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "type",
+          "entityId",
+          "project",
+          "payload",
+          "idempotencyKey",
+          "expectedRevision"
+        ]
+      },
+      "CommandResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "message"
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {}
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "field_errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details",
+          "trace_id"
+        ]
+      }
+    }
+  }
+}

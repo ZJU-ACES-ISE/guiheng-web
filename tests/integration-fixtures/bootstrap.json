@@ -1,0 +1,28 @@
+{
+  "environment": "isolated-v3-integration",
+  "profile": "owner",
+  "project": {
+    "id": "014cd9f6-cb1a-4704-be78-9e08fade98eb",
+    "organization_id": "22e07beb-c618-4698-9a35-f53fc7c8d3aa",
+    "name": "V3项目与草稿联调"
+  },
+  "initialDraftId": "93ba49f9-e1a8-4646-84f3-f62e336b89fb",
+  "inputCheckExample": {
+    "projectId": "e8751159-f643-49c4-b68a-b77e6dcd2ce1",
+    "draftId": "77133ffc-e852-4535-a505-7e7fcbe85914"
+  },
+  "engineeringRunExample": {
+    "projectId": "e8751159-f643-49c4-b68a-b77e6dcd2ce1",
+    "draftId": "b1751412-53ac-4a02-a127-bf878f7a6276"
+  },
+  "projectCreateDefaults": {
+    "organization_code": "V3-INTEGRATION-20261116",
+    "organization_name": "V3前后端联调专用",
+    "owner_external_subject": "integration-owner",
+    "owner_username": "integration-owner",
+    "owner_display_name": "联调负责人"
+  },
+  "executionEnabled": true,
+  "executionPurpose": "engineering-validation",
+  "formalExecutionEnabled": false
+}

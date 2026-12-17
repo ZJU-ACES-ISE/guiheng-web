@@ -1,0 +1,762 @@
+/* ========== 首页监控大屏 ========== */
+.gh-home {
+  --gh-primary: #2e5bff;
+  --gh-text-primary: #1a1d26;
+  --gh-text-secondary: #6b7280;
+  --gh-text-tertiary: #9ca3af;
+  --gh-border: #ebedf0;
+  --gh-track: #edf0f6;
+  --gh-chart-light: #d6e0ff;
+  --gh-chart-accent: #f4556b;
+  --gh-error: #ef4444;
+
+  min-height: 100vh;
+  min-width: 1280px;
+  background: var(--gh-bg-layout, #f2f3f5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶栏 ---------- */
+.gh-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 40px;
+}
+
+.gh-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.gh-logo__mark {
+  color: var(--gh-primary);
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.gh-logo__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gh-text-primary);
+}
+
+.gh-nav {
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 20px rgba(16, 24, 40, 0.06);
+}
+
+.gh-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: var(--gh-text-primary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gh-nav__item:hover {
+  color: var(--gh-primary);
+}
+
+.gh-nav__item--active {
+  background: #fff;
+  color: var(--gh-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1), 0 4px 12px rgba(16, 24, 40, 0.08);
+}
+
+.gh-header__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.gh-header__bell {
+  color: var(--gh-text-primary);
+  cursor: pointer;
+}
+
+.gh-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gh-user__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gh-text-primary);
+}
+
+.gh-user__caret {
+  color: var(--gh-text-tertiary);
+}
+
+/* ---------- 通知中心 ---------- */
+.gh-notif__trigger {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.gh-notif {
+  width: 360px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 12px rgba(16, 24, 40, 0.08),
+    0 16px 48px rgba(16, 24, 40, 0.12);
+  overflow: hidden;
+}
+
+.gh-notif__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f1f4;
+}
+
+.gh-notif__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gh-text-primary);
+}
+
+.gh-notif__count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gh-primary);
+  margin-left: 8px;
+}
+
+.gh-notif__action {
+  border: none;
+  background: transparent;
+  color: var(--gh-primary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gh-notif__action--muted {
+  color: var(--gh-text-tertiary);
+}
+
+.gh-notif__action--muted:hover {
+  color: var(--gh-error);
+}
+
+.gh-notif__list {
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.gh-notif__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.gh-notif__item:hover {
+  background: #f7f8fb;
+}
+
+.gh-notif__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gh-notif__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gh-notif__item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gh-text-primary);
+}
+
+.gh-notif__item--unread .gh-notif__item-title {
+  font-weight: 700;
+}
+
+.gh-notif__desc {
+  font-size: 12px;
+  color: var(--gh-text-secondary);
+  line-height: 1.5;
+}
+
+.gh-notif__time {
+  font-size: 11px;
+  color: var(--gh-text-tertiary);
+}
+
+.gh-notif__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gh-primary);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.gh-notif__foot {
+  border-top: 1px solid #f0f1f4;
+  padding: 10px 16px;
+  text-align: center;
+}
+
+/* ---------- 通用元素 ---------- */
+.gh-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gh-primary);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+.gh-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 20px;
+  color: var(--gh-text-primary);
+}
+
+.gh-field-label {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-bottom: 6px;
+}
+
+.gh-field-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gh-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-field-value--link {
+  color: var(--gh-primary);
+}
+
+.gh-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 28px rgba(16, 24, 40, 0.07);
+  padding: 22px 24px;
+}
+
+.gh-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.gh-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.gh-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  cursor: pointer;
+}
+
+.gh-card__more:hover {
+  color: var(--gh-primary);
+}
+
+/* ---------- 主区三栏 ---------- */
+.gh-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr) 500px;
+  gap: 16px;
+  padding: 10px 40px 0;
+  align-items: stretch;
+}
+
+.gh-main__left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---------- 计时器 ---------- */
+.gh-timer__digits {
+  display: flex;
+  gap: 28px;
+}
+
+.gh-timer__unit {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-timer__label {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-bottom: 2px;
+  padding-right: 2px;
+}
+
+.gh-timer__num {
+  font-size: 62px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gh-text-primary);
+}
+
+/* ---------- 模型信息 ---------- */
+.gh-model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 12px;
+}
+
+/* ---------- 任务卡 ---------- */
+.gh-task__name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.gh-task__name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gh-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--gh-primary);
+  white-space: nowrap;
+  padding-top: 18px;
+}
+
+.gh-task__progress {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #f7f8fb;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.gh-task__progress-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.gh-task__percent {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 10px;
+}
+
+.gh-task__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- 机械臂舞台 ---------- */
+.gh-stage {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 机器人靠右，贴近右栏监测卡 */
+}
+
+/* 与 robot.png 同宽高比的定位容器：锚点按图像坐标系布置，不错位 */
+.gh-stage__inner {
+  position: relative;
+  width: 100%;
+  max-width: 695px;
+  aspect-ratio: 1328 / 1184;
+}
+
+.gh-robot__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 22px 24px rgba(16, 24, 40, 0.14));
+}
+
+/* 机械臂上的关节蓝点（可点击，中心锚定） */
+.gh-stage__dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gh-primary);
+  border: 0 solid #fff;
+  box-shadow: 0 2px 8px rgba(46, 91, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+  transition: all 0.18s ease;
+  z-index: 2;
+}
+
+.gh-stage__dot:hover {
+  box-shadow: 0 2px 12px rgba(46, 91, 255, 0.75);
+}
+
+/* 选中态：放大 + 白心蓝环 */
+.gh-stage__dot--active {
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border: 7px solid var(--gh-primary);
+  box-shadow: 0 4px 14px rgba(46, 91, 255, 0.5);
+}
+
+/* ODD 大锚点：白心蓝环（radio 样式常驻，选中放大） */
+.gh-stage__marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 12px solid var(--gh-primary);
+  box-shadow:
+    0 0 0 6px rgba(46, 91, 255, 0.22),
+    0 4px 14px rgba(46, 91, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  z-index: 2;
+}
+
+.gh-stage__marker:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.gh-stage__marker--active {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow:
+    0 0 0 8px rgba(46, 91, 255, 0.28),
+    0 6px 18px rgba(46, 91, 255, 0.55);
+}
+
+/* 浮动标签：半透明磨砂玻璃框（蓝点在机械臂上，不在框内） */
+.gh-chip {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 13px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.16s ease;
+  z-index: 3;
+}
+
+.gh-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.1);
+}
+
+.gh-chip--active {
+  border-color: rgba(46, 91, 255, 0.65);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 14px rgba(46, 91, 255, 0.18);
+}
+
+.gh-chip--active .gh-chip__title {
+  color: var(--gh-primary);
+}
+
+.gh-chip__title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--gh-text-primary);
+}
+
+.gh-chip__sub {
+  display: block;
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-top: 2px;
+}
+
+/* 点位详情气泡 */
+.gh-pop {
+  position: absolute;
+  z-index: 6;
+  min-width: 212px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 24px rgba(16, 24, 40, 0.12),
+    0 2px 6px rgba(16, 24, 40, 0.06);
+  padding: 14px 16px;
+  animation: gh-pop-in 0.18s ease;
+  cursor: default;
+}
+
+@keyframes gh-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.gh-pop__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gh-pop__title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gh-text-primary);
+}
+
+.gh-pop__close {
+  border: none;
+  background: transparent;
+  color: var(--gh-text-tertiary);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+}
+
+.gh-pop__close:hover {
+  color: var(--gh-text-primary);
+}
+
+.gh-pop__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gh-pop__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+}
+
+.gh-pop__label {
+  color: var(--gh-text-tertiary);
+}
+
+.gh-pop__value {
+  font-weight: 600;
+  color: var(--gh-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-pop__value--ok {
+  color: #059669;
+}
+
+/* ---------- 鲁棒性监测图表（mc- 前缀，静态卡/气泡共用） ---------- */
+.gh-main__right {
+  display: flex;
+  align-items: flex-end;
+}
+
+.gh-monitor {
+  width: 100%;
+  margin-left: -100px; /* 左探叠压机器人右侧，贴近 ODD 锚点 */
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+  animation: gh-pop-in 0.18s ease;
+}
+
+.mc__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 16px;
+}
+
+.mc__value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 4px;
+}
+
+.mc__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gh-primary);
+}
+
+.mc__delta--danger {
+  color: var(--gh-error);
+}
+
+.mc__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mc__chart {
+  background: #f7f8fb;
+  border-radius: 12px;
+  padding: 10px 12px 8px;
+}
+
+.mc__chart-title {
+  font-size: 11px;
+  color: var(--gh-text-tertiary);
+  margin-bottom: 4px;
+}
+
+.mc__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--gh-text-tertiary);
+  padding: 0 2px;
+}
+
+/* ODD 气泡内的紧凑形态 */
+.mc--compact .mc__metrics {
+  margin-bottom: 10px;
+}
+
+.mc--compact .gh-field-label {
+  font-size: 10.5px;
+}
+
+.mc--compact .mc__value {
+  font-size: 17px;
+}
+
+.mc--compact .mc__delta {
+  font-size: 11px;
+}
+
+.mc--compact .mc__charts {
+  gap: 8px;
+}
+
+.mc--compact .mc__chart {
+  padding: 8px 8px 6px;
+}
+
+/* ---------- 底部场景条 ---------- */
+.gh-scenarios {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  padding: 20px 40px 28px;
+}
+
+.gh-scenario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 18px rgba(16, 24, 40, 0.05);
+  cursor: default;
+}
+
+.gh-scenario__icon {
+  color: var(--gh-text-primary);
+  flex-shrink: 0;
+}
+
+.gh-scenario__name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gh-scenario__value {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-top: 2px;
+}
+
+.gh-demo-label{position:fixed;bottom:10px;right:20px;padding:8px 14px;background:#fff;border:1px solid #dde2e9;border-radius:12px;color:#626c7b;font-size:12px;z-index:40}

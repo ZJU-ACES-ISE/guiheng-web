@@ -1,0 +1,31 @@
+'use strict';
+window.RegGaugeSimulationMedia=(()=>{
+ const esc=RegGaugeProjects.esc,base='assets/03-execution/simulation-media/',names=['执行前','执行中','执行结束'],cache=new Map();
+ let provider,currentKey='',opener=null,loadToken=0;
+ function entry(){if(!cache.has(currentKey))cache.set(currentKey,{src:base+'demo.webm',shots:['before','during','after'].map(n=>base+n+'.png'),times:[0,4,8],time:0,custom:false,label:'界面演示视频 · 非真实仿真记录'});return cache.get(currentKey);}
+ const time=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+ function ensureDialog(){if(document.querySelector('#smImageDialog'))return;document.body.insertAdjacentHTML('beforeend','<dialog class="sm-image-dialog" id="smImageDialog" aria-labelledby="smImageTitle"><header><h2 id="smImageTitle"></h2><button data-sm-close aria-label="关闭截图">×</button></header><img id="smFullImage" alt=""><footer><span id="smImageCaption"></span><button data-sm-close>关闭</button></footer></dialog>');document.querySelector('#smImageDialog').addEventListener('close',()=>opener?.isConnected&&opener.focus({preventScroll:true}));}
+ function mount(getContext){provider=getContext;const ctx=provider(),panel=document.querySelector('#executionMonitor .analysis-grid>.panel');if(!panel)return;currentKey=ctx.runId+'/'+ctx.scope;const e=entry(),selector=panel.querySelector('#unitSelect');
+  panel.classList.add('sm-panel');panel.innerHTML=`<header class="panel-header"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-3v10l-4-3"/></svg>仿真执行视频</h2><button class="ghost small" data-sm-pick>替换视频</button></header><div class="sm-body"><div class="sm-toolbar"><div id="smUnitSelector"></div><span id="smSourceLabel">${esc(e.label)}</span></div><div class="sm-player"><video id="smVideo" controls playsinline preload="metadata" poster="${esc(e.shots[0])}" aria-label="当前用例的仿真执行视频"><source src="${esc(e.src)}" type="${e.mime||'video/webm'}"></video></div><div class="sm-captures-heading"><h3>关键阶段截图</h3><span>执行前 · 执行中 · 执行结束</span></div><div class="sm-captures" id="smCaptures"></div><p id="smStatus" class="sm-note" role="status">${e.custom?'本地视频预览，截图来自该视频对应时点。':'视频与截图为界面演示素材；可替换为本地仿真录像。'}</p><input id="smVideoFile" type="file" accept="video/*" aria-label="选择本地仿真视频" hidden></div>`;
+  if(selector){const label=document.createElement('label');label.className='sr-only';label.htmlFor='unitSelect';label.textContent='执行单元';document.querySelector('#smUnitSelector').append(label,selector);}
+  const video=document.querySelector('#smVideo');video.addEventListener('loadedmetadata',()=>{if(e.time>0)video.currentTime=e.time;});video.addEventListener('timeupdate',()=>e.time=video.currentTime);video.addEventListener('error',()=>{document.querySelector('#smStatus').textContent='视频暂不可播放，请选择可播放的本地仿真录像。';});renderCaptures();ensureDialog();
+ }
+ function renderCaptures(){const ctx=provider(),e=entry(),us=ctx.units.filter(u=>ctx.scope==='all'||u.caseId===ctx.scope),started=us.some(u=>u.processed>0),ended=ctx.terminal||us.length>0&&us.every(u=>u.done),available=[started||ended,started||ended,ended];
+  document.querySelector('#smCaptures').innerHTML=names.map((name,i)=>{const ready=e.custom||available[i];return `<button class="sm-capture" data-sm-shot="${i}" ${ready?'':'disabled'} aria-label="${ready?'放大查看':'等待生成'}${name}截图"><span class="sm-thumb">${ready?`<img src="${esc(e.shots[i])}" alt="${name}的仿真画面"><span class="sm-thumb-time">${time(e.times[i])}</span>`:`<span class="sm-pending">${i===2?'执行结束后生成':'等待执行开始'}</span>`}</span><span class="sm-capture-caption"><strong>${name}</strong><small>${ready?'查看截图 ↗':'待截取'}</small></span></button>`;}).join('');
+ }
+ async function screenshots(src){const video=document.createElement('video');video.muted=true;video.preload='auto';video.src=src;
+  await new Promise((resolve,reject)=>{video.onloadeddata=resolve;video.onerror=()=>reject(Error('无法读取此视频，请使用浏览器支持的视频格式。'));});
+  let duration=video.duration;if(!Number.isFinite(duration)){await new Promise(resolve=>{video.onseeked=resolve;video.currentTime=1e9;});duration=video.currentTime;}
+  if(!Number.isFinite(duration)||duration<=0)throw Error('视频时长不可用，无法生成三阶段截图。');
+  const canvas=document.createElement('canvas'),ratio=Math.min(1,1280/video.videoWidth);canvas.width=Math.round(video.videoWidth*ratio);canvas.height=Math.round(video.videoHeight*ratio);const c=canvas.getContext('2d'),times=[0,duration/2,Math.max(0,duration-.1)],shots=[];
+  for(const t of times){if(Math.abs(video.currentTime-t)>.01)await new Promise(resolve=>{video.onseeked=resolve;video.currentTime=t;});c.drawImage(video,0,0,canvas.width,canvas.height);shots.push(canvas.toDataURL('image/jpeg',.88));}
+  video.removeAttribute('src');video.load();return {shots,times};
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.hasAttribute('data-sm-pick'))document.querySelector('#smVideoFile').click();
+  else if(b.hasAttribute('data-sm-close'))document.querySelector('#smImageDialog').close();
+  else if(b.dataset.smShot!==undefined){const i=Number(b.dataset.smShot),data=entry();opener=b;document.querySelector('#smImageTitle').textContent=names[i]+'截图';const img=document.querySelector('#smFullImage');img.src=data.shots[i];img.alt=names[i]+'仿真截图';document.querySelector('#smImageCaption').textContent=`${provider().runId} · ${time(data.times[i])} · ${data.custom?'本地视频截帧':'界面演示素材'}`;document.querySelector('#smImageDialog').showModal();document.querySelector('#smImageDialog [data-sm-close]').focus();}
+ });
+ document.addEventListener('change',async e=>{if(e.target.id!=='smVideoFile'||!e.target.files[0])return;const file=e.target.files[0],key=currentKey,token=++loadToken,src=URL.createObjectURL(file),status=document.querySelector('#smStatus');status.textContent='正在读取视频并生成三阶段截图…';try{const frames=await screenshots(src);if(token!==loadToken){URL.revokeObjectURL(src);return;}const old=cache.get(key);if(old?.custom)URL.revokeObjectURL(old.src);cache.set(key,{src,mime:file.type||'video/webm',...frames,time:0,custom:true,label:file.name});if(currentKey===key)mount(provider);}catch(err){URL.revokeObjectURL(src);if(currentKey===key&&status.isConnected)status.textContent=err.message;}});
+ return {mount};
+})();

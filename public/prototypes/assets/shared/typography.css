@@ -1,0 +1,351 @@
+/*
+ * RegGauge AI shared UI typography
+ * Source of truth: UI字体规范.md
+ * Loaded last so legacy module sizes collapse onto one documented scale.
+ */
+:root {
+  --font-ui: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --type-micro: .6875rem;   /* 11px */
+  --type-caption: .75rem;   /* 12px */
+  --type-data: .8125rem;    /* 13px */
+  --type-body: .875rem;     /* 14px */
+  --type-card: 1rem;        /* 16px */
+  --type-section: 1.25rem;  /* 20px */
+  --type-document: 1.5rem;  /* 24px */
+  --type-page: 1.875rem;    /* 30px */
+  --type-metric: 2.25rem;   /* 36px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-heading: 1.25;
+  --leading-control: 1.4;
+  --leading-body: 1.5;
+}
+
+html {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui) !important;
+}
+
+body {
+  font-size: var(--type-body) !important;
+  line-height: var(--leading-body);
+  font-weight: var(--weight-regular);
+}
+
+/* Normalize legacy one-off sizes. SVG text is excluded so charts keep their own geometry. */
+body :where(:not(svg, svg *)) {
+  font-family: inherit !important;
+  font-size: var(--type-body) !important;
+}
+
+h1,
+.heading-display {
+  font-size: var(--type-page) !important;
+  line-height: 1 !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+h2,
+.heading-section {
+  font-size: var(--type-section) !important;
+  line-height: var(--leading-heading) !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+h3,
+.heading-card {
+  font-size: var(--type-card) !important;
+  line-height: var(--leading-heading) !important;
+  font-weight: var(--weight-semibold) !important;
+  text-wrap: balance;
+}
+
+h4,
+.heading-label {
+  font-size: var(--type-body) !important;
+  line-height: var(--leading-control) !important;
+  font-weight: var(--weight-semibold) !important;
+}
+
+p,
+li,
+dd,
+dt {
+  line-height: var(--leading-body);
+}
+
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  font-size: var(--type-body) !important;
+  line-height: var(--leading-control) !important;
+  font-weight: var(--weight-medium);
+}
+
+/* Compact buttons keep full readable labels; their height, not their text, carries density. */
+button.small,
+.row-actions button,
+.table-actions button,
+td button,
+.pagination button,
+.kb-pagination button,
+.reg-pagination button,
+.sys-pagination button {
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-control) !important;
+}
+
+label,
+legend {
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-body) !important;
+  font-weight: var(--weight-medium);
+}
+
+table {
+  font-size: var(--type-data) !important;
+  line-height: var(--leading-body) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-body) !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: .01em;
+}
+
+td {
+  font-size: var(--type-data) !important;
+  line-height: var(--leading-body) !important;
+}
+
+/* Primary task names keep the table data size even though they are buttons. */
+.task-table .task-name {
+  font-size: var(--type-data) !important;
+  line-height: var(--leading-body) !important;
+}
+
+small,
+.smalltext,
+.caption,
+[class*="-caption"],
+[class*="-hint"],
+[class*="-note"],
+[class*="-meta"],
+.heading-sub,
+.breadcrumbs,
+.breadcrumb,
+.muted,
+.soft,
+.prototype-footer,
+.projects-foot,
+.reports-foot,
+.kb-footer,
+.sys-footnote,
+.dialog-description {
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.eyebrow,
+[class*="-kicker"] {
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-tight) !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: .08em;
+}
+
+.status-label,
+.ce-badge,
+span[class*="-tag"],
+span[class*="-chip"],
+span[class*="badge"],
+.demo-label,
+.project-mark,
+.mini-avatar,
+.layer-mark,
+.scene-stamp,
+.bbox-label,
+.bbox.missed::after,
+.sm-thumb-time {
+  font-size: var(--type-micro) !important;
+  line-height: var(--leading-control) !important;
+  font-weight: var(--weight-medium);
+}
+
+.mono,
+code,
+kbd,
+samp,
+pre,
+.reg-code,
+.run-id,
+.log-line time,
+.sys-log-table time {
+  font-family: var(--font-mono) !important;
+  font-size: var(--type-caption) !important;
+  line-height: var(--leading-body) !important;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.number,
+time,
+.value-strong,
+[class*="count"],
+[class*="metric"],
+[class*="stat"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Component titles are intentionally smaller than page/section headings. */
+.panel-header h2,
+.task-panel-top h2,
+.config-panel .panel-header h2,
+.plan-aside .panel-header h2,
+.aside-header h2,
+.project-card h2,
+.kb-resource-card h2,
+.kb-rule-item h2,
+.sys-node h2,
+.sys-section-title h2,
+.report-toc h2,
+.sd-header h2,
+.report-paper section h3,
+.kb-detail-section h3,
+.form-section h3,
+.subsection h3,
+.rule-card header h3 {
+  font-size: var(--type-card) !important;
+  line-height: var(--leading-heading) !important;
+}
+
+.dialog header h2,
+.modal h2,
+.kb-drawer h2,
+.reg-row-drawer h2,
+.system-drawer h2,
+.sm-image-dialog h2 {
+  font-size: var(--type-section) !important;
+  line-height: var(--leading-heading) !important;
+}
+
+.report-preview-top h1,
+.paper-cover h2,
+.report-cover h3,
+.reg-card-name {
+  font-size: var(--type-document) !important;
+  line-height: var(--leading-tight) !important;
+}
+
+.metric strong,
+.sys-stat strong {
+  font-size: var(--type-metric) !important;
+  line-height: 1 !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: -.03em;
+}
+
+.summary-item strong,
+.project-metrics strong,
+.plan-counts strong,
+.plan-summary-strip strong,
+.sd-stats strong,
+.project-archive-summary strong,
+.kb-rule-summary strong {
+  font-size: var(--type-page) !important;
+  line-height: 1 !important;
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: -.02em;
+}
+
+.result-head strong,
+.result-overview strong,
+.readiness-title,
+.confirm-banner strong,
+.check-summary strong {
+  font-size: var(--type-section) !important;
+  line-height: var(--leading-heading) !important;
+}
+
+.brand {
+  font-size: 1.4375rem !important; /* 23px: locked logo wordmark */
+  line-height: var(--leading-tight) !important;
+  font-weight: var(--weight-bold) !important;
+}
+
+.brand small {
+  font-size: .5625rem !important; /* 9px: locked English wordmark */
+  line-height: var(--leading-tight) !important;
+  font-weight: var(--weight-medium) !important;
+  letter-spacing: .18em;
+}
+
+.icon-button,
+.dialog header .icon-button,
+.modal .close,
+.kb-drawer > header > button,
+.sm-image-dialog header button {
+  font-size: var(--type-section) !important;
+  line-height: 1 !important;
+}
+
+/* Refined liquid-glass title bar: compact icons and regular-weight labels. */
+.app-header .liquid-glass-nav > button {
+  font-family: var(--font-ui) !important;
+  font-size: var(--type-data) !important;
+  line-height: .875rem !important;
+  font-weight: var(--weight-regular) !important;
+  letter-spacing: 0;
+}
+
+.app-header .liquid-glass-nav > button:is(.selected, [aria-current="page"]) {
+  font-weight: var(--weight-semibold) !important;
+}
+
+@media (max-width: 720px) {
+  h1,
+  .heading-display {
+    font-size: var(--type-document) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header .liquid-glass-nav > button {
+    font-size: var(--type-micro) !important;
+    line-height: .75rem !important;
+    font-weight: var(--weight-regular) !important;
+  }
+
+  .app-header .liquid-glass-nav > button:is(.selected, [aria-current="page"]) {
+    font-weight: var(--weight-semibold) !important;
+  }
+}
+
+@media print {
+  body {
+    font-size: 9pt !important;
+  }
+}

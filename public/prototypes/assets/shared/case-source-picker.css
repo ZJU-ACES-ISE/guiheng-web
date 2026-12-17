@@ -1,0 +1,14 @@
+/* A shared, sequential source and case choice in both project dialogs. */
+.case-source-selector{display:grid;grid-template-columns:auto minmax(180px,1fr);align-items:center;gap:10px 16px;padding:14px 16px;margin-bottom:22px;border:1px solid #dfe5ee;border-radius:10px;background:#f6f8fc}
+.case-source-selector>label,.case-picker-heading{display:flex;align-items:center;gap:8px;color:#303339!important;font-weight:600}
+.case-source-selector>label{white-space:nowrap;font-size:14px!important}
+.case-picker-step{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:#e7efff;color:#0768f9;font-size:13px!important;font-weight:600}
+.case-source-selector>select{width:100%;min-width:0;min-height:40px;padding:8px 12px;border:1px solid #cfd5de;border-radius:8px;background:#fff;color:#25272b;font-size:14px!important}
+.case-source-selector>select:focus-visible{outline:2px solid #0768f9;outline-offset:2px}
+.case-source-selector>.case-source-hint{grid-column:1/-1;margin:0;font-size:12px!important;line-height:1.6;color:#626b78}
+.case-picker-heading{font-size:16px!important;margin:0 0 14px}
+.case-picker-help{font-size:13px!important;line-height:1.7;color:#626b78;margin:0 0 14px}
+.case-picker-help+.setup-picker-filters{margin:14px 0 18px}
+.case-source-selector~.setup-picker-filters :disabled{background:#f3f4f6;color:#8a9099;cursor:not-allowed}
+.new-project-cases :is(.new-project-case-filters,.new-project-case-tools) :disabled{background:#f3f4f6;color:#8a9099;cursor:not-allowed}
+@media(max-width:480px){.case-source-selector{grid-template-columns:1fr;gap:10px;padding:12px}.case-source-selector>.case-source-hint{grid-column:1}.case-source-selector>select{font-size:16px!important}}

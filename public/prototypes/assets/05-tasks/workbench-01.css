@@ -1,0 +1,124 @@
+/* Figma 工作台-01 / 263:27. Scoped to ?view=hall; project and case views retain their styles. */
+.tasks-page.is-hall {
+  --canvas: #efefef;
+  --section: #e0e0e1;
+  --table-heading: #ebebec;
+  --blue: #0668ee;
+  --border: #e1e3e7;
+  background: var(--canvas);
+}
+.tasks-page.is-hall .tasks-workspace {padding: 10px 32px 0;}
+.tasks-page.is-hall .task-summary {grid-template-columns: repeat(4,minmax(0,1fr)); padding: 16px; gap: 10px; margin: 0 0 14px; border: 0; border-radius: 24px; background: #e0e0e1; box-shadow: none;}
+.tasks-page.is-hall .summary-item,
+.tasks-page.is-hall .summary-item[aria-pressed=true] {min-height: 69px; padding: 14px 20px; border: 0; border-radius: 16px; background: #fff; box-shadow: none; align-items: center;}
+.tasks-page.is-hall .summary-item span,
+.tasks-page.is-hall .summary-item[aria-pressed=true] span {font-size: 16px !important; font-weight: 400; color: #484f59; line-height: 20px;}
+.tasks-page.is-hall .summary-item small {font-size: 12px !important; color: #697582; line-height: 18px !important; margin-top: 3px;}
+.tasks-page.is-hall .summary-item strong {font-size: 30px !important; font-weight: 600 !important; color: #000;}
+.tasks-page.is-hall .summary-item[data-bucket=draft] strong {color: #ff8f47;}
+.tasks-page.is-hall .summary-item[data-bucket=active] strong {color: #0668ee;}
+.tasks-page.is-hall .summary-item[data-bucket=review] strong {color: #7042be;}
+.tasks-page.is-hall .summary-item:hover {box-shadow: 0 5px 14px #25282d0c;}
+.tasks-page.is-hall .task-panel {border: 1px solid #e1e3e7; border-radius: 28px; box-shadow: none;}
+.tasks-page.is-hall .task-panel > .task-panel-top {padding: 10px 16px 10px 12px; height: 57px; gap: 10px; background: #e0e0e1;}
+.tasks-page.is-hall .task-panel-top button {height: 36px; min-height: 36px; padding: 7px 13px; border-radius: 12px; font-size: 14px !important; font-weight: 400; white-space: nowrap;}
+.tasks-page.is-hall #newTask {background: #0668ee; border-color: #0668ee; box-shadow: 0 5px 6px #0668ee1f;}
+.tasks-page.is-hall .task-panel > .task-tabs {height: 57px; padding: 0; gap: 0; background: #e0e0e1; overflow: visible;}
+.tasks-page.is-hall .task-tabs button {flex: none; gap: 7px; padding: 12px 16px 13px; min-height: 56px; border-radius: 0; color: #181818; font-size: 16px !important; font-weight: 400;}
+.tasks-page.is-hall .task-tabs button:first-child {padding-left: 36px; padding-right: 24px;}
+.tasks-page.is-hall .task-tabs button[aria-pressed=true] {background: #fff; border-radius: 18px 18px 0 0; color: #000; font-weight: 400; box-shadow: none;}
+.tasks-page.is-hall .task-tabs button[aria-pressed=true]::after {left: 20px; right: 20px; height: 3px; background: #0668ee;}
+.tasks-page.is-hall .task-tabs button:first-child[aria-pressed=true]::after {left: 39px; right: 32px;}
+.tasks-page.is-hall .task-tabs em {font-size: 16px !important; font-weight: 500; line-height: 21px; background: #e3eeff; color: #155cce; padding: 0 5px;}
+.tasks-page.is-hall .task-tabs [data-bucket=draft] em {background: #ffe6d6; color: #d56b27;}
+.tasks-page.is-hall .task-tabs [data-bucket=review] em {background: #f1eaff; color: #7042be;}
+.tasks-page.is-hall .task-tabs [data-bucket=done] em {background: #d5f7e5; color: #24794d;}
+.tasks-page.is-hall .task-filter-bar {min-height: 59px; padding: 12px 22px 10px; gap: 10px; flex-wrap: nowrap;}
+.tasks-page.is-hall .search-field {min-width: 210px; max-width: 390px; flex: 1 1 390px;}
+.tasks-page.is-hall .search-field input {height: 36px; border-radius: 11px; border-color: #00000026; font-weight: 400;}
+.tasks-page.is-hall .workbench-search-icon {position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; pointer-events: none;}
+.tasks-page.is-hall .task-filter-bar select,
+.tasks-page.is-hall #moreFilters {height: 36px; min-height: 36px; border: 1px solid #00000026; border-radius: 11px; background-color: #fff; color: #707070; font-weight: 400;}
+.tasks-page.is-hall .task-filter-bar select {appearance: none; padding: 6px 30px 6px 14px; background-image: url('figma-workbench/select-chevron.svg'); background-repeat: no-repeat; background-size: 10px 6px; background-position: right 10px center;}
+.tasks-page.is-hall #typeFilter {width: 160px;}
+.tasks-page.is-hall #ownerFilter {width: 143px;}
+.tasks-page.is-hall #sortBy {width: 170px;}
+.tasks-page.is-hall #moreFilters {gap: 7px; padding: 7px 13px; white-space: nowrap;}
+.tasks-page.is-hall #filterNumber:empty {display: none;}
+.tasks-page.is-hall #clearFilters {padding: 7px 13px; color: #0668ee;}
+.tasks-page.is-hall .sort-field {margin-left: auto;}
+.tasks-page.is-hall .task-table {min-width: 1180px;}
+.tasks-page.is-hall .task-table th {height: 48px; padding: 12px 10px; background: #ebebec; color: #000; font-size: 16px !important; font-weight: 400 !important; line-height: 18px !important;}
+.tasks-page.is-hall .task-table th:first-child,
+.tasks-page.is-hall .task-table td:first-child {padding-left: 22px;}
+.tasks-page.is-hall .task-table td {height: 100px; padding: 20px 10px; background: #fff; color: #191919; font-size: 16px !important; line-height: 21px !important; border-bottom-color: #e1e3e7;}
+.tasks-page.is-hall .task-table tbody tr:first-child td {height: 88px; padding-top: 16px; padding-bottom: 16px;}
+.tasks-page.is-hall .task-table td:nth-child(2) > strong {font-size: 16px !important; font-weight: 500;}
+.tasks-page.is-hall .task-table td:nth-child(3) {white-space: nowrap; letter-spacing: -.3px;}
+.tasks-page.is-hall .task-table .task-name {font-size: 16px !important; font-weight: 500; line-height: 21px !important; color: #191919;}
+.tasks-page.is-hall .task-table .task-meta,
+.tasks-page.is-hall .task-table .task-meta > span,
+.tasks-page.is-hall .task-table .cell-sub {font-size: 12px !important; line-height: 18px !important; color: #858585;}
+.tasks-page.is-hall .task-table .cell-sub {margin-top: 6px;}
+.tasks-page.is-hall .task-table .task-meta {gap: 8px; margin-top: 6px;}
+.tasks-page.is-hall .task-table .task-meta .mono {font-family: Menlo, var(--font-mono) !important;}
+.tasks-page.is-hall .task-table .owner {gap: 9px; white-space: nowrap;}
+.tasks-page.is-hall .task-table .owner > span {font-size: 16px !important;}
+.tasks-page.is-hall .mini-avatar.has-image {width: 26px; height: 26px; background: none; box-shadow: none;}
+.tasks-page.is-hall .mini-avatar.has-image::after {display: none;}
+.tasks-page.is-hall .mini-avatar img {display: block; width: 26px; height: 26px; object-fit: cover; border-radius: 50%;}
+.tasks-page.is-hall .task-table .status-label {font-size: 14px !important; line-height: 16px !important; padding: 4px 6px; border-radius: 6px;}
+.tasks-page.is-hall .status-label::before {content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none;}
+.tasks-page.is-hall .status-label.draft-cyan {background: #def9f6; color: #159c96;}
+.tasks-page.is-hall .status-label.draft-blue,
+.tasks-page.is-hall .status-label.teal {background: #e3eeff; color: #155cce;}
+.tasks-page.is-hall .status-label.draft-gray {background: #edf0f3; color: #64676a;}
+.tasks-page.is-hall .status-label.draft-ready,
+.tasks-page.is-hall .status-label.amber {background: #ffe6d6; color: #cf6627;}
+.tasks-page.is-hall .status-label.green {background: #d5f7e5; color: #2f9861;}
+.tasks-page.is-hall .status-label.red {background: #ffedef; color: #d33f48;}
+.tasks-page.is-hall .status-label.purple {background: #f1eaff; color: #7042be;}
+.tasks-page.is-hall .status-label.neutral {background: #eeeef2; color: #626976;}
+.tasks-page.is-hall .task-table td:nth-child(8) {font-size: 13px !important; color: #343a42;}
+.tasks-page.is-hall .task-table .row-actions {gap: 4px;}
+.tasks-page.is-hall .task-table .row-actions button {font-size: 14px !important; font-weight: 500; padding: 2px 0; line-height: 17px !important; white-space: nowrap; color: #006aff;}
+.tasks-page.is-hall .task-table .row-actions .more-action {font-size: 12px !important; color: #68717c;}
+.tasks-page.is-hall .pagination {min-height: 67px; padding: 16px 22px; background: #fff;}
+.tasks-page.is-hall .pagination select {min-height: 34px; width: 94px; border-radius: 11px;}
+.tasks-page.is-hall .pagination button {width: 30px; height: 30px; border-radius: 12px;}
+.tasks-page.is-hall .pagination label {font-size: 12px !important;}
+.tasks-page.is-hall .list-footnote {margin: 16px 3px 10px; min-height: 21px;}
+.tasks-page.is-hall .list-footnote > span {font-size: 14px !important; color: #687789;}
+.tasks-page.is-hall .prototype-footer {margin-top: 24px; padding-bottom: 26px;}
+.tasks-page.is-hall .demo-tools {position: relative; right: auto; bottom: auto; display: flex; justify-content: flex-end; margin: 0 32px 20px;}
+.tasks-page.is-hall :is(button,input,select):focus-visible {outline: 2px solid #006aff; outline-offset: 3px;}
+@media (max-width: 1190px) {
+  .tasks-page.is-hall .task-filter-bar {flex-wrap: wrap;}
+  .tasks-page.is-hall .task-panel {grid-template-columns: minmax(0,1fr);}
+  .tasks-page.is-hall .task-panel > .task-tabs {grid-column: 1; grid-row: 1; overflow-x: auto;}
+  .tasks-page.is-hall .task-panel > .task-panel-top {grid-column: 1; grid-row: 2; justify-content: flex-end; background: #fff;}
+}
+@media (max-width: 720px) {
+  .tasks-page.is-hall .tasks-workspace {padding: 10px 16px 0;}
+  .tasks-page.is-hall .task-summary {grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px; gap: 8px; border-radius: 20px;}
+  .tasks-page.is-hall .summary-item {padding: 12px; min-height: 76px; gap: 6px;}
+  .tasks-page.is-hall .summary-item span {font-size: 14px !important;}
+  .tasks-page.is-hall .summary-item small {font-size: 11px !important;}
+  .tasks-page.is-hall .summary-item strong {font-size: 26px !important;}
+  .tasks-page.is-hall .task-tabs button {padding: 12px 15px;}
+  .tasks-page.is-hall .task-tabs button:first-child {padding: 12px 20px;}
+  .tasks-page.is-hall .task-tabs button:first-child[aria-pressed=true]::after {left: 20px; right: 20px;}
+  .tasks-page.is-hall .task-panel > .task-panel-top {padding: 10px; gap: 6px;}
+  .tasks-page.is-hall .task-panel-top button {font-size: 12px !important; padding: 7px 10px;}
+  .tasks-page.is-hall .task-filter-bar {padding: 12px; gap: 8px;}
+  .tasks-page.is-hall .search-field {flex-basis: 100%; max-width: none; min-width: 0;}
+  .tasks-page.is-hall #typeFilter,
+  .tasks-page.is-hall #ownerFilter,
+  .tasks-page.is-hall #sortBy {width: 100%;}
+  .tasks-page.is-hall .task-table .action-col {position: static;}
+  .tasks-page.is-hall .pagination {padding: 14px;}
+  .tasks-page.is-hall .list-footnote > span {font-size: 12px !important;}
+  .tasks-page.is-hall .demo-tools {margin: 0 16px 20px;}
+}
+
+.tasks-page.is-hall .task-table td:nth-child(3){white-space:normal}.tasks-page.is-hall .task-table .project-test-types{color:#315f96;line-height:1.6!important}.tasks-page.is-hall .project-execution-progress{font-size:11px!important;line-height:1.5!important}

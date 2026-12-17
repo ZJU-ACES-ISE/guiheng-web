@@ -1,0 +1,73 @@
+import type { ModelItem } from './types'
+
+/**
+ * 模型列表 mock（模型数量、名称、详细信息字段待与 @智晨 对齐后补充）
+ */
+export const MOCK_MODELS: ModelItem[] = [
+  {
+    id: 'm1',
+    name: '模型一',
+    task: '目标检测',
+    framework: 'PyTorch 2.2.1',
+    version: 'BEVDet-Tiny v2.1.0',
+    inputShape: '[1, 3, 704, 256]',
+    params: '12.4M',
+    adapted: true,
+    description: 'BEV 视角多相机 3D 目标检测模型，NuScenes 训练。',
+  },
+  {
+    id: 'm2',
+    name: '模型二',
+    task: '语义分割',
+    framework: 'PyTorch 2.2.1',
+    version: 'SegFormer-B2',
+    inputShape: '[1, 3, 512, 512]',
+    params: '24.7M',
+    adapted: true,
+    description: '城市道路场景语义分割，输出 19 类。',
+  },
+  {
+    id: 'm3',
+    name: '模型三',
+    task: '车道线检测',
+    framework: 'PyTorch 2.2.1',
+    version: 'LaneNet-v3',
+    inputShape: '[1, 3, 288, 800]',
+    params: '8.1M',
+    adapted: false,
+    description: '轻量车道线实例分割模型。',
+  },
+  {
+    id: 'm4',
+    name: '模型四',
+    task: '目标检测',
+    framework: 'PyTorch 2.2.1',
+    version: 'YOLOv8-m',
+    inputShape: '[1, 3, 640, 640]',
+    params: '25.9M',
+    adapted: false,
+    description: '2D 前视目标检测对照模型。',
+  },
+  {
+    id: 'm5',
+    name: '模型五',
+    task: '点云分割',
+    framework: 'PyTorch 2.2.1',
+    version: 'PointPillars',
+    inputShape: '[1, 24000, 4]',
+    params: '5.6M',
+    adapted: false,
+    description: 'LiDAR 点云柱体特征分割。',
+  },
+  {
+    id: 'm6',
+    name: '模型六',
+    task: '多传感器融合',
+    framework: 'PyTorch 2.2.1',
+    version: 'BEVFusion',
+    inputShape: 'CAM×6 + LiDAR',
+    params: '35.2M',
+    adapted: false,
+    description: '相机 + 激光雷达 BEV 融合感知。',
+  },
+]

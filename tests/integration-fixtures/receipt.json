@@ -1,0 +1,15 @@
+{
+  "requestId": "236b2794-f0ff-4a77-9468-bdbb53124cb7",
+  "projectId": "e8751159-f643-49c4-b68a-b77e6dcd2ce1",
+  "draftId": "b1751412-53ac-4a02-a127-bf878f7a6276",
+  "draftRevision": 6,
+  "nextDraftRevision": 7,
+  "taskId": "d5b9af7d-9ea5-4da4-ab57-36dfdc5c2297",
+  "runId": "8927d934-b5cf-44e7-92fe-90b823fb4044",
+  "snapshotId": "471ee80b-c399-4bf5-86de-7bb4fb14923e",
+  "snapshotSha256": "eff62233a041716105f6dce887401600f5f0392f8960f2497fecd770babd70a7",
+  "acceptedAt": "2026-11-17T03:10:36.317156+00:00",
+  "status": "accepted",
+  "executionPurpose": "engineering-validation",
+  "formalAcceptance": false
+}

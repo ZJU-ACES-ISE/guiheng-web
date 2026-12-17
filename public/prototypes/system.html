@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-business-page data-ui-version="project-20261008-3">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+  <title>规衡 AI · 系统管理</title>
+  <link rel="stylesheet" href="assets/03-execution/prototype.css?v=project-20261008-3">
+  <link rel="stylesheet" href="assets/10-system/system.css?v=project-20261008-3">
+  <link rel="stylesheet" href="assets/shared/bright-theme.css?v=project-20261008-3">
+  <script data-page-src="assets/shared/demo-projects.js?v=demo-projects-20261020-v1"></script><script data-page-src="assets/shared/project-gallery-data.js?v=project-gallery-20261105-1"></script><script data-page-src="assets/shared/project-sidebar.js?v=project-info-20261022-26"></script><script data-page-src="assets/07-projects/projects-store.js?v=nav-speed-20261124-1"></script>
+  <script data-page-src="assets/10-system/system-data.js?v=project-20261008-3"></script>
+  <script data-page-src="assets/10-system/system.js?v=v3-align-20261201-1"></script>
+
+<link rel="stylesheet" href="assets/shared/navigation-glass.css?v=brand-cam-20261130-1">
+<link rel="stylesheet" href="assets/shared/typography.css?v=project-20261008-3">
+<script data-page-src="assets/shared/liquid-glass.js?v=project-20261008-3"></script>
+<script data-page-src="assets/shared/navigation-glass.js?v=brand-cam-20261130-1"></script>
+<link rel="stylesheet" href="assets/shared/interaction-detail.css?v=model-summary-20261020-2"><link rel="stylesheet" href="assets/shared/project-sidebar.css?v=case-actions-20261021-15"><script defer src="assets/shared/load-page.js?v=nav-speed-20261124-1"></script></head>
+<body class="system-page">
+  <a class="skip-link" href="#main">跳到系统管理</a>
+<header class="app-header title-spec-header">
+    <div class="brand"><img class="title-spec-brand" src="assets/shared/title-bar/brand.png?v=brand-cam-20261130-1" width="120" height="30" alt="规衡AI"></div>
+    <nav class="global-nav liquid-glass-nav" aria-label="全局导航">
+      <button type="button" data-nav="首页"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/home-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/home-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">首页</span></button>
+      <button type="button" data-nav="工作台"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/workbench-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/workbench-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">工作台</span></button>
+      <button type="button" data-nav="知识库"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/knowledge-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/knowledge-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">知识库</span></button>
+      <button type="button" data-nav="结果与报告"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/reports-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/reports-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">报告与结果</span></button>
+      <button type="button" data-nav="系统管理" class="selected" aria-current="page"><img class="title-nav-icon title-nav-default" src="assets/shared/title-bar/system-default.svg" width="24" height="24" alt=""><img class="title-nav-icon title-nav-selected" src="assets/shared/title-bar/system-selected.svg" width="24" height="24" alt=""><span class="title-nav-label">系统管理</span></button>
+    </nav>
+    <div class="header-user"><button type="button" class="title-notification" aria-label="查看待复核项目"><img src="assets/shared/title-bar/notification.svg" width="38" height="38" alt=""></button><span class="avatar" id="roleAvatar" aria-hidden="true" style="background-image:url('assets/shared/title-bar/user-avatar.png')">A</span><span id="roleName">测试负责人 A</span><button type="button" class="title-user-toggle" aria-label="切换演示角色" aria-controls="demoToolsPanel" aria-expanded="false"><img src="assets/shared/title-bar/chevron.svg" width="16" height="16" alt=""></button></div>
+  </header>
+  <main id="main" class="workspace" tabindex="-1">
+    <h1 class="sr-only">系统管理</h1>
+    <div class="sys-topbar">
+      <nav class="sys-tabs" aria-label="系统管理模块" id="systemTabs"></nav>
+      <span class="sys-mode"><span aria-hidden="true"></span>示例环境 · 全员可查</span>
+    </div>
+    <div id="systemContent"></div>
+    <p class="sys-footnote">资源、账号与日志为演示数据；未连接实际节点或认证服务。用户与角色、操作日志均可查询和导出，所有记录保持只读。</p>
+  </main>
+  <p class="sr-only" id="systemAnnouncement" role="status" aria-live="polite"></p>
+  <dialog class="dialog system-drawer" id="systemDrawer" aria-labelledby="systemDrawerTitle" aria-describedby="systemDrawerHint">
+    <header><div><p class="eyebrow" id="systemDrawerHint"></p><h2 id="systemDrawerTitle" tabindex="-1"></h2></div><button class="icon-button" data-drawer-close aria-label="关闭详情">×</button></header>
+    <div class="dialog-body" id="systemDrawerBody"></div>
+    <footer><span>只读详情</span><button data-drawer-close>关闭</button></footer>
+  </dialog>
+  <details class="demo-tools" id="demoTools"><summary id="demoToolsToggle">☷ 原型演示</summary><aside class="prototype-bar">
+    <strong>10 / 系统管理</strong>
+    <label>演示角色<select id="demoRole"><option value="admin">平台管理员 D</option><option value="lead">测试负责人 A</option><option value="engineer">测试工程师 B</option><option value="knowledge">知识库管理员 E</option><option value="viewer">只读查看者 C</option></select></label>
+    <label>页面状态<select id="demoScene"><option value="normal">正常</option><option value="loading">加载中</option><option value="empty">暂无数据</option><option value="error">加载失败</option><option value="denied">权限失效</option></select></label>
+    <p>所有演示角色均可查询用户与角色、操作日志及日志详情，并导出当前筛选结果。账号、角色和授权记录保持只读；业务执行、复核和知识库发布仍按业务角色控制。</p>
+  </aside></details>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.project-sync-summary{background:#fff;border:1px solid #e3e5e9;border-radius:15px;margin:0 0 18px;overflow:hidden;color:#303339}
+.project-sync-heading{display:flex;justify-content:space-between;gap:16px;padding:12px 20px 9px;font-size:12px!important;color:#626770;flex-wrap:wrap}
+.project-sync-heading>span:first-child{font-weight:600;color:#373b42}
+.project-sync-scroll{overflow-x:auto}
+.project-sync-summary table{width:100%;min-width:740px;border-collapse:collapse;table-layout:fixed;text-align:left}
+.project-sync-summary th{font-size:12px!important;font-weight:500;color:#626770;padding:8px 20px;background:#f6f6f7}
+.project-sync-summary td{padding:12px 20px 15px;vertical-align:top;border-right:1px solid #edf0f2}
+.project-sync-summary td:last-child{border-right:0}
+.project-sync-value{font-size:13px!important;line-height:1.65;color:#34383e;overflow-wrap:anywhere}
+.project-sync-value small{display:block!important;color:#686d75!important;font-size:12px!important;line-height:1.7;margin-top:5px;white-space:normal}
+.project-sync-pill{display:inline-block;font-size:12px!important;line-height:1.6;padding:3px 8px;border-radius:5px;white-space:normal;background:#f0f1f3;color:#5d636c}
+.project-sync-pill.green{background:#e7f5ed;color:#27734b}
+.project-sync-pill.red{background:#fff0f0;color:#bc3434}
+.project-sync-pill.amber{background:#fff5e1;color:#9a6016}
+.project-sync-pill.purple{background:#f2edff;color:#7250b2}
+.project-setup-page .flow-pill.purple{background:#f2edff;color:#7250b2}
+.project-sync-pill.blue{background:#e9f0ff;color:#2763bb}
+.project-sync-empty{color:#757b85}
+.project-sync-value [data-project-field]{color:inherit}
+@media(max-width:720px){.project-sync-heading{padding:12px 16px;gap:6px}.project-sync-summary th{padding:8px 16px}.project-sync-summary td{padding:12px 16px}.project-sync-summary{border-radius:13px}}
+@media print{.project-sync-summary{display:none}}
+
+.project-execution-progress{margin-top:8px;font-size:11px!important;line-height:1.5;color:#486078}.project-execution-progress span{display:block;white-space:normal}.project-execution-progress progress{display:block;width:100%;max-width:160px;height:5px;margin-top:5px;border:0;border-radius:5px;background:#e7edf5;accent-color:#0969ef;overflow:hidden}.project-execution-progress progress::-webkit-progress-bar{background:#e7edf5;border-radius:5px}.project-execution-progress progress::-webkit-progress-value{background:#0969ef;border-radius:5px}

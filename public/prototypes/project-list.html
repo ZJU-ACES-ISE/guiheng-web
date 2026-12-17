@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>规衡 AI · 工作台</title><script>
+const query=new URLSearchParams(location.search),role=query.get('role')||'lead';
+const destination=query.get('view')==='home'?'home.html':query.get('section')==='reports'?'reports.html':'workspace.html';
+const next=new URLSearchParams(query);next.set('role',role);next.set('ui','project-20261008-3');if(destination==='workspace.html')next.set('view','hall');
+location.replace(destination+'?'+next+location.hash);
+</script><link rel="stylesheet" href="assets/shared/interaction-detail.css?v=model-summary-20261020-2"></head><body><p>项目列表已合并到工作台。</p><a href="workspace.html?view=hall">打开工作台</a></body></html>

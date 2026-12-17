@@ -1,0 +1,35 @@
+{
+  "version": "detection2d-accuracy-v1",
+  "caseId": "TC-ACC-02",
+  "taskType": "detection2d",
+  "executionMode": "dataset",
+  "fields": [
+    {
+      "id": "iou_threshold",
+      "name": "Precision/Recall匹配IoU",
+      "type": "number",
+      "unit": "ratio",
+      "minExclusive": 0,
+      "max": 1,
+      "required": true,
+      "default": null,
+      "source": "explicit-project-configuration"
+    }
+  ],
+  "fixedProtocol": {
+    "ap_iou_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ]
+  },
+  "blockers": [],
+  "executionSupported": true
+}

@@ -1,0 +1,215 @@
+/* Shared title bar — Figma 标题规范 / 286:2164. */
+body {--title-bar-height: 56px;}
+html[data-business-page]:not([data-business-ready]) :is(main, body > footer, .demo-tools),
+html[data-business-page] #roleName:not([data-account-ready]) {visibility: hidden;}
+.global-nav button[aria-busy="true"], main a[aria-busy="true"] {cursor: progress;}
+.business-nav-progress {display:none; position:fixed; z-index:60; inset-inline:0; top:calc(var(--title-bar-height) - 2px); height:2px; pointer-events:none;}
+html[data-navigation-pending="true"] .business-nav-progress {display:block; opacity:0; animation:business-progress-appear .16s ease .12s forwards;}
+.business-nav-progress::before {content:""; display:block; width:72px; height:100%; margin:auto; border-radius:2px; background:#006aff;}
+@keyframes business-progress-appear {to{opacity:1;}}
+.business-page-placeholder {box-sizing:border-box; width:min(1440px,calc(100% - 40px)); margin:24px auto;}
+.business-skeleton-title, .business-skeleton-card i {display:block; border-radius:6px; background:#e0e3e9;}
+.business-skeleton-title {width:min(220px,60%); height:19px; margin:4px 0 16px;}
+.business-skeleton-card, .business-page-message {padding:24px; border:1px solid #dfe3e9; border-radius:18px; background:#fbfbfc;}
+.business-skeleton-card i {width:100%; height:14px; margin:12px 0;}
+.business-skeleton-card i:nth-child(2) {width:78%;}
+.business-skeleton-card i:nth-child(3) {width:61%;}
+.business-page-message h2 {margin:0 0 8px; color:#25334a;}
+.business-page-message p {margin:0 0 16px; color:#526177; overflow-wrap:anywhere;}
+.app-header.title-spec-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  min-height: var(--title-bar-height);
+  height: var(--title-bar-height);
+  padding: 0 42px;
+  gap: 24px;
+  border: 0;
+  background: var(--canvas, #efefef);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.app-header.title-spec-header > .brand {flex: none; min-width: 0; gap: 0;}
+.app-header.title-spec-header .title-spec-brand {display: block; width: 120px; height: auto;}
+.app-header.title-spec-header .global-nav.liquid-glass-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  order: initial;
+  flex: none;
+  width: 574px;
+  max-width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 2px;
+  gap: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 1000px;
+  isolation: isolate;
+  overflow: visible;
+  background: linear-gradient(180deg, #eeeeee 0%, #fafafa 100%);
+  box-shadow: 1.25px 0 0 -.75px #d0d0d0, -1.25px 0 0 -.75px #d0d0d0,
+    0 0 0 .5px #e8e8e8, 0 8px 15px #00000005;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.app-header.title-spec-header .liquid-glass-nav > button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  padding: 3px 8px;
+  gap: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #030303;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+}
+.app-header.title-spec-header .liquid-glass-nav .title-nav-label {
+  color: inherit;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -.1px;
+  white-space: nowrap;
+}
+.app-header.title-spec-header .liquid-glass-nav > button:hover:not(:disabled) {background: #e9e9e980; color: #030303;}
+.app-header.title-spec-header .liquid-glass-nav > button:is(.selected, [aria-current="page"]) {background: #ededed; color: #006aff; box-shadow: none;}
+.app-header.title-spec-header .liquid-glass-nav > button:is(.selected, [aria-current="page"]) .title-nav-label {font-weight: 600 !important;}
+.app-header.title-spec-header .title-nav-icon {display: block; width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain;}
+.app-header.title-spec-header .title-nav-selected {display: none;}
+.app-header.title-spec-header button:is(.selected, [aria-current="page"]) > .title-nav-default {display: none;}
+.app-header.title-spec-header button:is(.selected, [aria-current="page"]) > .title-nav-selected {display: block;}
+.app-header.title-spec-header .header-user {position: relative; display: flex; align-items: center; flex: none; gap: 8px; white-space: nowrap; color: #2e3338;}
+.app-header.title-spec-header #roleName {font-size: 16px !important; font-weight: 500 !important;}
+.app-header.title-spec-header #roleAvatar {width: 32px; height: 32px; flex: 0 0 32px; border: 0; border-radius: 50%; background-size: cover; background-position: center; box-shadow: none; font-size: 0 !important;}
+.app-header.title-spec-header .title-notification,
+.app-header.title-spec-header .title-user-toggle {display: grid; place-items: center; flex: none; padding: 0; border: 0; background: transparent; box-shadow: none;}
+.app-header.title-spec-header .title-notification {width: 38px; height: 38px; min-height: 38px; border-radius: 50%;}
+.app-header.title-spec-header .title-notification img {width: 30px; height: 30px;}
+.app-header.title-spec-header .title-user-toggle {width: 24px; min-width: 24px; height: 36px; min-height: 36px; border-radius: 8px;}
+.app-header.title-spec-header .title-user-toggle img {width: 16px; height: 16px;}
+.app-header.title-spec-header :is(.title-notification, .title-user-toggle):hover {background: #f1f1f1;}
+.app-header.title-spec-header #roleName[data-account-ready] {
+  max-width: clamp(5em, calc(50vw - 510px), 12em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-header.title-spec-header .title-user-toggle[aria-controls="accountToolsPanel"][aria-expanded="true"] {background: #e5ebf6;}
+.app-header.title-spec-header .title-user-toggle[aria-controls="accountToolsPanel"][aria-expanded="true"] img {transform: rotate(180deg);}
+.app-header.title-spec-header .account-menu {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 6px);
+  right: 0;
+  box-sizing: border-box;
+  width: min(10rem, calc(100vw - 32px));
+  padding: 5px;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 8px #1f29370a, 0 10px 24px #1f29371a;
+  white-space: normal;
+}
+.app-header.title-spec-header .account-menu__logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: #25334a;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+.app-header.title-spec-header .account-menu__logout:hover:not(:disabled) {background: #edf3fe; color: #194b96;}
+.app-header.title-spec-header .account-menu__logout:focus-visible {outline-offset: -2px;}
+.app-header.title-spec-header .account-menu__logout:disabled {color: #626e80; cursor: progress;}
+.account-menu__icon {
+  position: relative;
+  flex: 0 0 16px;
+  height: 16px;
+  color: #637084;
+  background: linear-gradient(currentColor, currentColor) right 1px center / 8px 1.5px no-repeat;
+}
+.account-menu__icon::before, .account-menu__icon::after {content: ""; position: absolute;}
+.account-menu__icon::before {
+  inset: 2px auto 2px 1px;
+  width: 7px;
+  border: 1.5px solid currentColor;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+}
+.account-menu__icon::after {
+  top: 5.5px;
+  right: 1px;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.account-menu__error {margin: 4px 8px 5px; color: #a12e2e; font-size: .75rem; line-height: 1.5;}
+.app-header.title-spec-header button:focus-visible {outline: 2px solid #006aff; outline-offset: 2px;}
+body .demo-tools.title-spec-tools {z-index: 60;}
+body .demo-tools.title-spec-tools .prototype-bar {position: fixed; top: calc(var(--title-bar-height) + 4px); right: 24px; bottom: auto; max-height: calc(100dvh - var(--title-bar-height) - 20px); overflow-y: auto;}
+body.is-hall #taskTabs {scroll-margin-top: calc(var(--title-bar-height) + 12px);}
+
+@media (max-width: 1190px) {
+  body {--title-bar-height: 100px;}
+  .app-header.title-spec-header {display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 6px 32px;}
+  .app-header.title-spec-header > .brand {grid-column: 1; grid-row: 1;}
+  .app-header.title-spec-header > .header-user {grid-column: 2; grid-row: 1; justify-self: end;}
+  .app-header.title-spec-header .global-nav.liquid-glass-nav {position: relative; left: auto; transform: none; grid-column: 1 / -1; grid-row: 2; justify-self: center; margin: 0 auto;}
+}
+@media (max-width: 720px) {
+  .app-header.title-spec-header {padding: 6px 16px; gap: 4px;}
+  .app-header.title-spec-header .title-spec-brand {width: 104px;}
+  .app-header.title-spec-header .header-user {gap: 6px;}
+  .app-header.title-spec-header #roleName {display: none;}
+  .app-header.title-spec-header .global-nav.liquid-glass-nav {width: 100%;}
+  .app-header.title-spec-header .liquid-glass-nav > button {padding-left: 2px; padding-right: 2px;}
+  .app-header.title-spec-header .liquid-glass-nav .title-nav-label {font-size: 12px !important;}
+  body .demo-tools.title-spec-tools .prototype-bar {right: 16px;}
+}
+@media (max-width: 360px) {
+  .app-header.title-spec-header .title-spec-brand {width: 96px;}
+  .app-header.title-spec-header .liquid-glass-nav .title-nav-label {font-size: 11px !important;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header.title-spec-header .liquid-glass-nav > button {transition: none;}
+  html[data-navigation-pending="true"] .business-nav-progress {animation:none;opacity:1;}
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-header.title-spec-header .global-nav.liquid-glass-nav {background: #f5f5f5; backdrop-filter: none; -webkit-backdrop-filter: none;}
+}
+@media (forced-colors: active) {
+  .app-header.title-spec-header, .app-header.title-spec-header .global-nav.liquid-glass-nav {background: Canvas;}
+  .app-header.title-spec-header .global-nav.liquid-glass-nav {outline: 1px solid ButtonText; box-shadow: none;}
+  .app-header.title-spec-header .liquid-glass-nav > button:is(.selected, [aria-current="page"]) {outline: 2px solid Highlight; outline-offset: -2px; color: Highlight;}
+  .app-header.title-spec-header button:focus-visible {outline-color: Highlight;}
+}

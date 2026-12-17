@@ -1,0 +1,415 @@
+/* ========== 测试用例详情页 ========== */
+.cs {
+  min-height: 100vh;
+  min-width: 1100px;
+}
+
+.cs__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 40px 16px;
+}
+
+.cs__code {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gh-primary);
+  background: rgba(46, 91, 255, 0.09);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.cs__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--gh-text-primary);
+}
+
+.cs__crumb {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+}
+
+.cs__layout {
+  display: flex;
+  gap: 20px;
+  padding: 0 40px 40px;
+  align-items: flex-start;
+}
+
+.cs__content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 测试内容 ---------- */
+.cs-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cs-field__label {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-bottom: 6px;
+}
+
+.cs-field__value {
+  font-size: 14px;
+  color: var(--gh-text-primary);
+  line-height: 1.7;
+}
+
+.cs-field__value--mono {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+.cs-field__quote {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gh-text-secondary);
+  background: #f7f8fb;
+  border-left: 3px solid var(--gh-primary);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+
+.cs-steps-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--gh-text-secondary);
+}
+
+/* ---------- 推理执行：六步流水线 ---------- */
+.cs-infer__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cs-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.cs-steps__wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 168px;
+}
+
+.cs-step {
+  flex: 1;
+  border: 1px solid var(--gh-border);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+
+.cs-step__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f1f4;
+  margin-bottom: 10px;
+}
+
+.cs-step__icon {
+  color: var(--gh-primary);
+}
+
+.cs-step__no {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gh-text-tertiary);
+}
+
+.cs-step__title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-step__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-step__row {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cs-step__label {
+  color: var(--gh-text-tertiary);
+}
+
+.cs-step__value {
+  color: var(--gh-text-primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-step__value--ok {
+  color: #059669;
+}
+
+.cs-steps__arrow {
+  color: var(--gh-text-tertiary);
+  flex-shrink: 0;
+}
+
+/* ---------- 监控图表 + 日志 ---------- */
+.cs-infer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+}
+
+.cs-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cs-chart {
+  background: #f7f8fb;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.cs-chart__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.cs-chart__title {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+}
+
+.cs-log-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 实时曲线小组件 */
+.rtc__value {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 4px;
+}
+
+.rtc__unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gh-text-tertiary);
+}
+
+/* 实时日志面板 */
+.llv {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.llv__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.llv__title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.llv__body {
+  overflow-y: auto;
+  background: #10141c;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.9;
+}
+
+.llv__line {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.llv__time {
+  color: #5b6472;
+  flex-shrink: 0;
+}
+
+.llv__level {
+  flex-shrink: 0;
+  width: 44px;
+  font-weight: 700;
+}
+
+.llv__level--info {
+  color: #58a6ff;
+}
+
+.llv__level--warn {
+  color: #d29922;
+}
+
+.llv__level--error {
+  color: #f85149;
+}
+
+.llv__text {
+  color: #c9d1d9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.llv__empty {
+  color: #5b6472;
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* ---------- 仿真监控：视频 ---------- */
+.cs-videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cs-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #2c3444 0%, #1e2430 70%),
+    #1e2430;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cs-video--main {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 8;
+}
+
+.cs-video__tag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cs-video__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f44336;
+  box-shadow: 0 0 6px #f44336;
+}
+
+.cs-video__play {
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+
+.cs-video__time {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- 仿真监控：截图 ---------- */
+.cs-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.cs-shot__thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: linear-gradient(150deg, #39415a 0%, #232a3a 100%);
+  position: relative;
+}
+
+.cs-shot__label {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cs-shot__time {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 指标值配置 ---------- */
+.mcm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mcm__row {
+  display: grid;
+  grid-template-columns: 1fr 70px 100px 50px 50px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.mcm__row:not(.mcm__row--head) {
+  background: #f7f8fb;
+}
+
+.mcm__row--head {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+}
+
+.mcm__name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mcm__unit {
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+}

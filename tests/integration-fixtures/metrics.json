@@ -1,0 +1,89 @@
+{
+  "version": "v3-metrics-20261117",
+  "taskType": "detection2d",
+  "caseId": "TC-ACC-02",
+  "assessment": "accuracy",
+  "oodOutput": null,
+  "thresholdMode": null,
+  "items": [
+    {
+      "id": "precision",
+      "name": "Precision",
+      "unit": "ratio",
+      "direction": "higher",
+      "comparison": "gte",
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "version": "v3-metrics-20261117",
+      "executionSupported": true,
+      "description": "按约定IoU匹配的TP/(TP+FP)。",
+      "approvedThreshold": null
+    },
+    {
+      "id": "recall",
+      "name": "Recall",
+      "unit": "ratio",
+      "direction": "higher",
+      "comparison": "gte",
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "version": "v3-metrics-20261117",
+      "executionSupported": true,
+      "description": "按约定IoU匹配的TP/(TP+FN)。",
+      "approvedThreshold": null
+    },
+    {
+      "id": "ap50",
+      "name": "诊断 AP50",
+      "unit": "ratio",
+      "direction": "higher",
+      "comparison": "gte",
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "version": "v3-metrics-20261117",
+      "executionSupported": true,
+      "description": "在固定分数过滤协议下，IoU=0.50、101点插值、按有真值类别平均；不等同官方完整基准。",
+      "approvedThreshold": null
+    },
+    {
+      "id": "ap75",
+      "name": "诊断 AP75",
+      "unit": "ratio",
+      "direction": "higher",
+      "comparison": "gte",
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "version": "v3-metrics-20261117",
+      "executionSupported": true,
+      "description": "在固定分数过滤协议下，IoU=0.75的AP。",
+      "approvedThreshold": null
+    },
+    {
+      "id": "map",
+      "name": "诊断 mAP",
+      "unit": "ratio",
+      "direction": "higher",
+      "comparison": "gte",
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "version": "v3-metrics-20261117",
+      "executionSupported": true,
+      "description": "固定IoU序列0.50:0.05:0.95的AP均值，保留分数过滤协议。",
+      "approvedThreshold": null
+    }
+  ],
+  "blockers": [],
+  "judgmentRuleRequired": true,
+  "ruleCombination": "all",
+  "description": "定义描述单位和比较方向；不提供默认通过门槛，也不代表规则已经批准。"
+}

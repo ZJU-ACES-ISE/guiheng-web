@@ -1,0 +1,138 @@
+/* ========== 工作台 ========== */
+.ws {
+  min-height: 100vh;
+  min-width: 1024px;
+}
+
+.ws__body {
+  padding: 12px 40px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.ws__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 22px;
+}
+
+.ws__title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--gh-text-primary);
+}
+
+.ws__count {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gh-text-tertiary);
+  margin-left: 10px;
+}
+
+.ws__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ws__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+/* ---------- 项目卡片 ---------- */
+.ws-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.ws-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 32px rgba(16, 24, 40, 0.09);
+}
+
+.ws-card--clickable {
+  cursor: pointer;
+}
+
+.ws-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ws-card__top .ant-btn {
+  color: var(--gh-text-tertiary);
+}
+
+.ws-card__top .ant-btn:hover {
+  color: var(--gh-primary);
+}
+
+.ws-card__name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.45;
+  color: var(--gh-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ws-card__id {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  color: var(--gh-text-tertiary);
+}
+
+.ws-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ws-card__meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.ws-card__meta-label {
+  color: var(--gh-text-tertiary);
+  font-size: 12px;
+}
+
+.ws-card__meta-value {
+  font-weight: 500;
+  color: var(--gh-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f0f1f4;
+  padding-top: 14px;
+}
+
+.ws-empty {
+  background: #fff;
+  border-radius: 16px;
+  padding: 72px 0;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.05);
+}

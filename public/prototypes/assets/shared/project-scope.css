@@ -1,0 +1,45 @@
+/*
+ * Project-scoped navigation has one fixed vertical rhythm across
+ * Test Configuration, Project Cases, and Project Reports.  The page body
+ * may differ, but switching the three sections must not move this header.
+ */
+:root {
+  --project-scope-top: 10px;
+  --project-scope-bottom: 12px;
+  --project-scope-height: 64px;
+}
+
+.configuration-page .config-workspace,
+.tasks-page .tasks-workspace,
+.tasks-page.is-case-list .tasks-workspace,
+.reports-page.is-project-report .workspace {
+  padding-top: var(--project-scope-top);
+}
+
+.configuration-page .project-context,
+.tasks-page .project-context,
+.reports-page.is-project-report .project-context {
+  min-height: var(--project-scope-height);
+  margin-bottom: var(--project-scope-bottom);
+}
+
+.tasks-page.is-case-list #projectScopeNav .project-context {
+  margin-bottom: var(--project-scope-bottom);
+}
+
+.reports-page.is-project-report .workspace > .project-context {
+  margin-bottom: var(--project-scope-bottom);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --project-scope-top: 8px;
+    --project-scope-bottom: 10px;
+  }
+
+  .configuration-page .project-context,
+  .tasks-page .project-context,
+  .reports-page.is-project-report .project-context {
+    min-height: 0;
+  }
+}

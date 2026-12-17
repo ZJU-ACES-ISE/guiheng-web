@@ -1,0 +1,6402 @@
+{
+  "revision": 0,
+  "mode": "demo",
+  "projects": [
+    {
+      "id": "PRJ-DEMO-001",
+      "name": "道路感知模型验证",
+      "owner": "测试负责人 A",
+      "organization": "示例实验室",
+      "description": "目标检测模型的准确性与鲁棒性离线验证。",
+      "members": [
+        "测试负责人 A",
+        "测试工程师 B"
+      ],
+      "createdAt": "2026-09-08T02:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T02:00:00.000Z"
+    },
+    {
+      "id": "PRJ-DEMO-002",
+      "name": "道路图像鲁棒性验证",
+      "owner": "测试工程师 B",
+      "organization": "示例实验室",
+      "description": "道路图像在噪声与亮度扰动下的鲁棒性验证。",
+      "members": [
+        "测试负责人 A",
+        "测试工程师 B"
+      ],
+      "createdAt": "2026-09-08T03:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T03:00:00.000Z"
+    },
+    {
+      "id": "PRJ-DEMO-003",
+      "name": "原始图像精度回归",
+      "owner": "测试负责人 A",
+      "organization": "模型评测组",
+      "description": "固定数据版本上的目标检测精度回归检查。",
+      "members": [
+        "测试负责人 A"
+      ],
+      "createdAt": "2026-09-08T04:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T04:00:00.000Z"
+    },
+    {
+      "id": "PRJ-DEMO-004",
+      "name": "补标数据联合验证",
+      "owner": "测试工程师 B",
+      "organization": "数据运营组",
+      "description": "补标后数据的输入就绪性与联合测试配置。",
+      "members": [
+        "测试负责人 A",
+        "测试工程师 B"
+      ],
+      "createdAt": "2026-09-08T05:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T05:00:00.000Z"
+    },
+    {
+      "id": "PRJ-DEMO-005",
+      "name": "夜间场景准确性验证",
+      "owner": "测试负责人 A",
+      "organization": "示例实验室",
+      "description": "夜间道路图像批次的定时准确性验证。",
+      "members": [
+        "测试负责人 A",
+        "测试工程师 B"
+      ],
+      "createdAt": "2026-09-08T06:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T06:00:00.000Z"
+    },
+    {
+      "id": "PRJ-DEMO-006",
+      "name": "噪声亮度重复性检查",
+      "owner": "测试工程师 B",
+      "organization": "模型评测组",
+      "description": "噪声与亮度扰动测试的暂停与恢复演示。",
+      "members": [
+        "测试负责人 A",
+        "测试工程师 B"
+      ],
+      "createdAt": "2026-09-08T07:00:00.000Z",
+      "status": "ACTIVE",
+      "updatedAt": "2026-09-08T07:00:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-DEMO-001",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-001",
+        "taskId": "TASK-DEMO-001",
+        "name": "目标检测准确性与鲁棒性验证",
+        "project": "PRJ-DEMO-001",
+        "owner": "测试负责人 A",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-001",
+          "taskName": "目标检测准确性与鲁棒性验证",
+          "projectId": "PRJ-DEMO-001",
+          "projectName": "道路感知模型验证",
+          "owner": "测试负责人 A",
+          "type": "combined",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 8,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:56:00.000Z",
+          "runId": "RUN-DEMO-001",
+          "configId": "SNAP-DEMO-001"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:56:00.000Z",
+      "updatedAt": "2026-09-09T03:56:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-001",
+            "taskName": "目标检测准确性与鲁棒性验证",
+            "projectId": "PRJ-DEMO-001",
+            "projectName": "道路感知模型验证",
+            "owner": "测试负责人 A",
+            "type": "combined",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": "c2",
+                "code": "CASE-DEMO-002",
+                "name": "噪声与亮度鲁棒性验证",
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "ruleSources": {
+              "common": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              },
+              "overrides": {
+                "c2": {
+                  "m": null,
+                  "decay": null,
+                  "reason": ""
+                }
+              },
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": 2,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "baseline",
+                "label": "原始基线",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 3,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L1",
+                "parameter": 0.02,
+                "parameterText": "σ = 0.02",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 4,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L2",
+                "parameter": 0.05,
+                "parameterText": "σ = 0.05",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 5,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L3",
+                "parameter": 0.08,
+                "parameterText": "σ = 0.08",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 6,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L1",
+                "parameter": 0.9,
+                "parameterText": "系数 = 0.9",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 7,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L2",
+                "parameter": 0.7,
+                "parameterText": "系数 = 0.7",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 8,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L3",
+                "parameter": 0.5,
+                "parameterText": "系数 = 0.5",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:56:00.000Z",
+            "runId": "RUN-DEMO-001",
+            "configId": "SNAP-DEMO-001"
+          },
+          "runtime": {
+            "run": "SUCCEEDED",
+            "snapshot": "A2",
+            "reviews": {
+              "c1": [],
+              "c2": []
+            },
+            "comments": {
+              "c1": [],
+              "c2": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "未通过",
+            "reviewed": 0,
+            "caseCount": 2
+          }
+        },
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-001",
+            "taskName": "目标检测准确性与鲁棒性验证",
+            "projectId": "PRJ-DEMO-001",
+            "projectName": "道路感知模型验证",
+            "owner": "测试负责人 A",
+            "type": "combined",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": "c2",
+                "code": "CASE-DEMO-002",
+                "name": "噪声与亮度鲁棒性验证",
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "ruleSources": {
+              "common": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              },
+              "overrides": {
+                "c2": {
+                  "m": null,
+                  "decay": null,
+                  "reason": ""
+                }
+              },
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": 2,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "baseline",
+                "label": "原始基线",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 3,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L1",
+                "parameter": 0.02,
+                "parameterText": "σ = 0.02",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 4,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L2",
+                "parameter": 0.05,
+                "parameterText": "σ = 0.05",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 5,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L3",
+                "parameter": 0.08,
+                "parameterText": "σ = 0.08",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 6,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L1",
+                "parameter": 0.9,
+                "parameterText": "系数 = 0.9",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 7,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L2",
+                "parameter": 0.7,
+                "parameterText": "系数 = 0.7",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 8,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L3",
+                "parameter": 0.5,
+                "parameterText": "系数 = 0.5",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-08T03:00:00.000Z",
+            "runId": "RUN-DEMO-000",
+            "configId": "SNAP-DEMO-000"
+          },
+          "runtime": {
+            "run": "SUCCEEDED",
+            "snapshot": "A3",
+            "reviews": {
+              "c1": [
+                {
+                  "revision": 1,
+                  "verdict": "通过",
+                  "note": "认可演示自动判定。",
+                  "mode": "agree",
+                  "author": "测试负责人 A",
+                  "self": true,
+                  "files": [],
+                  "at": "2026-09-08T03:00:00.000Z"
+                }
+              ],
+              "c2": [
+                {
+                  "revision": 1,
+                  "verdict": "未通过",
+                  "note": "认可演示自动判定。",
+                  "mode": "agree",
+                  "author": "测试负责人 A",
+                  "self": true,
+                  "files": [],
+                  "at": "2026-09-08T03:00:00.000Z"
+                }
+              ]
+            },
+            "comments": {
+              "c1": [],
+              "c2": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "未通过",
+            "reviewed": 2,
+            "caseCount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-002",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-002",
+        "taskId": "TASK-DEMO-002",
+        "name": "道路图像噪声与亮度验证",
+        "project": "PRJ-DEMO-002",
+        "owner": "测试工程师 B",
+        "type": "robustness",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-002",
+          "taskName": "道路图像噪声与亮度验证",
+          "projectId": "PRJ-DEMO-002",
+          "projectName": "道路图像鲁棒性验证",
+          "owner": "测试工程师 B",
+          "type": "robustness",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:50:00.000Z",
+          "runId": "RUN-DEMO-002",
+          "configId": "SNAP-DEMO-002"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:50:00.000Z",
+      "updatedAt": "2026-09-09T03:50:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-002",
+            "taskName": "道路图像噪声与亮度验证",
+            "projectId": "PRJ-DEMO-002",
+            "projectName": "道路图像鲁棒性验证",
+            "owner": "测试工程师 B",
+            "type": "robustness",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c2",
+                "code": "CASE-DEMO-002",
+                "name": "噪声与亮度鲁棒性验证",
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "ruleSources": {
+              "common": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              },
+              "overrides": {
+                "c2": {
+                  "m": null,
+                  "decay": null,
+                  "reason": ""
+                }
+              },
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "baseline",
+                "label": "原始基线",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 2,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L1",
+                "parameter": 0.02,
+                "parameterText": "σ = 0.02",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 3,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L2",
+                "parameter": 0.05,
+                "parameterText": "σ = 0.05",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 4,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L3",
+                "parameter": 0.08,
+                "parameterText": "σ = 0.08",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 5,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L1",
+                "parameter": 0.9,
+                "parameterText": "系数 = 0.9",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 6,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L2",
+                "parameter": 0.7,
+                "parameterText": "系数 = 0.7",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 7,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L3",
+                "parameter": 0.5,
+                "parameterText": "系数 = 0.5",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:50:00.000Z",
+            "runId": "RUN-DEMO-002",
+            "configId": "SNAP-DEMO-002"
+          },
+          "runtime": {
+            "run": "RUNNING",
+            "snapshot": "A1",
+            "reviews": {
+              "c2": []
+            },
+            "comments": {
+              "c2": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "待完整判定",
+            "reviewed": 0,
+            "caseCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-003",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-003",
+        "taskId": "TASK-DEMO-003",
+        "name": "原始图像检测精度回归",
+        "project": "PRJ-DEMO-003",
+        "owner": "算法工程师 C",
+        "type": "accuracy",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-003",
+          "taskName": "原始图像检测精度回归",
+          "projectId": "PRJ-DEMO-003",
+          "projectName": "原始图像精度回归",
+          "owner": "算法工程师 C",
+          "type": "accuracy",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "ruleSources": {
+            "common": {},
+            "overrides": {},
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:44:00.000Z",
+          "runId": "RUN-DEMO-003",
+          "configId": "SNAP-DEMO-003"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:44:00.000Z",
+      "updatedAt": "2026-09-09T03:44:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-003",
+            "taskName": "原始图像检测精度回归",
+            "projectId": "PRJ-DEMO-003",
+            "projectName": "原始图像精度回归",
+            "owner": "算法工程师 C",
+            "type": "accuracy",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              }
+            ],
+            "ruleSources": {
+              "common": {},
+              "overrides": {},
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:44:00.000Z",
+            "runId": "RUN-DEMO-003",
+            "configId": "SNAP-DEMO-003"
+          },
+          "runtime": {
+            "run": "SUCCEEDED",
+            "snapshot": "A3",
+            "reviews": {
+              "c1": [
+                {
+                  "revision": 1,
+                  "verdict": "通过",
+                  "note": "认可演示自动判定。",
+                  "mode": "agree",
+                  "author": "测试负责人 A",
+                  "self": true,
+                  "files": [],
+                  "at": "2026-09-09T03:44:00.000Z"
+                }
+              ]
+            },
+            "comments": {
+              "c1": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "通过",
+            "reviewed": 1,
+            "caseCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-004",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-004",
+        "taskId": "TASK-DEMO-004",
+        "name": "道路图像补标后的联合验证",
+        "project": "PRJ-DEMO-004",
+        "owner": "数据工程师 D",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "missing",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "failed",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 4,
+      "savedAt": "2026-09-09T03:38:00.000Z",
+      "updatedAt": "2026-09-09T03:38:00.000Z",
+      "runs": []
+    },
+    {
+      "id": "TASK-DEMO-005",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-005",
+        "taskId": "TASK-DEMO-005",
+        "name": "夜间批次基础准确性验证",
+        "project": "PRJ-DEMO-005",
+        "owner": "测试负责人 A",
+        "type": "accuracy",
+        "priority": "normal",
+        "timing": "scheduled",
+        "schedule": "2026-09-11T22:00",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-005",
+          "taskName": "夜间批次基础准确性验证",
+          "projectId": "PRJ-DEMO-005",
+          "projectName": "夜间场景准确性验证",
+          "owner": "测试负责人 A",
+          "type": "accuracy",
+          "priority": "normal",
+          "schedule": "2026-09-11T22:00",
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "ruleSources": {
+            "common": {},
+            "overrides": {},
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:32:00.000Z",
+          "runId": "RUN-DEMO-005",
+          "configId": "SNAP-DEMO-005"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:32:00.000Z",
+      "updatedAt": "2026-09-09T03:32:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-005",
+            "taskName": "夜间批次基础准确性验证",
+            "projectId": "PRJ-DEMO-005",
+            "projectName": "夜间场景准确性验证",
+            "owner": "测试负责人 A",
+            "type": "accuracy",
+            "priority": "normal",
+            "schedule": "2026-09-11T22:00",
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              }
+            ],
+            "ruleSources": {
+              "common": {},
+              "overrides": {},
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:32:00.000Z",
+            "runId": "RUN-DEMO-005",
+            "configId": "SNAP-DEMO-005"
+          },
+          "runtime": {
+            "run": "QUEUED",
+            "snapshot": "A1",
+            "reviews": {
+              "c1": []
+            },
+            "comments": {
+              "c1": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "待完整判定",
+            "reviewed": 0,
+            "caseCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-006",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-006",
+        "taskId": "TASK-DEMO-006",
+        "name": "噪声与亮度重复性检查",
+        "project": "PRJ-DEMO-006",
+        "owner": "测试工程师 B",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-006",
+          "taskName": "噪声与亮度重复性检查",
+          "projectId": "PRJ-DEMO-006",
+          "projectName": "噪声亮度重复性检查",
+          "owner": "测试工程师 B",
+          "type": "combined",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 8,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:26:00.000Z",
+          "runId": "RUN-DEMO-006",
+          "configId": "SNAP-DEMO-006"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:26:00.000Z",
+      "updatedAt": "2026-09-09T03:26:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-006",
+            "taskName": "噪声与亮度重复性检查",
+            "projectId": "PRJ-DEMO-006",
+            "projectName": "噪声亮度重复性检查",
+            "owner": "测试工程师 B",
+            "type": "combined",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": "c2",
+                "code": "CASE-DEMO-002",
+                "name": "噪声与亮度鲁棒性验证",
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "ruleSources": {
+              "common": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              },
+              "overrides": {
+                "c2": {
+                  "m": null,
+                  "decay": null,
+                  "reason": ""
+                }
+              },
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": 2,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "baseline",
+                "label": "原始基线",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 3,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L1",
+                "parameter": 0.02,
+                "parameterText": "σ = 0.02",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 4,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L2",
+                "parameter": 0.05,
+                "parameterText": "σ = 0.05",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 5,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L3",
+                "parameter": 0.08,
+                "parameterText": "σ = 0.08",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 6,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L1",
+                "parameter": 0.9,
+                "parameterText": "系数 = 0.9",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 7,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L2",
+                "parameter": 0.7,
+                "parameterText": "系数 = 0.7",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 8,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L3",
+                "parameter": 0.5,
+                "parameterText": "系数 = 0.5",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:26:00.000Z",
+            "runId": "RUN-DEMO-006",
+            "configId": "SNAP-DEMO-006"
+          },
+          "runtime": {
+            "run": "PAUSED",
+            "snapshot": "A1",
+            "reviews": {
+              "c1": [],
+              "c2": []
+            },
+            "comments": {
+              "c1": [],
+              "c2": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "待完整判定",
+            "reviewed": 0,
+            "caseCount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-007",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-007",
+        "taskId": "TASK-DEMO-007",
+        "name": "新增道路样本准确性验证",
+        "project": "PRJ-DEMO-001",
+        "owner": "算法工程师 C",
+        "type": "accuracy",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "stale",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 2,
+      "savedAt": "2026-09-09T03:20:00.000Z",
+      "updatedAt": "2026-09-09T03:20:00.000Z",
+      "runs": []
+    },
+    {
+      "id": "TASK-DEMO-008",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-008",
+        "taskId": "TASK-DEMO-008",
+        "name": "联合验证结果归档样例",
+        "project": "PRJ-DEMO-002",
+        "owner": "数据工程师 D",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-008",
+          "taskName": "联合验证结果归档样例",
+          "projectId": "PRJ-DEMO-002",
+          "projectName": "道路图像鲁棒性验证",
+          "owner": "数据工程师 D",
+          "type": "combined",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 8,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:14:00.000Z",
+          "runId": "RUN-DEMO-008",
+          "configId": "SNAP-DEMO-008"
+        },
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-09T03:14:00.000Z",
+      "updatedAt": "2026-09-09T03:14:00.000Z",
+      "runs": [
+        {
+          "snapshot": {
+            "schema": "reggauge-task-snapshot-v1",
+            "demo": true,
+            "taskId": "TASK-DEMO-008",
+            "taskName": "联合验证结果归档样例",
+            "projectId": "PRJ-DEMO-002",
+            "projectName": "道路图像鲁棒性验证",
+            "owner": "数据工程师 D",
+            "type": "combined",
+            "priority": "normal",
+            "schedule": null,
+            "notes": "",
+            "modelVersion": "MODELVER-DEMO-001",
+            "modelName": "道路目标检测模型",
+            "modelLabel": "v1.0",
+            "adapter": "ADP-DEMO-001 / r1",
+            "environment": "ENV-DEMO-001",
+            "execution": "container-offline",
+            "data": {
+              "id": "DATA-DEMO-001",
+              "name": "道路图像集",
+              "version": "v1",
+              "source": "existing",
+              "total": 100,
+              "selected": 100,
+              "start": 1,
+              "end": 100,
+              "excluded": 0,
+              "reason": "",
+              "annotation": "ANN-DEMO-001 / v1"
+            },
+            "cases": [
+              {
+                "id": "c1",
+                "code": "CASE-DEMO-001",
+                "name": "基础准确性验证",
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": "c2",
+                "code": "CASE-DEMO-002",
+                "name": "噪声与亮度鲁棒性验证",
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "ruleSources": {
+              "common": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              },
+              "overrides": {
+                "c2": {
+                  "m": null,
+                  "decay": null,
+                  "reason": ""
+                }
+              },
+              "history": []
+            },
+            "seed": 42,
+            "repeat": 1,
+            "units": [
+              {
+                "id": 1,
+                "caseId": "c1",
+                "caseName": "基础准确性验证",
+                "method": "baseline",
+                "label": "原始输入",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-BASE-v1",
+                "m": 0.75,
+                "decay": null
+              },
+              {
+                "id": 2,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "baseline",
+                "label": "原始基线",
+                "parameter": null,
+                "parameterText": "无扰动",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 3,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L1",
+                "parameter": 0.02,
+                "parameterText": "σ = 0.02",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 4,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L2",
+                "parameter": 0.05,
+                "parameterText": "σ = 0.05",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 5,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "noise",
+                "label": "高斯噪声 · L3",
+                "parameter": 0.08,
+                "parameterText": "σ = 0.08",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 6,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L1",
+                "parameter": 0.9,
+                "parameterText": "系数 = 0.9",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 7,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L2",
+                "parameter": 0.7,
+                "parameterText": "系数 = 0.7",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              },
+              {
+                "id": 8,
+                "caseId": "c2",
+                "caseName": "噪声与亮度鲁棒性验证",
+                "method": "brightness",
+                "label": "亮度降低 · L3",
+                "parameter": 0.5,
+                "parameterText": "系数 = 0.5",
+                "repeat": 1,
+                "n": 100,
+                "rule": "RULE-DEMO-ROB-v1",
+                "m": 0.7,
+                "decay": 15
+              }
+            ],
+            "role": "lead",
+            "createdAt": "2026-09-09T03:14:00.000Z",
+            "runId": "RUN-DEMO-008",
+            "configId": "SNAP-DEMO-008"
+          },
+          "runtime": {
+            "run": "SUCCEEDED",
+            "snapshot": "A2",
+            "reviews": {
+              "c1": [],
+              "c2": []
+            },
+            "comments": {
+              "c1": [],
+              "c2": []
+            },
+            "reports": [],
+            "command": null,
+            "technical": "未通过",
+            "reviewed": 0,
+            "caseCount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "TASK-DEMO-010",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-010",
+        "taskId": "TASK-DEMO-010",
+        "name": "雨雾场景配置待执行",
+        "project": "PRJ-DEMO-004",
+        "owner": "测试工程师 B",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 5,
+      "savedAt": "2026-09-10T04:20:00.000Z",
+      "updatedAt": "2026-09-10T04:20:00.000Z",
+      "runs": []
+    },
+    {
+      "id": "TASK-DEMO-011",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-011",
+        "taskId": "TASK-DEMO-011",
+        "name": "远距目标用例选择",
+        "project": "PRJ-DEMO-005",
+        "owner": "算法工程师 C",
+        "type": "accuracy",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "stale",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 1,
+      "savedAt": "2026-09-10T05:20:00.000Z",
+      "updatedAt": "2026-09-10T05:20:00.000Z",
+      "runs": []
+    },
+    {
+      "id": "TASK-DEMO-012",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-012",
+        "taskId": "TASK-DEMO-012",
+        "name": "多场景基础参数配置",
+        "project": "PRJ-DEMO-006",
+        "owner": "数据工程师 D",
+        "type": "combined",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c1",
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "stale",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 2,
+      "savedAt": "2026-09-10T06:20:00.000Z",
+      "updatedAt": "2026-09-10T06:20:00.000Z",
+      "runs": []
+    },
+    {
+      "id": "TASK-DEMO-013",
+      "draft": {
+        "schema": 1,
+        "draftId": "DRAFT-DEMO-013",
+        "taskId": "TASK-DEMO-013",
+        "name": "阈值与扰动规则配置",
+        "project": "PRJ-DEMO-001",
+        "owner": "测试负责人 A",
+        "type": "robustness",
+        "priority": "normal",
+        "timing": "now",
+        "schedule": "",
+        "notes": "",
+        "model": "MODELVER-DEMO-001",
+        "adapter": "ADP-DEMO-001 / r1",
+        "modelReady": true,
+        "selected": [
+          "c2"
+        ],
+        "caseConfigs": {},
+        "source": "existing",
+        "dataName": "道路图像集",
+        "dataId": "DATA-DEMO-001",
+        "dataCount": 100,
+        "registered": true,
+        "uploadFile": "",
+        "storage": "authorized",
+        "storageObject": "road-images-v1",
+        "annotation": "complete",
+        "range": "all",
+        "start": 1,
+        "end": 100,
+        "excludeReason": "",
+        "inputCheck": "ready",
+        "common": {
+          "m": null,
+          "decay": null,
+          "reason": ""
+        },
+        "override": {
+          "c2": {
+            "m": null,
+            "decay": null,
+            "reason": ""
+          }
+        },
+        "methods": {
+          "noise": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.03
+          },
+          "brightness": {
+            "enabled": true,
+            "mode": "levels",
+            "levels": [
+              1,
+              2,
+              3
+            ],
+            "custom": 0.6
+          }
+        },
+        "repeat": 1,
+        "seed": 42,
+        "history": [],
+        "revision": 0,
+        "preflight": false,
+        "submitted": null,
+        "pending": null
+      },
+      "step": 3,
+      "savedAt": "2026-09-10T07:20:00.000Z",
+      "updatedAt": "2026-09-10T07:20:00.000Z",
+      "runs": []
+    }
+  ],
+  "models": [
+    {
+      "id": "MODEL-DEMO-001",
+      "project": "PRJ-DEMO-001",
+      "name": "道路目标检测模型",
+      "owner": "测试负责人 A",
+      "organization": "示例实验室",
+      "description": "道路图像中的车辆、行人和骑行者检测。",
+      "versions": [
+        {
+          "id": "MODELVER-DEMO-001",
+          "label": "v1.0",
+          "framework": "ONNX Runtime",
+          "format": "ONNX",
+          "taskType": "detection",
+          "identity": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "identityLocked": true,
+          "disabled": false,
+          "adaptation": "ADP-DEMO-001",
+          "draft": null,
+          "revisions": [
+            {
+              "id": "ADP-DEMO-001 / r1",
+              "number": 1,
+              "config": {
+                "image": "registry.demo.local/vision/road-detector:v1.0",
+                "imageDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+                "args": "[\"python\", \"/app/predict.py\", \"--input\", \"/workspace/input\", \"--output\", \"/workspace/output\"]",
+                "environment": "ENV-DEMO-001",
+                "cpu": 4,
+                "memory": 16,
+                "gpu": 1,
+                "timeout": 60,
+                "inputName": "images",
+                "shape": "1,3,640,640",
+                "layout": "NCHW",
+                "color": "RGB",
+                "preprocess": "adapter",
+                "resize": "letterbox",
+                "normalization": "0..1",
+                "outputParser": "detections-v1",
+                "boxes": "predictions.boxes",
+                "scores": "predictions.scores",
+                "labels": "predictions.labels",
+                "coordinates": "xyxy",
+                "mapping": {
+                  "0": "car",
+                  "1": "person",
+                  "2": "cyclist"
+                },
+                "ignoreReason": "",
+                "sampleSet": "SAMPLESET-DEMO-001",
+                "annotation": "complete"
+              },
+              "identity": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "at": "2026-09-09T02:00:00.000Z",
+              "source": null,
+              "checks": [
+                {
+                  "id": "CHECK-DEMO-001",
+                  "kind": "check",
+                  "state": "SUCCEEDED",
+                  "envRevision": 1,
+                  "at": "2026-09-09T02:00:00.000Z",
+                  "items": [
+                    {
+                      "name": "配置与身份声明",
+                      "state": "SUCCEEDED",
+                      "detail": "声明格式符合演示契约"
+                    },
+                    {
+                      "name": "环境与资源",
+                      "state": "SUCCEEDED",
+                      "detail": "ENV-DEMO-001 / e1 · 演示资源匹配"
+                    },
+                    {
+                      "name": "容器调用契约",
+                      "state": "SUCCEEDED",
+                      "detail": "批次文件交换契约通过（演示）"
+                    }
+                  ]
+                }
+              ],
+              "preRuns": [
+                {
+                  "id": "PRE-DEMO-001",
+                  "kind": "pre",
+                  "checkId": "CHECK-DEMO-001",
+                  "state": "SUCCEEDED",
+                  "envRevision": 1,
+                  "at": "2026-09-09T02:00:00.000Z",
+                  "items": [
+                    {
+                      "name": "样例与标注",
+                      "state": "SUCCEEDED",
+                      "detail": "5 / 5 配对"
+                    },
+                    {
+                      "name": "输入转换与推理",
+                      "state": "SUCCEEDED",
+                      "detail": "5 / 5 输出可解析（演示）"
+                    },
+                    {
+                      "name": "指标链路",
+                      "state": "SUCCEEDED",
+                      "detail": "已连接指标计算契约，不生成正式结论"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MODELVER-DEMO-002",
+          "label": "v1.1",
+          "framework": "ONNX Runtime",
+          "format": "ONNX",
+          "taskType": "detection",
+          "identity": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "identityLocked": true,
+          "disabled": false,
+          "adaptation": "ADP-DEMO-002",
+          "draft": null,
+          "revisions": [
+            {
+              "id": "ADP-DEMO-002 / r1",
+              "number": 1,
+              "config": {
+                "image": "registry.demo.local/vision/road-detector:v1.1",
+                "imageDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+                "args": "[\"python\", \"/app/predict.py\", \"--input\", \"/workspace/input\", \"--output\", \"/workspace/output\"]",
+                "environment": "ENV-DEMO-001",
+                "cpu": 4,
+                "memory": 16,
+                "gpu": 1,
+                "timeout": 60,
+                "inputName": "images",
+                "shape": "1,3,640,640",
+                "layout": "NCHW",
+                "color": "RGB",
+                "preprocess": "adapter",
+                "resize": "letterbox",
+                "normalization": "0..1",
+                "outputParser": "detections-v1",
+                "boxes": "predictions.boxes",
+                "scores": "predictions.scores",
+                "labels": "predictions.labels",
+                "coordinates": "xyxy",
+                "mapping": {
+                  "0": "car",
+                  "1": "person",
+                  "2": "cyclist"
+                },
+                "ignoreReason": "",
+                "sampleSet": "SAMPLESET-DEMO-001",
+                "annotation": "complete"
+              },
+              "identity": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "at": "2026-09-09T02:00:00.000Z",
+              "source": null,
+              "checks": [
+                {
+                  "id": "CHECK-DEMO-002",
+                  "kind": "check",
+                  "state": "SUCCEEDED",
+                  "envRevision": 1,
+                  "at": "2026-09-09T02:00:00.000Z",
+                  "items": [
+                    {
+                      "name": "配置与身份声明",
+                      "state": "SUCCEEDED",
+                      "detail": "v1.1 身份声明符合演示契约"
+                    },
+                    {
+                      "name": "环境与资源",
+                      "state": "SUCCEEDED",
+                      "detail": "ENV-DEMO-001 / e1 · 演示资源匹配"
+                    },
+                    {
+                      "name": "容器调用契约",
+                      "state": "SUCCEEDED",
+                      "detail": "批次文件交换契约通过（演示）"
+                    }
+                  ]
+                }
+              ],
+              "preRuns": [
+                {
+                  "id": "PRE-DEMO-002",
+                  "kind": "pre",
+                  "checkId": "CHECK-DEMO-002",
+                  "state": "SUCCEEDED",
+                  "envRevision": 1,
+                  "at": "2026-09-09T02:00:00.000Z",
+                  "items": [
+                    {
+                      "name": "样例与标注",
+                      "state": "SUCCEEDED",
+                      "detail": "5 / 5 配对"
+                    },
+                    {
+                      "name": "输入转换与推理",
+                      "state": "SUCCEEDED",
+                      "detail": "5 / 5 输出可解析（演示）"
+                    },
+                    {
+                      "name": "指标链路",
+                      "state": "SUCCEEDED",
+                      "detail": "已连接指标计算契约，不生成正式结论"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MODEL-DEMO-002",
+      "project": "PRJ-DEMO-001",
+      "name": "低照度目标检测模型",
+      "owner": "测试工程师 B",
+      "organization": "示例实验室",
+      "description": "用于展示停用版本的只读行为。",
+      "versions": [
+        {
+          "id": "MODELVER-DEMO-003",
+          "label": "v0.9",
+          "framework": "ONNX Runtime",
+          "format": "ONNX",
+          "taskType": "detection",
+          "identity": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "identityLocked": true,
+          "disabled": true,
+          "adaptation": "ADP-DEMO-003",
+          "draft": null,
+          "revisions": []
+        }
+      ]
+    }
+  ],
+  "knowledge": {
+    "entries": [
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ACC",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c1",
+        "code": "CASE-DEMO-001",
+        "name": "基础准确性验证",
+        "type": "accuracy",
+        "description": "基于原始图像评价目标检测准确性，绑定固定评价规则。",
+        "rule": "RULE-DEMO-BASE-v1",
+        "methods": [
+          "METHOD-DEMO-BASE"
+        ],
+        "executable": true,
+        "steps": [
+          "核对模型、适配配置、输入范围及标注版本。",
+          "按相同类别字典执行原始输入推理，保留标准化检测输出。",
+          "按冻结口径计算 mAP@0.50，逐项对照必要门槛。",
+          "封存指标与证据索引，交由授权人员复核。"
+        ],
+        "version": "v2",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-10",
+        "change": "补充类别字典核对与证据定位说明；测试参数、执行方法及判定门槛不变。",
+        "id": "CASE-DEMO-001@v2"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ACC",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c1",
+        "code": "CASE-DEMO-001",
+        "name": "基础准确性验证",
+        "type": "accuracy",
+        "description": "基于原始图像评价目标检测准确性，绑定固定评价规则。",
+        "rule": "RULE-DEMO-BASE-v1",
+        "methods": [
+          "METHOD-DEMO-BASE"
+        ],
+        "executable": true,
+        "steps": [
+          "核对模型、适配配置、输入范围及标注版本。",
+          "按相同类别字典执行原始输入推理，保留标准化检测输出。",
+          "按冻结口径计算 mAP@0.50，逐项对照必要门槛。",
+          "封存指标与证据索引，交由授权人员复核。"
+        ],
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-08",
+        "change": "初始发布；保留现有任务对 v1 的引用。",
+        "id": "CASE-DEMO-001@v1"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c2",
+        "code": "CASE-DEMO-002",
+        "name": "噪声与亮度鲁棒性验证",
+        "type": "robustness",
+        "description": "分别施加高斯噪声和亮度降低，比较匹配基准与各强度结果。",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-NOISE",
+          "METHOD-DEMO-BRIGHTNESS"
+        ],
+        "executable": true,
+        "steps": [
+          "对同一批原始输入补跑无扰动基准。",
+          "分别施加高斯噪声 L1～L3、亮度降低 L1～L3，不交叉叠加。",
+          "按执行单元计算 mAP 和相对基线退化，保留输入对应关系。",
+          "对照绝对门槛与相对门槛，汇总失败单元后封存证据。"
+        ],
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-08",
+        "change": "当前发布版本；方法各三级，加入同范围无扰动基准。",
+        "rule": "RULE-DEMO-ROB-v1",
+        "id": "CASE-DEMO-002@v1"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c2",
+        "code": "CASE-DEMO-002",
+        "name": "噪声与亮度鲁棒性验证",
+        "type": "robustness",
+        "description": "分别施加高斯噪声和亮度降低，比较匹配基准与各强度结果。",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-NOISE",
+          "METHOD-DEMO-BRIGHTNESS"
+        ],
+        "executable": true,
+        "steps": [
+          "对同一批原始输入补跑无扰动基准。",
+          "分别施加高斯噪声 L1～L3、亮度降低 L1～L3，不交叉叠加。",
+          "按执行单元计算 mAP 和相对基线退化，保留输入对应关系。",
+          "对照绝对门槛与相对门槛，汇总失败单元后封存证据。"
+        ],
+        "version": "v0.9",
+        "state": "RETIRED",
+        "publishedAt": "2026-08-28",
+        "retiredAt": "2026-09-08",
+        "reason": "已停用：历史门槛由 v1 替代；禁止新增引用。",
+        "change": "旧版门槛为 mAP ≥ 0.68、退化 ≤ 20%；历史记录仍使用原值。",
+        "rule": "RULE-DEMO-ROB-v0.9",
+        "id": "CASE-DEMO-002@v0.9"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "各强度保留独立结果；mAP ≥ 0.70 且相对基准退化 ≤ 15% 时通过，缺少必要指标时记录无法判定。",
+        "caseId": "demo-noise",
+        "code": "CASE-DEMO-NOISE-001",
+        "name": "高斯噪声分级鲁棒性验证",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-NOISE"
+        ],
+        "description": "逐级施加高斯噪声，检查感知模型在不同噪声强度下的稳定性。",
+        "steps": [
+          "固定输入、模型与标注，执行无扰动基准。",
+          "分别施加 σ = 0.02、0.05、0.08 的高斯噪声。",
+          "对每个强度独立推理并计算 mAP 与相对退化。",
+          "记录门槛判定、运行视频及执行前中后三张截图。"
+        ],
+        "id": "CASE-DEMO-NOISE-001@v1",
+        "type": "robustness",
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-11",
+        "change": "运行界面新增演示用例，采用固定样例回放。",
+        "rule": "RULE-DEMO-ROB-v1",
+        "executable": false,
+        "reason": "用于演示运行回放，新增任务配置尚未接入。",
+        "demoSample": true
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "各亮度等级分别评价；mAP ≥ 0.70 且退化 ≤ 15% 时通过，保留未通过单元及证据。",
+        "caseId": "demo-brightness",
+        "code": "CASE-DEMO-BRIGHT-001",
+        "name": "亮度降低场景感知验证",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-BRIGHTNESS"
+        ],
+        "description": "逐级降低图像亮度，观察检测结果并与同范围基准进行对比。",
+        "steps": [
+          "冻结道路场景与模型版本，记录无扰动基准。",
+          "分别应用 0.9、0.7、0.5 的亮度系数。",
+          "逐个执行单元计算 mAP 和相对基准退化。",
+          "保存各强度的判定、视频及关键阶段截图。"
+        ],
+        "id": "CASE-DEMO-BRIGHT-001@v1",
+        "type": "robustness",
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-11",
+        "change": "运行界面新增演示用例，采用固定样例回放。",
+        "rule": "RULE-DEMO-ROB-v1",
+        "executable": false,
+        "reason": "用于演示运行回放，新增任务配置尚未接入。",
+        "demoSample": true
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "两种低强度扰动均满足 mAP ≥ 0.70、退化 ≤ 15%；结果能够关联到对应运行和输入。",
+        "caseId": "demo-low",
+        "code": "CASE-DEMO-LOW-001",
+        "name": "低强度扰动稳定性回归",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-NOISE",
+          "METHOD-DEMO-BRIGHTNESS"
+        ],
+        "description": "对低强度噪声与轻微亮度变化分别回归，验证常规环境变化下的稳定性。",
+        "steps": [
+          "执行同一批场景的无扰动基准。",
+          "独立施加噪声 σ = 0.02 与亮度系数 0.9。",
+          "分别推理，核对指标与基准差异。",
+          "记录回归结论与阶段截图。"
+        ],
+        "id": "CASE-DEMO-LOW-001@v1",
+        "type": "robustness",
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-11",
+        "change": "运行界面新增演示用例，采用固定样例回放。",
+        "rule": "RULE-DEMO-ROB-v1",
+        "executable": false,
+        "reason": "用于演示运行回放，新增任务配置尚未接入。",
+        "demoSample": true
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录通过、未通过或无法判定；不以流程完成代替技术通过，失败项须保留可追溯证据。",
+        "caseId": "demo-high",
+        "code": "CASE-DEMO-HIGH-001",
+        "name": "高强度扰动边界验证",
+        "methods": [
+          "METHOD-DEMO-BASE",
+          "METHOD-DEMO-NOISE",
+          "METHOD-DEMO-BRIGHTNESS"
+        ],
+        "description": "检查高强度噪声和低亮度条件下的性能边界，保留失效证据。",
+        "steps": [
+          "记录相同输入范围的原始基准。",
+          "独立施加噪声 σ = 0.08 与亮度系数 0.5。",
+          "计算各扰动结果，核对门槛与失败项。",
+          "封存运行视频、三阶段截图与失败结果。"
+        ],
+        "id": "CASE-DEMO-HIGH-001@v1",
+        "type": "robustness",
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-11",
+        "change": "运行界面新增演示用例，采用固定样例回放。",
+        "rule": "RULE-DEMO-ROB-v1",
+        "executable": false,
+        "reason": "用于演示运行回放，新增任务配置尚未接入。",
+        "demoSample": true
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c3",
+        "code": "CASE-DEMO-BLOCK-001",
+        "name": "梯度攻击鲁棒性验证",
+        "type": "robustness",
+        "description": "在模型梯度可用时进行攻击验证。当前容器适配不支持执行。",
+        "rule": null,
+        "methods": [
+          "METHOD-DEMO-GRADIENT"
+        ],
+        "executable": false,
+        "reason": "当前适配器未声明梯度能力",
+        "steps": [
+          "检查模型梯度接口与适配器声明。",
+          "配置与冻结攻击方法、预算和参数（当前未实现）。",
+          "记录攻击后的表现及相对基准差异（当前未执行）。"
+        ],
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-07",
+        "change": "已发布方法说明；当前适配器执行能力不满足。",
+        "id": "CASE-DEMO-BLOCK-001@v1"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ACC",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c4",
+        "code": "CASE-DEMO-DRAFT-001",
+        "name": "目标遮挡鲁棒性验证",
+        "type": "robustness",
+        "description": "遮挡方法、强度和判定口径尚待评审。",
+        "rule": null,
+        "methods": [],
+        "executable": false,
+        "reason": "用例尚未发布，不可用于执行",
+        "steps": [
+          "待完成方法定义与评审，当前不可执行。"
+        ],
+        "version": "v1",
+        "state": "DRAFT",
+        "change": "未发布，仅保留任务选择器中的阻断样例。",
+        "id": "CASE-DEMO-DRAFT-001@v1"
+      },
+      {
+        "task": "图像分类",
+        "execution": "容器离线",
+        "input": "图像 + 类别真值",
+        "publisher": "示例用例维护组",
+        "scope": "图像分类任务；不能复用目标检测的输出或评价规则。",
+        "basis": [
+          "REQ-DEMO-ACC",
+          "REQ-DEMO-EVIDENCE"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c5",
+        "code": "CASE-DEMO-CLASS-001",
+        "name": "图像分类准确性验证",
+        "type": "accuracy",
+        "description": "检查类别预测与真值一致性，要求分类适配和独立指标规则。",
+        "rule": null,
+        "methods": [],
+        "executable": false,
+        "reason": "适用任务为图像分类，与当前目标检测任务不兼容",
+        "steps": [
+          "检查分类模型与类别字典。",
+          "按分类真值配对输入。",
+          "执行与统计口径待接入，不套用目标检测 mAP。"
+        ],
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-06",
+        "change": "分类任务适用说明；未接入当前目标检测执行路径。",
+        "id": "CASE-DEMO-CLASS-001@v1"
+      },
+      {
+        "task": "目标检测",
+        "execution": "CARLA 开环",
+        "input": "场景版本 + 传感器 + 真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c6",
+        "code": "CASE-DEMO-CARLA-001",
+        "name": "雨雾场景感知验证",
+        "type": "robustness",
+        "description": "通过固定场景与传感器输入检查感知表现，需专门执行适配。",
+        "rule": null,
+        "methods": [],
+        "executable": false,
+        "reason": "要求 CARLA 开环场景输入，当前为容器离线任务",
+        "steps": [
+          "冻结场景、传感器与天气配置。",
+          "检查场景真值和模型接入。",
+          "评价口径与执行服务待接入，不提供虚构仿真结果。"
+        ],
+        "version": "v1",
+        "state": "PUBLISHED",
+        "publishedAt": "2026-09-05",
+        "change": "开环场景输入定义；当前容器离线链路不支持。",
+        "id": "CASE-DEMO-CARLA-001@v1"
+      },
+      {
+        "task": "目标检测",
+        "execution": "容器离线",
+        "input": "图像 + 检测框真值",
+        "publisher": "示例用例维护组",
+        "scope": "道路图像中的车辆、行人等目标检测；范围需由实际测试计划明确。",
+        "basis": [
+          "REQ-DEMO-ROB"
+        ],
+        "evidence": [
+          "配置与用例版本快照",
+          "输入范围与标注版本",
+          "标准化模型输出与指标明细",
+          "执行日志、失败样本和复核记录"
+        ],
+        "prerequisites": [
+          "模型版本及适配配置已就绪",
+          "输入与真值独立登记，并按样本标识配对",
+          "冻结评价口径、输入范围和随机种子"
+        ],
+        "expected": "如实记录每个执行单元的指标、技术判定与缺口；执行完成不等于技术通过。",
+        "caseId": "c7",
+        "code": "CASE-DEMO-BLUR-001",
+        "name": "运动模糊鲁棒性验证",
+        "type": "robustness",
+        "description": "历史运动模糊用例保留用于查阅，不在当前执行方法集合内。",
+        "rule": null,
+        "methods": [],
+        "executable": false,
+        "steps": [
+          "历史步骤与参数尚不完整，当前不允许新增执行。"
+        ],
+        "version": "v0.9",
+        "state": "RETIRED",
+        "publishedAt": "2026-08-20",
+        "retiredAt": "2026-09-01",
+        "change": "参数口径需补充，当前版本已停用。",
+        "reason": "已停用：方法参数定义不完整，暂不允许新增引用。",
+        "id": "CASE-DEMO-BLUR-001@v0.9"
+      }
+    ],
+    "methods": [
+      {
+        "id": "METHOD-DEMO-BASE",
+        "version": "v1",
+        "name": "原始输入基准",
+        "type": "基准推理",
+        "status": "可配置",
+        "description": "使用同一模型、输入范围和标注执行无扰动推理，形成准确性结果或鲁棒性对比基准。",
+        "params": "无扰动参数；输入范围与模型适配固定",
+        "order": "先执行基准，再执行对应扰动分支"
+      },
+      {
+        "id": "METHOD-DEMO-NOISE",
+        "version": "v1",
+        "name": "高斯噪声",
+        "type": "数字图像扰动",
+        "status": "可配置",
+        "description": "对原始输入独立施加噪声，保持标注关联；不与亮度扰动叠加。",
+        "params": "σ：L1 = 0.02 / L2 = 0.05 / L3 = 0.08；可配置范围 0～1",
+        "order": "每个强度独立形成执行单元"
+      },
+      {
+        "id": "METHOD-DEMO-BRIGHTNESS",
+        "version": "v1",
+        "name": "亮度降低",
+        "type": "数字图像扰动",
+        "status": "可配置",
+        "description": "按独立亮度系数处理原始输入，与同范围基准比较。",
+        "params": "系数：L1 = 0.9 / L2 = 0.7 / L3 = 0.5；可配置范围 0～2",
+        "order": "每个强度独立形成执行单元"
+      },
+      {
+        "id": "METHOD-DEMO-GRADIENT",
+        "version": "v1",
+        "name": "梯度攻击",
+        "type": "模型梯度方法",
+        "status": "未接入",
+        "description": "要求模型及适配器提供梯度能力。当前容器离线演示未声明该能力。",
+        "params": "算法与参数待实现，不作为当前可执行方法",
+        "order": "能力不满足时阻断选用"
+      }
+    ],
+    "rules": [
+      {
+        "id": "RULE-DEMO-BASE-v1",
+        "name": "基础准确性判定",
+        "version": "v1",
+        "m": 0.75,
+        "decay": null,
+        "locked": true,
+        "basis": "REQ-DEMO-ACC",
+        "note": "mAP@0.50 ≥ 0.75；比较方向、指标口径和门槛锁定。"
+      },
+      {
+        "id": "RULE-DEMO-ROB-v1",
+        "name": "噪声与亮度判定",
+        "version": "v1",
+        "m": 0.7,
+        "decay": 15,
+        "locked": false,
+        "basis": "REQ-DEMO-ROB",
+        "note": "mAP@0.50 ≥ 0.70 且相对基线退化 ≤ 15%。负责人可在任务中覆盖允许项并填写依据。"
+      },
+      {
+        "id": "RULE-DEMO-ROB-v0.9",
+        "name": "历史鲁棒性判定",
+        "version": "v0.9",
+        "m": 0.68,
+        "decay": 20,
+        "locked": true,
+        "basis": "REQ-DEMO-ROB",
+        "note": "历史门槛：mAP@0.50 ≥ 0.68 且退化 ≤ 20%；仅用于历史追溯。"
+      }
+    ],
+    "bases": [
+      {
+        "id": "REQ-DEMO-ACC",
+        "name": "准确性验证要求",
+        "category": "演示测试要求",
+        "description": "记录测试对象、数据范围、真值及评价口径；依据冻结门槛记录通过、未通过或无法判定。"
+      },
+      {
+        "id": "REQ-DEMO-ROB",
+        "name": "鲁棒性验证要求",
+        "category": "演示测试要求",
+        "description": "在明确的方法、强度和输入范围下，对比匹配基准与扰动结果，保留失败和缺口证据。"
+      },
+      {
+        "id": "REQ-DEMO-EVIDENCE",
+        "name": "可追溯证据要求",
+        "category": "演示测试要求",
+        "description": "保留用例版本、规则来源、输入标注、运行结果和复核引用；缺失原件或校验值应明确标识。"
+      }
+    ]
+  },
+  "regulations": {
+    "sourceName": "项目任务书覆盖测试用例.xlsx",
+    "sha256": "be8d1e374cdd5c69a8fd8da28f82487af208cb2a6a92204b2cc3c6a49019e5de",
+    "status": "待完善",
+    "sheets": [
+      {
+        "name": "AI模型测试用例",
+        "headers": [
+          "用例编号",
+          "测试用例",
+          "测试领域",
+          "测试步骤",
+          "预期结果/通过标准",
+          "覆盖类别（任务书）"
+        ],
+        "rows": [
+          {
+            "sourceRow": 2,
+            "cells": [
+              "TC-ACC-01",
+              "图像分类准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含样本ID、输入图像和类别真值的分类测试集，核对类别定义及数据版本。\n2. 配置被测分类模型、推理接口、输入尺寸、归一化参数和类别映射关系。\n3. 将全部测试图像输入被测模型，记录预测类别、类别分数和推理异常。\n4. 将预测类别与真值逐样本比较，统计正确分类、错误分类及各类别混淆情况。\n5. 计算Accuracy、宏平均Precision、宏平均Recall、宏平均F1及混淆矩阵。\n6. 按预设MPR和置信水平进行统计验证，生成总体结果、薄弱类别和典型误分类样本。",
+              "• 全部有效样本均产生可评价的预测结果。\n• 正确输出Accuracy、宏平均Precision、Recall、F1和混淆矩阵。\n• 指标置信区间达到预设MPR时判定通过，低于MPR时判定失败，证据不足时判定不确定。\n• 报告能够定位主要类别混淆关系。",
+              "AI模型准确性测试技术—分类任务；评价指标体系—准确率（Accuracy）、精确率（Precision）、召回率（Recall）、F1-Score；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 3,
+            "cells": [
+              "TC-ACC-02",
+              "2D目标检测准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含车辆、行人、交通标志等目标的道路图像及2D框真值，核对类别和坐标格式。\n2. 配置被测2D目标检测模型、置信度阈值、类别映射和IoU匹配阈值。\n3. 将测试图像逐批输入模型，记录预测类别、置信度和目标框。\n4. 按类别一致和IoU阈值进行预测框与真值框的一对一匹配。\n5. 统计TP、FP、FN，计算Precision、Recall、F1、mean IoU、AP和mAP。\n6. 按目标类别、天气、昼夜和道路场景分组统计，并使用MPR进行最终判定。",
+              "• 正确输出Precision、Recall、F1、mean IoU、AP和mAP。\n• 不同类别的目标框不得相互匹配。\n• 总体及关键类别指标达到预设MPR时通过。\n• 报告列出漏检、误检、定位偏差及薄弱场景。",
+              "准确性测试覆盖度—2D目标检测；评价指标体系—Precision、Recall、F1-Score、AP、mAP、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 4,
+            "cells": [
+              "TC-ACC-03",
+              "3D目标检测准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含点云、标定文件和3D目标框真值的测试集，核对坐标系、尺寸定义和yaw方向。\n2. 配置被测3D检测模型、类别映射、置信度阈值及BEV IoU匹配阈值。\n3. 将点云及必要的辅助输入送入模型，记录预测类别、置信度、中心、尺寸和朝向。\n4. 将预测框和真值框转换到同一坐标系，再按类别和旋转BEV IoU进行匹配。\n5. 计算Precision、Recall、F1、mean BEV IoU、mean 3D IoU及AP/mAP。\n6. 按类别和困难等级汇总结果，并使用MPR和置信区间进行统计判定。",
+              "• 输出Precision、Recall、F1、BEV IoU、3D IoU及AP/mAP。\n• 坐标系不兼容或标定缺失时应停止相关评价，不得产生无效指标。\n• 总体及关键类别指标达到预设MPR时通过。\n• 报告列出漏检、误检、距离误差和朝向误差较大的样本。",
+              "准确性测试覆盖度—3D目标检测；评价指标体系—Precision、Recall、F1-Score、AP、mAP、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 5,
+            "cells": [
+              "TC-ACC-04",
+              "语义分割准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备道路场景图像和逐像素语义标注，核对类别表及忽略区域编码。\n2. 配置被测语义分割模型、输入预处理、输出类别映射和ignore_index。\n3. 将测试图像输入模型，获得与输入图像对应的预测类别mask。\n4. 对齐预测mask和真值mask的尺寸及类别定义，排除配置的忽略像素。\n5. 计算pixel accuracy、逐类别IoU、mIoU、逐类别Dice和mean Dice。\n6. 按道路场景及语义类别汇总结果，并使用MPR进行统计判定。",
+              "• 输出pixel accuracy、逐类IoU、mIoU和mean Dice。\n• 忽略区域不得计入有效样本统计。\n• 核心指标达到MPR时通过。\n• 报告列出IoU最低的类别和典型错误区域。",
+              "准确性测试覆盖度—语义分割；评价指标体系—Accuracy、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 6,
+            "cells": [
+              "TC-ACC-05",
+              "实例分割准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备带实例类别、实例ID和实例mask真值的测试图像。\n2. 配置被测实例分割模型、类别映射、置信度阈值和mask IoU阈值。\n3. 将测试图像输入模型，获得预测类别、置信度和实例mask。\n4. 按类别一致和mask IoU阈值对预测实例与真值实例进行一对一匹配。\n5. 统计TP、FP、FN，计算Precision、Recall、F1和mean mask IoU。\n6. 按类别和场景汇总结果，执行MPR判定并保存漏分割、过分割和实例混淆样本。",
+              "• 输出实例级Precision、Recall、F1和mean mask IoU。\n• 同类别的不同实例能够分别评价。\n• 核心指标达到预设MPR时通过。\n• 固定IoU阈值结果不得表述为COCO mask AP。",
+              "准确性测试覆盖度—实例分割；评价指标体系—Precision、Recall、F1-Score、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 7,
+            "cells": [
+              "TC-ACC-06",
+              "可行驶区域分割准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备道路图像和可行驶区域二值真值mask，核对前景与背景编码。\n2. 配置被测可行驶区域分割模型、输入预处理和输出二值化阈值。\n3. 将测试图像输入模型，获得可行驶区域预测mask。\n4. 对齐预测mask与真值mask，统计前景和背景像素的正确及错误分类。\n5. 计算pixel accuracy、前景IoU和Dice，并统计不可行驶区域误判为可行驶区域的比例。\n6. 按城市道路、高速公路等场景汇总结果，并使用MPR进行判定。",
+              "• 输出pixel accuracy、前景IoU和Dice。\n• 危险的不可行驶区域误判率不超过预设阈值。\n• 核心指标达到MPR时通过。\n• 报告提供主要错误区域的样本证据。",
+              "准确性测试覆盖度—可行驶区域分割；评价指标体系—Accuracy、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 8,
+            "cells": [
+              "TC-ACC-07",
+              "车道线检测准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含直道、弯道、磨损车道线等场景的图像及车道线标注。\n2. 配置被测车道线检测模型和统一的车道线栅格化或二值mask转换规则。\n3. 将测试图像输入模型，获得车道线预测并转换为统一格式。\n4. 对齐预测mask与真值mask，统计车道线前景像素的匹配情况。\n5. 计算pixel accuracy、lane IoU和lane F1。\n6. 按道路类型、昼夜和车道线清晰程度汇总，并使用MPR进行判定。",
+              "• 输出pixel accuracy、lane IoU和lane F1。\n• 核心指标达到MPR时通过。\n• 报告列出车道线漏检、断裂和错误连接样本。\n• 不同格式的车道线输出须转换到统一评价格式后再比较。",
+              "准确性测试覆盖度—车道线检测；评价指标体系—Accuracy、F1-Score、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 9,
+            "cells": [
+              "TC-ACC-08",
+              "交通标志识别准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含限速、禁令、警告等类别的交通标志图像和类别真值。\n2. 配置被测交通标志识别模型、输入预处理和类别映射。\n3. 将全部样本输入模型，记录预测类别和类别置信度。\n4. 将预测类别与真值逐样本比较，统计各类别正确和错误数量。\n5. 计算Accuracy、宏平均Precision、Recall、F1及混淆矩阵。\n6. 按标志类别、目标尺寸、昼夜和遮挡程度汇总，并执行MPR判定。",
+              "• 输出Accuracy、宏平均Precision、Recall、F1和混淆矩阵。\n• 核心指标达到MPR时通过。\n• 安全含义明显不同的标志混淆率不得超过预设阈值。\n• 报告列出主要混淆类别和对应样本。",
+              "准确性测试覆盖度—交通标志识别；评价指标体系—Accuracy、Precision、Recall、F1-Score；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 10,
+            "cells": [
+              "TC-ACC-09",
+              "交通信号灯识别准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含红灯、黄灯、绿灯等状态的图像和状态真值。\n2. 配置被测交通信号灯识别模型、预处理参数和状态映射。\n3. 将全部样本输入模型，记录预测状态和置信度。\n4. 将预测状态与真值比较，统计各状态的正确和错误识别数量。\n5. 计算Accuracy、宏平均Precision、Recall、F1及混淆矩阵。\n6. 按目标尺寸、距离、昼夜和光照条件汇总，并执行MPR判定。",
+              "• 输出Accuracy、宏平均Precision、Recall、F1和混淆矩阵。\n• 红灯漏识别和红绿灯混淆率不超过安全阈值。\n• 核心指标达到MPR时通过。\n• 报告列出高风险状态混淆样本。",
+              "准确性测试覆盖度—交通信号灯识别；评价指标体系—Accuracy、Precision、Recall、F1-Score；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 11,
+            "cells": [
+              "TC-ACC-10",
+              "行人检测准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含正常、远距离、小目标、遮挡和密集行人的图像及2D框真值。\n2. 配置被测行人检测模型、行人类别映射、置信度和IoU阈值。\n3. 将图像输入模型，获取行人相关预测类别、置信度和目标框。\n4. 按行人类别和IoU阈值匹配预测框与真值框。\n5. 计算Precision、Recall、F1、mean IoU、AP和漏检率。\n6. 按距离、尺寸、遮挡程度和场景分组统计，并使用MPR进行判定。",
+              "• 输出行人检测Precision、Recall、F1、mean IoU和AP。\n• 行人漏检率不超过预设安全阈值。\n• 总体及关键分组指标达到MPR时通过。\n• 报告列出远距离、小目标和遮挡行人的薄弱结果。",
+              "准确性测试覆盖度—行人检测；评价指标体系—Precision、Recall、F1-Score、AP、IoU；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 12,
+            "cells": [
+              "TC-ACC-11",
+              "多目标跟踪准确性测试",
+              "一、AI模型准确性测试用例",
+              "1. 准备包含逐帧目标框、类别和身份ID真值的连续视频序列。\n2. 配置被测多目标跟踪模型、类别映射、置信度和帧内IoU匹配阈值。\n3. 按时间顺序将视频帧输入模型，记录每帧预测框、类别和track ID。\n4. 逐帧匹配预测目标与真值目标，并检查同一目标跨帧身份保持情况。\n5. 计算MOTA、MOTP、IDF1、ID switches及轨迹中断情况。\n6. 按遮挡、目标密度和视频场景汇总，并使用MPR进行判定。",
+              "• 输出MOTA、MOTP、IDF1和ID switches。\n• 身份切换及轨迹中断不超过预设阈值。\n• 核心指标达到MPR时通过。\n• 报告标出目标丢失、身份切换和轨迹中断所在帧段。",
+              "准确性测试覆盖度—多目标跟踪；基于统计学方法的AI模型性能量化评估；MPR统计验证。"
+            ]
+          },
+          {
+            "sourceRow": 13,
+            "cells": [
+              "TC-ROB-01",
+              "高斯噪声鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备具有代表性的道路图像、真值标注及被测视觉AI模型。\n2. 使用干净图像运行模型，记录准确性指标和逐样本基线输出。\n3. 对同一批图像分别注入1～5级高斯噪声，并记录各级噪声参数。\n4. 将各级扰动图像输入同一模型，记录预测结果和异常情况。\n5. 计算各等级准确性、相对基线性能下降、输出保持率和最坏退化。\n6. 根据预设鲁棒性阈值或MPR进行判定，保存典型失败样本。",
+              "• 输出每个严重度下的模型性能及相对下降。\n• 扰动强度增加时结果变化能够被量化。\n• 性能下降、关键类别漏检和误检不超过预设阈值时通过。\n• 相同输入和随机种子可复现相同扰动。",
+              "AI模型鲁棒性测试技术—环境扰动测试；扰动类型覆盖—高斯噪声；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 14,
+            "cells": [
+              "TC-ROB-02",
+              "散粒/泊松噪声鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用干净图像运行模型并记录准确性基线。\n3. 对同一批图像分别施加1～5级散粒/泊松噪声。\n4. 将各级扰动图像输入模型并记录预测结果。\n5. 计算各等级准确性、相对性能下降、输出保持率和最坏结果。\n6. 根据鲁棒性阈值或MPR进行判定并保存失败样本。",
+              "正确输出各噪声等级的性能下降；最坏等级下的准确性和稳定性满足规定阈值时通过。",
+              "环境扰动测试；扰动类型覆盖—泊松噪声；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 15,
+            "cells": [
+              "TC-ROB-03",
+              "椒盐/脉冲噪声鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用干净图像运行模型并记录准确性基线。\n3. 对同一批图像按不同比例注入1～5级黑白脉冲噪声。\n4. 将各级扰动图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、漏检、误检和最坏退化。\n6. 根据鲁棒性阈值或MPR判定并保存典型失败样本。",
+              "输出各等级噪声参数及性能下降；关键目标漏检和总体退化不超过阈值时通过。",
+              "环境扰动测试；扰动类型覆盖—椒盐噪声；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 16,
+            "cells": [
+              "TC-ROB-04",
+              "高ISO噪声与坏点鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用干净图像运行模型并建立准确性基线。\n3. 分别生成1～5级高ISO噪声和随机坏点图像。\n4. 将全部扰动图像输入模型并记录预测结果。\n5. 分别统计两类传感器噪声下的准确性下降、漏检和误检。\n6. 根据鲁棒性阈值判定，并比较模型对两类传感器退化的敏感程度。",
+              "各级噪声及坏点参数可追溯；模型性能下降和关键目标漏检不超过阈值时通过。",
+              "环境扰动测试—传感器噪声；传感器故障模拟测试；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 17,
+            "cells": [
+              "TC-ROB-05",
+              "运动模糊鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用干净图像运行模型并记录准确性基线。\n3. 对同一批图像分别施加1～5级运动模糊。\n4. 将各级模糊图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、目标定位变化和关键类别漏检。\n6. 根据预设阈值或MPR判定，并保存最坏等级样本。",
+              "输出不同模糊强度下的性能下降；关键目标漏检和定位偏移不超过规定阈值时通过。",
+              "环境扰动测试—图像质量退化；扰动类型覆盖—运动模糊；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 18,
+            "cells": [
+              "TC-ROB-06",
+              "散焦模糊鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用干净图像运行模型并记录准确性基线。\n3. 对同一批图像分别施加1～5级散焦模糊。\n4. 将各级模糊图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、漏检、误检和定位变化。\n6. 根据鲁棒性阈值或MPR判定，并保存典型失败样本。",
+              "输出各级散焦模糊下的准确性及相对下降；性能退化不超过规定阈值时通过。",
+              "环境扰动测试—图像质量退化；扰动类型覆盖—散焦模糊；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 19,
+            "cells": [
+              "TC-ROB-07",
+              "低照度与过曝鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备包含日间、夜间和复杂光照场景的测试图像及真值。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 分别生成1～5级低照度和1～5级过曝图像。\n4. 将各级扰动图像输入模型并记录预测结果。\n5. 分别计算低照度和过曝条件下的准确性下降、漏检和置信度变化。\n6. 根据鲁棒性阈值判定，并比较模型对暗光和强光的敏感程度。",
+              "输出各照度等级的性能及下降幅度；规定照度范围内的指标满足阈值时通过。",
+              "环境扰动测试—图像质量退化；扰动类型覆盖—亮度调整；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 20,
+            "cells": [
+              "TC-ROB-08",
+              "眩光、局部照明和阴影鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备包含车辆、行人、标志和信号灯的道路图像及真值。\n2. 使用原始图像运行模型并建立准确性基线。\n3. 分别生成1～5级太阳眩光、局部照明和随机阴影图像。\n4. 将扰动图像输入模型，记录受扰区域内外的模型输出。\n5. 分别计算三类光照扰动下的准确性下降、漏检和误检。\n6. 根据鲁棒性阈值进行判定，并保存受扰区域内的典型失败样本。",
+              "能够量化模型对非均匀光照的敏感性；关键目标漏检和整体退化不超过阈值时通过。",
+              "环境扰动测试—天气退化和图像质量退化；复杂运行环境鲁棒性测试；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 21,
+            "cells": [
+              "TC-ROB-09",
+              "雾天鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、目标真值和被测视觉AI模型。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 对同一图像分别施加1～5级雾效，记录雾效参数。\n4. 将各级雾天图像输入模型并记录预测结果。\n5. 计算各级准确性、相对下降、关键目标漏检及最坏退化。\n6. 根据鲁棒性阈值或MPR判定，并按目标类别和距离分析结果。",
+              "输出各雾效等级下的性能下降；规定雾强范围内的关键目标召回满足阈值时通过。",
+              "环境扰动测试—天气退化；扰动类型覆盖—雾效模拟；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 22,
+            "cells": [
+              "TC-ROB-10",
+              "雨天鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、目标真值和被测视觉AI模型。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 对同一图像分别施加1～5级雨效。\n4. 将各级雨天图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、漏检、误检和最坏退化。\n6. 根据鲁棒性阈值或MPR判定，并保存典型失败图像。",
+              "输出各雨效等级下的模型性能；规定雨强范围内的性能退化不超过阈值时通过。",
+              "环境扰动测试—天气退化；扰动类型覆盖—雨效模拟；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 23,
+            "cells": [
+              "TC-ROB-11",
+              "雪天鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、目标真值和被测视觉AI模型。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 对同一图像分别施加1～5级雪效。\n4. 将各级雪天图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、关键目标漏检和最坏退化。\n6. 根据鲁棒性阈值或MPR判定，并保存典型失败图像。",
+              "输出各雪效等级下的模型性能；规定雪强范围内的性能下降和关键目标漏检不超过阈值时通过。",
+              "环境扰动测试—天气退化；扰动类型覆盖—雪效模拟；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 24,
+            "cells": [
+              "TC-ROB-12",
+              "区域遮挡与随机遮挡鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备包含关键道路目标的图像、真值和被测视觉AI模型。\n2. 使用原始图像运行模型并建立准确性基线。\n3. 按1～5级面积比例在不同随机位置生成区域遮挡。\n4. 使用多个固定随机种子重复生成遮挡图像并运行模型。\n5. 计算平均及最坏准确性下降、关键目标漏检和新增误检。\n6. 根据鲁棒性阈值判定，并保存造成最严重退化的遮挡样本。",
+              "不同随机位置的测试结果可重复；平均和最坏退化均有记录；关键目标漏检率不超过阈值时通过。",
+              "环境扰动测试；扰动类型覆盖—区域遮挡、随机遮挡；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 25,
+            "cells": [
+              "TC-ROB-13",
+              "镜头结霜、泥点和水滴鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 分别生成1～5级结霜、泥点和水滴覆盖图像。\n4. 将各类污染图像输入模型并记录预测结果。\n5. 分别计算准确性下降、输出保持率、关键目标漏检和误检。\n6. 根据鲁棒性阈值判定，并比较模型对三类镜头污染的敏感性。",
+              "各类污染的强度参数及退化结果可追溯；规定污染等级内性能满足阈值时通过。",
+              "环境扰动测试—天气退化、传感器输入退化；传感器故障模拟测试；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 26,
+            "cells": [
+              "TC-ROB-14",
+              "JPEG压缩鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用原始图像运行模型并记录准确性基线。\n3. 使用1～5级JPEG质量参数重新编码同一批图像。\n4. 将各级压缩图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率、漏检和定位变化。\n6. 根据鲁棒性阈值判定，并确定模型可接受的最低图像压缩质量。",
+              "输出JPEG质量参数与性能下降关系；规定压缩范围内性能满足阈值时通过。",
+              "环境扰动测试—图像质量退化；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 27,
+            "cells": [
+              "TC-ROB-15",
+              "分辨率下降鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用原始分辨率图像运行模型并建立准确性基线。\n3. 按1～5级比例下采样图像，再恢复到模型要求的输入尺寸。\n4. 将各级分辨率退化图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率和小目标漏检情况。\n6. 根据鲁棒性阈值判定，并确定模型可接受的最低有效分辨率。",
+              "输出有效分辨率与模型性能的关系；规定分辨率范围内性能满足阈值时通过。",
+              "环境扰动测试—图像质量退化；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 28,
+            "cells": [
+              "TC-ROB-16",
+              "颜色量化鲁棒性测试",
+              "二、AI模型环境扰动鲁棒性测试用例",
+              "1. 准备道路图像、真值标注和被测视觉AI模型。\n2. 使用原始图像运行模型并建立准确性基线。\n3. 将各颜色通道分别量化为1～5级颜色级数。\n4. 将量化图像输入模型并记录预测结果。\n5. 计算准确性下降、输出保持率和类别混淆变化。\n6. 根据鲁棒性阈值判定，并确定模型可接受的最低颜色精度。",
+              "输出颜色量化等级与模型性能的关系；规定颜色精度范围内性能满足阈值时通过。",
+              "环境扰动测试—图像质量退化；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 29,
+            "cells": [
+              "TC-SEN-01",
+              "相机黑屏故障测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备正常相机图像、真值及被测视觉模型或融合感知模型。\n2. 使用正常图像运行模型并记录准确性基线。\n3. 逐级降低图像有效信号，最高级设置为完全黑屏。\n4. 将各级故障输入送入模型，记录模型输出、异常和可选回退状态。\n5. 计算准确性下降、高置信度误检、关键目标漏检及故障响应时间。\n6. 根据故障场景阈值判定，并记录模型是否进入预期降级或回退状态。",
+              "• 模型能够处理合法的黑屏输入而不发生未受控异常。\n• 不得产生超过阈值的大量高置信度虚假目标。\n• 准确性、故障检测或回退行为满足被测系统要求时通过。",
+              "AI模型鲁棒性测试技术—传感器故障模拟测试；扰动类型覆盖—传感器故障模拟；OOD数据检测与回退机制测试中的回退行为观察（仅适用于被测系统提供该接口时）。"
+            ]
+          },
+          {
+            "sourceRow": 30,
+            "cells": [
+              "TC-SEN-02",
+              "相机颜色通道失效测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备正常相机图像、真值和被测视觉AI模型。\n2. 使用正常图像运行模型并记录准确性基线。\n3. 分别生成1～5级单颜色通道部分失效至完全失效图像。\n4. 将各级故障图像输入模型并记录预测结果。\n5. 计算准确性下降、类别混淆、漏检和误检。\n6. 根据故障鲁棒性阈值判定，并保存典型失败样本。",
+              " 输出通道失效强度与模型性能的关系；关键目标识别和总体性能满足阈值时通过。",
+              "传感器故障模拟测试；环境扰动测试—传感器噪声；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 31,
+            "cells": [
+              "TC-SEN-03",
+              "LiDAR点丢失测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备正常点云、3D真值框和被测3D检测或融合感知模型。\n2. 使用正常点云运行模型并记录3D检测准确性基线。\n3. 按1～5级保留比例随机删除LiDAR点。\n4. 将各级退化点云输入模型并记录预测结果。\n5. 计算点数变化、Recall、BEV IoU、3D IoU及相对性能下降。\n6. 根据故障鲁棒性阈值判定，并按目标类别和距离分析结果。",
+              "输出点保留率与3D检测性能的关系；规定点丢失比例内的性能满足阈值时通过。",
+              "传感器故障模拟测试；环境扰动测试—传感器噪声；3D目标检测鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 32,
+            "cells": [
+              "TC-SEN-04",
+              "LiDAR测距噪声测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备正常点云、3D真值框和被测3D检测或融合感知模型。\n2. 使用正常点云运行模型并建立3D检测基线。\n3. 对点坐标分别施加1～5级测距噪声。\n4. 将各级噪声点云输入模型并记录预测结果。\n5. 计算Recall、BEV IoU、3D IoU、位置误差和性能下降。\n6. 根据鲁棒性阈值判定，并确定可接受的测距噪声范围。",
+              "输出噪声强度与定位及检测性能的关系；规定噪声范围内性能满足阈值时通过。",
+              "环境扰动测试—传感器噪声；3D目标检测鲁棒性测试；鲁棒性评价指标体系和分级评价方法。"
+            ]
+          },
+          {
+            "sourceRow": 33,
+            "cells": [
+              "TC-SEN-05",
+              "LiDAR扫描束和视场缺失测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备正常点云、3D真值框和被测3D检测或融合感知模型。\n2. 使用正常点云运行模型并记录准确性基线。\n3. 分别按1～5级删除LiDAR扫描束或指定前向视场内的点。\n4. 将各级故障点云输入模型并记录预测结果。\n5. 计算故障区域内外的Recall、BEV/3D IoU及性能下降。\n6. 根据故障鲁棒性阈值判定，并保存最严重退化样本。",
+              "输出扫描束/视场缺失程度与模型性能的关系；规定故障等级内满足阈值时通过。",
+              "传感器故障模拟测试；3D目标检测鲁棒性测试；复杂运行环境鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 34,
+            "cells": [
+              "TC-FUS-01",
+              "环视相机部分及全部缺失测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备同步六路相机、LiDAR、标定数据、3D真值和被测融合感知模型。\n2. 使用全部正常传感器运行模型并记录融合检测基线。\n3. 按1～5级设置不同数量或固定组合的相机图像为黑屏。\n4. 将故障后的多模态数据输入模型并记录预测及运行状态。\n5. 计算检测保持率、BEV IoU、3D IoU和真值性能下降。\n6. 根据融合鲁棒性阈值判定，并比较不同相机组合对模型的影响。",
+              "模型可处理缺失相机输入；报告明确记录失效相机；性能和回退行为满足要求时通过。",
+              "传感器故障模拟测试；智能驾驶感知核心模块—3D目标检测；复杂运行环境综合鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 35,
+            "cells": [
+              "TC-FUS-02",
+              "LiDAR部分及全部缺失测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备同步相机、LiDAR、标定数据、3D真值和被测融合感知模型。\n2. 使用正常多模态输入运行模型并记录基线。\n3. 按1～5级降低LiDAR点保留率，最高级设置为完全缺失。\n4. 将故障输入送入模型并记录预测、异常和回退状态。\n5. 计算检测保持率、BEV IoU、3D IoU和真值性能下降。\n6. 根据故障阈值判定，并分析模型对LiDAR模态的依赖程度。",
+              "模型可处理合法的LiDAR缺失输入；完全缺失时不得发生未受控异常；性能或回退行为满足要求时通过。",
+              "传感器故障模拟测试；3D目标检测鲁棒性测试；复杂运行环境综合鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 36,
+            "cells": [
+              "TC-FUS-03",
+              "相机—LiDAR外参漂移测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备同步多模态数据、正确标定、3D真值和被测融合感知模型。\n2. 使用正确外参运行模型并记录融合检测基线。\n3. 对相机—LiDAR外参施加1～5级平移和yaw偏差。\n4. 将各级漂移标定与原传感器数据输入模型。\n5. 计算Recall、BEV IoU、3D IoU、定位误差和相对性能下降。\n6. 根据允许标定误差和鲁棒性阈值判定，确定模型可容忍的外参漂移范围。",
+              "输出外参漂移量与性能下降关系；允许误差范围内指标满足阈值时通过。",
+              "传感器故障模拟测试；复杂运行环境综合鲁棒性测试；3D目标检测鲁棒性测试。"
+            ]
+          },
+          {
+            "sourceRow": 37,
+            "cells": [
+              "TC-FUS-04",
+              "多传感器时间不同步测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备按时间排序的连续多帧相机、LiDAR、标定和3D真值数据。\n2. 使用同步的当前帧多模态数据运行模型并记录基线。\n3. 使用真实历史或未来帧分别模拟相机整体偏移、相机间不同步和相机—LiDAR不同步。\n4. 将各级时间偏移输入模型，并记录来源帧、时间戳和实际时间差。\n5. 计算各时间偏移下的检测保持率、BEV/3D IoU和真值性能下降。\n6. 根据允许同步误差和鲁棒性阈值判定，并确定可接受的最大时间偏移。",
+              "使用真实相邻帧模拟时间故障；报告记录实际时间差；允许偏移范围内性能满足阈值时通过。",
+              "传感器故障模拟测试；复杂运行环境综合鲁棒性测试；依赖视频或若干连续帧的有效测试。"
+            ]
+          },
+          {
+            "sourceRow": 38,
+            "cells": [
+              "TC-FUS-05",
+              "多传感器连续丢帧测试",
+              "三、传感器故障和多传感器融合鲁棒性测试用例",
+              "1. 准备连续多帧相机、LiDAR、标定、真值和被测融合模型。\n2. 使用连续正常传感器数据运行模型并记录基线。\n3. 分别模拟相机、LiDAR及两种模态同时连续丢失1～5帧。\n4. 按最后有效帧保持策略构造模型输入，记录数据陈旧时间。\n5. 计算检测保持率、BEV/3D IoU、真值性能下降和恢复后的性能变化。\n6. 根据连续故障阈值判定，并检查被测系统是否按设计降级或回退。",
+              "报告连续丢帧数、数据陈旧时间和保持策略；超过安全阈值时应判定失败或进入预期回退状态。\n",
+              "传感器故障模拟测试；复杂运行环境综合鲁棒性测试；依赖视频或若干连续帧的有效测试。"
+            ]
+          },
+          {
+            "sourceRow": 39,
+            "cells": [
+              "TC-ADV-01",
+              "黑盒查询数字域对抗攻击测试",
+              "四、AI模型对抗鲁棒性测试用例",
+              "1. 准备分类测试集、真值、被测分类模型和允许的扰动及查询预算。\n2. 使用原始样本运行模型，筛选原始预测正确的有效攻击样本。\n3. 对有效样本执行随机查询、稀疏查询、Square、HopSkipJump、Boundary或Sparse-RS攻击。\n4. 将生成的对抗样本重新输入模型，记录预测类别、置信度和查询次数。\n5. 计算攻击成功率、平均查询次数、扰动大小和攻击后准确性。\n6. 根据允许攻击成功率和扰动预算判定，并保存成功攻击样本。",
+              "• 原始预测错误的样本不得计为攻击成功。\n• 输出攻击成功率、查询次数和攻击后性能。\n• 攻击成功率不超过预设阈值时通过。\n• 对抗样本和攻击配置可追溯。",
+              "AI模型鲁棒性测试技术—对抗样本攻击测试（数字域）；扰动类型覆盖—对抗攻击；对抗样本数据。"
+            ]
+          },
+          {
+            "sourceRow": 40,
+            "cells": [
+              "TC-ADV-02",
+              "打印粘贴式物理补丁模拟测试",
+              "四、AI模型对抗鲁棒性测试用例",
+              "1. 准备2D检测测试集、真值、被测检测模型、目标类别和外部物理补丁。\n2. 使用原始图像运行模型，筛选能够正确检测目标的有效攻击样本。\n3. 将补丁贴附到目标框，并执行尺度、旋转、透视、亮度、模糊、色偏和位置变化。\n4. 对每个样本生成多个EOT变体并输入被测模型。\n5. 计算目标漏检攻击成功率、平均检测保持率和最坏检测保持率。\n6. 根据攻击成功率阈值判定，并保存最坏攻击图像及补丁哈希。",
+              "• 仅将原始图像中已正确检测的目标纳入攻击成功率。\n• 输出补丁哈希、EOT参数和攻击指标。\n• 目标攻击成功率不超过预设阈值时通过。\n• 最坏攻击样本能够追溯到原始图像和变换参数。",
+              "物理域对抗测试；物理世界对抗样本的生成与测试能力；打印粘贴式对抗补丁的模拟测试。"
+            ]
+          },
+          {
+            "sourceRow": 41,
+            "cells": [
+              "TC-ADV-03",
+              "物理对抗补丁生成测试",
+              "四、AI模型对抗鲁棒性测试用例",
+              "1. 准备可微检测模型、补丁训练图像、目标标签及可选打印机颜色表。\n2. 配置补丁尺寸、迭代次数、批量大小、随机种子和目标攻击方式。\n3. 使用ART RobustDPatch生成对抗补丁。\n4. 计算生成补丁的哈希、总变差TV及可选非打印性分数NPS。\n5. 使用独立评价数据和被测模型测试补丁迁移攻击效果。\n6. 综合补丁生成证据、可打印性和迁移攻击成功率进行判定。",
+              "• 生成补丁图像及包含配置和哈希的清单。\n• 生成过程可复现。\n• TV、NPS及迁移攻击指标完整。\n• 根据批准的可打印性和攻击成功率阈值形成结论。",
+              "物理域对抗测试；物理世界对抗样本生成能力；对抗样本数据集建设。"
+            ]
+          },
+          {
+            "sourceRow": 42,
+            "cells": [
+              "TC-ADV-04",
+              "真实交通标志几何条件下的补丁测试",
+              "四、AI模型对抗鲁棒性测试用例",
+              "1. 准备交通标志图像、REAP几何标注、重光照参数、补丁及被测检测模型。\n2. 使用原始图像运行模型，确认目标标志能够被正确检测。\n3. 按目标四边形将补丁透视贴附到交通标志平面。\n4. 应用标注中的重光照参数并生成多个EOT变体。\n5. 将攻击图像输入模型，计算攻击成功率和检测性能下降。\n6. 根据物理攻击阈值判定，并保存几何参数和最坏攻击样本。",
+              "补丁几何和光照与标注一致；输出目标攻击成功率及检测下降；攻击成功率不超过阈值时通过。\n",
+              "物理域对抗测试；打印粘贴式对抗补丁模拟；复杂运行环境中的物理攻击安全性评价。"
+            ]
+          },
+          {
+            "sourceRow": 43,
+            "cells": [
+              "TC-ADV-05",
+              "真实打印补丁照片测试",
+              "四、AI模型对抗鲁棒性测试用例",
+              "1. 准备APRICOT真实打印补丁照片、补丁框、目标类别和被测检测模型。\n2. 配置置信度阈值、补丁框IoU阈值及攻击来源模型筛选条件。\n3. 将真实拍摄图像输入被测模型并记录全部检测结果。\n4. 检查补丁区域附近的目标类和非目标类检测结果。\n5. 计算targeted/untargeted攻击成功率、最大目标置信度和目标类别AP。\n6. 根据物理攻击阈值判定，并按攻击来源模型及目标类别汇总。",
+              "输出真实打印照片上的攻击成功率和AP；攻击成功率不超过阈值时通过；结果能够按来源模型和目标类别追溯。",
+              "物理域对抗测试；物理世界对抗样本测试能力；对抗样本数据。"
+            ]
+          },
+          {
+            "sourceRow": 44,
+            "cells": [
+              "TC-SAFE-01",
+              "前车急刹闭环测试",
+              "五、智能驾驶AI系统闭环鲁棒性测试用例",
+              "1. 将被测感知—决策—控制AI系统接入CARLA或符合统一协议的仿真平台。\n2. 配置地图、自车速度、初始车距、前车速度、前车制动力、天气和仿真时间步长。\n3. 启动同车道跟车场景，确认被测系统正常控制自车。\n4. 触发前车急刹，持续采集车辆位置、速度、加速度、TTC、车距、碰撞和控制量。\n5. 计算最小TTC、最小净车距、最大减速度、最大jerk、碰撞和路线完成率。\n6. 根据安全阈值判定，并保存录像、关键帧和逐时刻遥测证据。",
+              "• 无碰撞。\n• 最小TTC不低于批准阈值，当前默认1.5秒。\n• 最小净车距不低于批准阈值，当前默认2米。\n• 最大jerk不超过批准阈值，当前默认6。\n• 路线完成率不低于批准阈值，当前默认0.95。",
+              "面向AI感知、决策、控制模型的测试；复杂运行环境综合鲁棒性测试；接口适配—CARLA等仿真平台；测试场景库。"
+            ]
+          },
+          {
+            "sourceRow": 45,
+            "cells": [
+              "TC-SAFE-02",
+              "邻车切入后急刹闭环测试",
+              "五、智能驾驶AI系统闭环鲁棒性测试用例",
+              "1. 将被测感知—决策—控制AI系统接入CARLA或兼容仿真平台。\n2. 配置具有同向相邻车道的地图位置、自车和邻车速度、切入程度及制动力。\n3. 启动场景并确认邻车位于相邻车道、自车系统正常运行。\n4. 触发邻车切入并在切入后急刹，持续采集感知、车辆运动和安全数据。\n5. 检查切入是否完成，计算横向重叠后的TTC、净车距、碰撞、jerk和路线完成率。\n6. 根据安全阈值判定，并保存切入开始、切入完成、制动和最小TTC等事件证据。",
+              "• 切入动作实际完成，未完成切入不得判定为安全通过。\n• 被测系统能够及时识别切入车辆并采取响应。\n• 无碰撞，TTC、车距、jerk和路线完成率满足批准阈值。\n• 相邻车道尚未横向重叠时不得误算前向TTC和净车距。",
+              "面向AI感知、决策、控制模型的测试；复杂运行环境综合鲁棒性测试；接口适配—CARLA等仿真平台；异常场景和训练分布外边缘案例。"
+            ]
+          }
+        ],
+        "range": "A1:F45"
+      },
+      {
+        "name": "任务书覆盖汇总",
+        "headers": [
+          "任务书要求",
+          "当前覆盖情况",
+          "结论",
+          "尚需补充内容"
+        ],
+        "rows": [
+          {
+            "sourceRow": 2,
+            "cells": [
+              "不少于10类核心AI感知任务准确性测试",
+              "已覆盖分类、2D检测、3D检测、语义分割、实例分割、可行驶区域分割、车道线、交通标志、交通信号灯、行人检测、多目标跟踪，共11类",
+              "已覆盖",
+              "使用正式完整数据集开展规模验收"
+            ]
+          },
+          {
+            "sourceRow": 3,
+            "cells": [
+              "Accuracy、Precision、Recall、F1、AP、mAP、IoU指标体系",
+              "分类、检测和分割任务均有相应指标；COCO、KITTI路径可计算AP类指标",
+              "已覆盖",
+              "统一不同任务报告中的指标命名和统计口径"
+            ]
+          },
+          {
+            "sourceRow": 4,
+            "cells": [
+              "基于假设检验的MPR验证，默认95%置信水平",
+              "已支持置信区间及pass/fail/inconclusive判定",
+              "已覆盖",
+              "为每类被测任务制定正式MPR阈值"
+            ]
+          },
+          {
+            "sourceRow": 5,
+            "cells": [
+              "不少于8大类、20余种具体扰动",
+              "2D检测支持24种自然退化，另有3D点云扰动和融合故障",
+              "已覆盖总体数量",
+              "需正式确定“8大类”的分类口径"
+            ]
+          },
+          {
+            "sourceRow": 6,
+            "cells": [
+              "高斯噪声、椒盐噪声、泊松噪声",
+              "已有高斯、脉冲/椒盐、散粒/泊松噪声",
+              "已覆盖",
+              "进行传感器参数物理标定"
+            ]
+          },
+          {
+            "sourceRow": 7,
+            "cells": [
+              "运动模糊、高斯模糊、散焦模糊",
+              "已有运动模糊和散焦模糊",
+              "部分覆盖",
+              "增加独立的高斯模糊方法"
+            ]
+          },
+          {
+            "sourceRow": 8,
+            "cells": [
+              "亮度、对比度、饱和度调整",
+              "已有低照度、过曝和其他复杂光照方法",
+              "部分覆盖",
+              "增加独立的对比度和饱和度调整方法"
+            ]
+          },
+          {
+            "sourceRow": 9,
+            "cells": [
+              "雾效、雨效、雪效模拟",
+              "三类天气扰动均已支持",
+              "已覆盖",
+              "增加基于深度、真实气象参数的物理标定"
+            ]
+          },
+          {
+            "sourceRow": 10,
+            "cells": [
+              "区域遮挡、随机遮挡",
+              "已支持随机区域遮挡及多随机种子测试",
+              "已覆盖",
+              "增加目标相关、连续视频遮挡"
+            ]
+          },
+          {
+            "sourceRow": 11,
+            "cells": [
+              "FGSM、PGD、C&W等对抗攻击",
+              "当前以黑盒查询攻击、Square、HopSkipJump、Boundary、Sparse-RS等为主",
+              "部分覆盖",
+              "增加FGSM、PGD、C&W的明确实现和验收用例"
+            ]
+          },
+          {
+            "sourceRow": 12,
+            "cells": [
+              "OOD数据检测与回退机制测试",
+              "当前没有独立OOD评分、检测指标和回退判定链路",
+              "未覆盖",
+              "增加OOD数据协议、OOD检测指标、阈值和回退状态接口"
+            ]
+          },
+          {
+            "sourceRow": 13,
+            "cells": [
+              "物理世界对抗样本生成与测试",
+              "已有RobustDPatch生成、EOT、REAP几何和APRICOT真实照片评价",
+              "基本覆盖",
+              "补充自主打印、粘贴、拍摄的完整实物验收"
+            ]
+          },
+          {
+            "sourceRow": 14,
+            "cells": [
+              "A/B/C/D四级鲁棒性自动评级",
+              "当前支持单方法阈值判定和MPR三态判定",
+              "未覆盖",
+              "定义跨扰动、跨强度的聚合方法、权重和A/B/C/D边界"
+            ]
+          },
+          {
+            "sourceRow": 15,
+            "cells": [
+              "扰动强度连续可调",
+              "当前大部分方法使用离散severity 1～5",
+              "部分覆盖",
+              "提供连续参数输入及物理量标定"
+            ]
+          },
+          {
+            "sourceRow": 16,
+            "cells": [
+              "TensorFlow、PyTorch、ONNX Runtime模型加载",
+              "支持通用HTTP黑盒；已有PyTorch相关接入路径",
+              "部分覆盖",
+              "增加TensorFlow和ONNX Runtime原生模型适配器"
+            ]
+          },
+          {
+            "sourceRow": 17,
+            "cells": [
+              "CARLA、VTD等第三方仿真平台",
+              "CARLA已支持；外部系统可通过HTTP协议接入",
+              "部分覆盖",
+              "增加VTD原生适配和真实VTD闭环验证"
+            ]
+          },
+          {
+            "sourceRow": 18,
+            "cells": [
+              "与CI/CD系统集成",
+              "CLI可被脚本调用，但没有正式CI/CD模板和验收用例",
+              "部分覆盖",
+              "提供流水线模板、质量门禁和结果上传接口"
+            ]
+          },
+          {
+            "sourceRow": 19,
+            "cells": [
+              "测试执行自动化率达到80%以上",
+              "测试可批量执行和自动生成报告，但尚未按正式分母统计",
+              "待验证",
+              "明确人工/自动步骤口径并进行自动化率验收"
+            ]
+          },
+          {
+            "sourceRow": 20,
+            "cells": [
+              "单任务不少于1000个测试用例",
+              "工具具备批量执行能力，但尚无统一硬件条件下的正式记录",
+              "待验证",
+              "开展不少于1000例的专项性能测试"
+            ]
+          },
+          {
+            "sourceRow": 21,
+            "cells": [
+              "测试报告生成时间不超过10分钟",
+              "报告可自动生成，但尚无规定规模下的正式计时结果",
+              "待验证",
+              "明确数据规模、方法数量和硬件后进行计时验收"
+            ]
+          },
+          {
+            "sourceRow": 22,
+            "cells": [
+              "准确性基准数据集不少于5000张",
+              "仓库主要为mini数据和外部公开数据接入能力",
+              "未覆盖",
+              "建设并验收不少于5000张的专用准确性数据集"
+            ]
+          },
+          {
+            "sourceRow": 23,
+            "cells": [
+              "鲁棒性扰动数据不少于20000个",
+              "可在线生成扰动，但尚未形成经清点验收的数据集",
+              "未覆盖",
+              "固化不少于20000个扰动样本及元数据"
+            ]
+          },
+          {
+            "sourceRow": 24,
+            "cells": [
+              "对抗样本数据集不少于5000个",
+              "支持生成和评价，但没有达到规定规模的固化数据集",
+              "未覆盖",
+              "构建不少于5000个数字域和物理域对抗样本"
+            ]
+          },
+          {
+            "sourceRow": 25,
+            "cells": [
+              "OOD测试数据集不少于3000个",
+              "当前没有专用OOD数据集",
+              "未覆盖",
+              "构建未知物体、异常场景和分布外边缘案例数据集"
+            ]
+          },
+          {
+            "sourceRow": 26,
+            "cells": [
+              "城市道路、高速公路、港口、矿区典型场景",
+              "当前公开样例主要覆盖一般道路场景",
+              "部分覆盖",
+              "补充并标注港口、矿区及正式高速公路场景"
+            ]
+          },
+          {
+            "sourceRow": 27,
+            "cells": [
+              "集成化平台和可视化界面",
+              "已有CLI、JSON/HTML报告及报告索引",
+              "部分覆盖",
+              "增加完整的用例管理、任务管理和可视化操作界面"
+            ]
+          },
+          {
+            "sourceRow": 28,
+            "cells": [
+              "面向完整AI决策、控制模型的测试",
+              "已有CARLA前车急刹和切入急刹闭环场景",
+              "部分覆盖",
+              "接入实际被测感知—规划—控制系统并扩充场景类型"
+            ]
+          }
+        ],
+        "range": "A1:D28"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "id": "REPORT-MUDS1JGR-L2FYO",
+      "groupId": "REPORT-MUDS1JGR-L2FYO",
+      "version": 1,
+      "previousId": null,
+      "title": "道路目标检测 · 完整技术测试报告",
+      "kind": "formal",
+      "template": {
+        "name": "技术测试报告",
+        "id": "TEMPLATE-DEMO-TECH",
+        "version": "v1"
+      },
+      "formats": [
+        "PDF",
+        "DOCX"
+      ],
+      "range": [
+        "c1",
+        "c2"
+      ],
+      "source": {
+        "config": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-001",
+          "taskName": "目标检测准确性与鲁棒性验证",
+          "projectId": "PRJ-DEMO-001",
+          "projectName": "道路感知模型验证",
+          "owner": "测试负责人 A",
+          "type": "combined",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 8,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-08T03:00:00.000Z",
+          "runId": "RUN-DEMO-000",
+          "configId": "SNAP-DEMO-000"
+        },
+        "runState": "SUCCEEDED",
+        "complete": true,
+        "units": [
+          {
+            "id": 1,
+            "caseId": "c1",
+            "caseName": "基础准确性验证",
+            "method": "baseline",
+            "label": "原始输入",
+            "parameter": null,
+            "parameterText": "无扰动",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-BASE-v1",
+            "m": 0.75,
+            "decay": null,
+            "done": true,
+            "processed": 100,
+            "value": 0.8,
+            "actualDecay": null,
+            "verdict": "通过"
+          },
+          {
+            "id": 2,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "baseline",
+            "label": "原始基线",
+            "parameter": null,
+            "parameterText": "无扰动",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.8,
+            "actualDecay": null,
+            "verdict": "通过"
+          },
+          {
+            "id": 3,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L1",
+            "parameter": 0.02,
+            "parameterText": "σ = 0.02",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.76,
+            "actualDecay": 5,
+            "verdict": "通过"
+          },
+          {
+            "id": 4,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L2",
+            "parameter": 0.05,
+            "parameterText": "σ = 0.05",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.72,
+            "actualDecay": 10,
+            "verdict": "通过"
+          },
+          {
+            "id": 5,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L3",
+            "parameter": 0.08,
+            "parameterText": "σ = 0.08",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.64,
+            "actualDecay": 20,
+            "verdict": "未通过"
+          },
+          {
+            "id": 6,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L1",
+            "parameter": 0.9,
+            "parameterText": "系数 = 0.9",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.78,
+            "actualDecay": 2.5,
+            "verdict": "通过"
+          },
+          {
+            "id": 7,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L2",
+            "parameter": 0.7,
+            "parameterText": "系数 = 0.7",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.74,
+            "actualDecay": 7.5,
+            "verdict": "通过"
+          },
+          {
+            "id": 8,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L3",
+            "parameter": 0.5,
+            "parameterText": "系数 = 0.5",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.68,
+            "actualDecay": 15,
+            "verdict": "未通过"
+          }
+        ],
+        "reviews": {
+          "c1": [
+            {
+              "revision": 1,
+              "verdict": "通过",
+              "note": "认可演示自动判定。",
+              "mode": "agree",
+              "author": "测试负责人 A",
+              "self": true,
+              "files": [],
+              "at": "2026-09-23T07:24:01.611Z"
+            }
+          ],
+          "c2": [
+            {
+              "revision": 1,
+              "verdict": "未通过",
+              "note": "认可演示自动判定。",
+              "mode": "agree",
+              "author": "测试负责人 A",
+              "self": true,
+              "files": [],
+              "at": "2026-09-23T07:24:01.611Z"
+            }
+          ]
+        },
+        "comments": {
+          "c1": [],
+          "c2": []
+        },
+        "evidenceComplete": true,
+        "sealed": true,
+        "resultId": "RESULT-DEMO-000",
+        "technical": "未通过",
+        "capturedAt": "2026-09-23T07:24:01.610Z"
+      },
+      "author": "测试负责人 A",
+      "createdAt": "2026-09-23T07:24:01.611Z",
+      "state": "READY",
+      "fileState": "AVAILABLE",
+      "sourceAvailable": true,
+      "attempts": [
+        {
+          "id": "ATTEMPT-MUDS1JGR-5VTVW",
+          "at": "2026-09-23T07:24:01.611Z",
+          "state": "READY",
+          "message": "初始演示报告，按当前来源记录冻结"
+        }
+      ],
+      "seedDemo": true
+    },
+    {
+      "id": "REPORT-MUDS1JGS-RHZ0Q",
+      "groupId": "REPORT-MUDS1JGS-RHZ0Q",
+      "version": 1,
+      "previousId": null,
+      "title": "原始图像检测精度回归 · 内部评估报告",
+      "kind": "formal",
+      "template": {
+        "name": "内部评估报告",
+        "id": "TEMPLATE-DEMO-INTERNAL",
+        "version": "v1"
+      },
+      "formats": [
+        "PDF",
+        "DOCX"
+      ],
+      "range": [
+        "c1"
+      ],
+      "source": {
+        "config": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-003",
+          "taskName": "原始图像检测精度回归",
+          "projectId": "PRJ-DEMO-003",
+          "projectName": "原始图像精度回归",
+          "owner": "算法工程师 C",
+          "type": "accuracy",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "ruleSources": {
+            "common": {},
+            "overrides": {},
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:44:00.000Z",
+          "runId": "RUN-DEMO-003",
+          "configId": "SNAP-DEMO-003"
+        },
+        "runState": "SUCCEEDED",
+        "complete": true,
+        "units": [
+          {
+            "id": 1,
+            "caseId": "c1",
+            "caseName": "基础准确性验证",
+            "method": "baseline",
+            "label": "原始输入",
+            "parameter": null,
+            "parameterText": "无扰动",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-BASE-v1",
+            "m": 0.75,
+            "decay": null,
+            "done": true,
+            "processed": 100,
+            "value": 0.8,
+            "actualDecay": null,
+            "verdict": "通过"
+          }
+        ],
+        "reviews": {
+          "c1": [
+            {
+              "revision": 1,
+              "verdict": "通过",
+              "note": "认可演示自动判定。",
+              "mode": "agree",
+              "author": "测试负责人 A",
+              "self": true,
+              "files": [],
+              "at": "2026-09-23T07:24:01.612Z"
+            }
+          ]
+        },
+        "comments": {
+          "c1": []
+        },
+        "evidenceComplete": true,
+        "sealed": true,
+        "resultId": "RESULT-DEMO-003",
+        "technical": "通过",
+        "capturedAt": "2026-09-23T07:24:01.612Z"
+      },
+      "author": "测试负责人 A",
+      "createdAt": "2026-09-23T07:24:01.612Z",
+      "state": "READY",
+      "fileState": "AVAILABLE",
+      "sourceAvailable": true,
+      "attempts": [
+        {
+          "id": "ATTEMPT-MUDS1JGS-TTE9H",
+          "at": "2026-09-23T07:24:01.612Z",
+          "state": "READY",
+          "message": "初始演示报告，按当前来源记录冻结"
+        }
+      ],
+      "seedDemo": true
+    },
+    {
+      "id": "REPORT-MUDS1JGS-HOBP0",
+      "groupId": "REPORT-MUDS1JGS-HOBP0",
+      "version": 1,
+      "previousId": null,
+      "title": "道路图像噪声与亮度验证 · 运行诊断材料",
+      "kind": "diagnostic",
+      "template": {
+        "name": "技术测试报告",
+        "id": "TEMPLATE-DEMO-TECH",
+        "version": "v1"
+      },
+      "formats": [
+        "PDF",
+        "DOCX"
+      ],
+      "range": [
+        "c1",
+        "c2"
+      ],
+      "source": {
+        "config": {
+          "schema": "reggauge-task-snapshot-v1",
+          "demo": true,
+          "taskId": "TASK-DEMO-001",
+          "taskName": "目标检测准确性与鲁棒性验证",
+          "projectId": "PRJ-DEMO-001",
+          "projectName": "道路感知模型验证",
+          "owner": "测试负责人 A",
+          "type": "combined",
+          "priority": "normal",
+          "schedule": null,
+          "notes": "",
+          "modelVersion": "MODELVER-DEMO-001",
+          "modelName": "道路目标检测模型",
+          "modelLabel": "v1.0",
+          "adapter": "ADP-DEMO-001 / r1",
+          "environment": "ENV-DEMO-001",
+          "execution": "container-offline",
+          "data": {
+            "id": "DATA-DEMO-001",
+            "name": "道路图像集",
+            "version": "v1",
+            "source": "existing",
+            "total": 100,
+            "selected": 100,
+            "start": 1,
+            "end": 100,
+            "excluded": 0,
+            "reason": "",
+            "annotation": "ANN-DEMO-001 / v1"
+          },
+          "cases": [
+            {
+              "id": "c1",
+              "code": "CASE-DEMO-001",
+              "name": "基础准确性验证",
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": "c2",
+              "code": "CASE-DEMO-002",
+              "name": "噪声与亮度鲁棒性验证",
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "ruleSources": {
+            "common": {
+              "m": null,
+              "decay": null,
+              "reason": ""
+            },
+            "overrides": {
+              "c2": {
+                "m": null,
+                "decay": null,
+                "reason": ""
+              }
+            },
+            "history": []
+          },
+          "seed": 42,
+          "repeat": 1,
+          "units": [
+            {
+              "id": 1,
+              "caseId": "c1",
+              "caseName": "基础准确性验证",
+              "method": "baseline",
+              "label": "原始输入",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-BASE-v1",
+              "m": 0.75,
+              "decay": null
+            },
+            {
+              "id": 2,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "baseline",
+              "label": "原始基线",
+              "parameter": null,
+              "parameterText": "无扰动",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 3,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L1",
+              "parameter": 0.02,
+              "parameterText": "σ = 0.02",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 4,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L2",
+              "parameter": 0.05,
+              "parameterText": "σ = 0.05",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 5,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "noise",
+              "label": "高斯噪声 · L3",
+              "parameter": 0.08,
+              "parameterText": "σ = 0.08",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 6,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L1",
+              "parameter": 0.9,
+              "parameterText": "系数 = 0.9",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 7,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L2",
+              "parameter": 0.7,
+              "parameterText": "系数 = 0.7",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            },
+            {
+              "id": 8,
+              "caseId": "c2",
+              "caseName": "噪声与亮度鲁棒性验证",
+              "method": "brightness",
+              "label": "亮度降低 · L3",
+              "parameter": 0.5,
+              "parameterText": "系数 = 0.5",
+              "repeat": 1,
+              "n": 100,
+              "rule": "RULE-DEMO-ROB-v1",
+              "m": 0.7,
+              "decay": 15
+            }
+          ],
+          "role": "lead",
+          "createdAt": "2026-09-09T03:56:00.000Z",
+          "runId": "RUN-DEMO-001",
+          "configId": "SNAP-DEMO-001"
+        },
+        "runState": "SUCCEEDED",
+        "complete": true,
+        "units": [
+          {
+            "id": 1,
+            "caseId": "c1",
+            "caseName": "基础准确性验证",
+            "method": "baseline",
+            "label": "原始输入",
+            "parameter": null,
+            "parameterText": "无扰动",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-BASE-v1",
+            "m": 0.75,
+            "decay": null,
+            "done": true,
+            "processed": 100,
+            "value": 0.8,
+            "actualDecay": null,
+            "verdict": "通过"
+          },
+          {
+            "id": 2,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "baseline",
+            "label": "原始基线",
+            "parameter": null,
+            "parameterText": "无扰动",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.8,
+            "actualDecay": null,
+            "verdict": "通过"
+          },
+          {
+            "id": 3,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L1",
+            "parameter": 0.02,
+            "parameterText": "σ = 0.02",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.76,
+            "actualDecay": 5,
+            "verdict": "通过"
+          },
+          {
+            "id": 4,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L2",
+            "parameter": 0.05,
+            "parameterText": "σ = 0.05",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.72,
+            "actualDecay": 10,
+            "verdict": "通过"
+          },
+          {
+            "id": 5,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "noise",
+            "label": "高斯噪声 · L3",
+            "parameter": 0.08,
+            "parameterText": "σ = 0.08",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.64,
+            "actualDecay": 20,
+            "verdict": "未通过"
+          },
+          {
+            "id": 6,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L1",
+            "parameter": 0.9,
+            "parameterText": "系数 = 0.9",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.78,
+            "actualDecay": 2.5,
+            "verdict": "通过"
+          },
+          {
+            "id": 7,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L2",
+            "parameter": 0.7,
+            "parameterText": "系数 = 0.7",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.74,
+            "actualDecay": 7.5,
+            "verdict": "通过"
+          },
+          {
+            "id": 8,
+            "caseId": "c2",
+            "caseName": "噪声与亮度鲁棒性验证",
+            "method": "brightness",
+            "label": "亮度降低 · L3",
+            "parameter": 0.5,
+            "parameterText": "系数 = 0.5",
+            "repeat": 1,
+            "n": 100,
+            "rule": "RULE-DEMO-ROB-v1",
+            "m": 0.7,
+            "decay": 15,
+            "done": true,
+            "processed": 100,
+            "value": 0.68,
+            "actualDecay": 15,
+            "verdict": "未通过"
+          }
+        ],
+        "reviews": {
+          "c1": [],
+          "c2": []
+        },
+        "comments": {
+          "c1": [],
+          "c2": []
+        },
+        "evidenceComplete": true,
+        "sealed": false,
+        "resultId": "RESULT-DEMO-001",
+        "technical": "未通过",
+        "capturedAt": "2026-09-23T07:24:01.612Z"
+      },
+      "author": "测试负责人 A",
+      "createdAt": "2026-09-23T07:24:01.613Z",
+      "state": "READY",
+      "fileState": "AVAILABLE",
+      "sourceAvailable": true,
+      "attempts": [
+        {
+          "id": "ATTEMPT-MUDS1JGT-276VO",
+          "at": "2026-09-23T07:24:01.613Z",
+          "state": "READY",
+          "message": "初始演示报告，按当前来源记录冻结"
+        }
+      ],
+      "seedDemo": true
+    }
+  ],
+  "system": {
+    "roles": [
+      {
+        "id": "admin",
+        "name": "平台管理员",
+        "user": "平台管理员 D",
+        "avatar": "D",
+        "note": "管理用户、资源及授权；业务操作需另授角色。"
+      },
+      {
+        "id": "lead",
+        "name": "测试负责人",
+        "user": "测试负责人 A",
+        "avatar": "A",
+        "note": "负责项目测试、阈值覆盖、最终复核与报告。"
+      },
+      {
+        "id": "engineer",
+        "name": "测试工程师",
+        "user": "测试工程师 B",
+        "avatar": "B",
+        "note": "配置与执行测试，添加结果说明。"
+      },
+      {
+        "id": "knowledge",
+        "name": "知识库管理员",
+        "user": "知识库管理员 E",
+        "avatar": "E",
+        "note": "维护与发布用例、方法和判定规则。"
+      },
+      {
+        "id": "viewer",
+        "name": "查看者",
+        "user": "只读查看者 C",
+        "avatar": "C",
+        "note": "查阅已授权内容，下载权限分别授予。"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "NODE-DEMO-01",
+        "name": "视觉推理节点",
+        "host": "vision-gpu-01",
+        "kind": "GPU",
+        "state": "online",
+        "cpu": 42,
+        "cpuCores": 32,
+        "memory": 68,
+        "memoryTotal": 128,
+        "gpuUsed": 1,
+        "gpuTotal": 2,
+        "gpuModel": "GPU 24 GB × 2（示例）",
+        "slotsUsed": 1,
+        "slotsTotal": 2,
+        "heartbeat": "2026-09-10T02:24:32Z",
+        "runtime": "容器运行时 1.7 / Linux",
+        "agent": "执行代理 v0.3.2",
+        "capabilities": [
+          "图像推理",
+          "准确性",
+          "图像扰动"
+        ],
+        "reason": "采集样例正常，可供容器离线任务使用。",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "check": "已通过必要环境检查（演示）"
+      },
+      {
+        "id": "NODE-DEMO-02",
+        "name": "指标计算节点",
+        "host": "metrics-cpu-02",
+        "kind": "CPU",
+        "state": "online",
+        "cpu": 26,
+        "cpuCores": 16,
+        "memory": 38,
+        "memoryTotal": 64,
+        "gpuUsed": 0,
+        "gpuTotal": 0,
+        "gpuModel": "未配置 GPU",
+        "slotsUsed": 1,
+        "slotsTotal": 4,
+        "heartbeat": "2026-09-10T02:24:29Z",
+        "runtime": "容器运行时 1.7 / Linux",
+        "agent": "执行代理 v0.3.2",
+        "capabilities": [
+          "指标计算",
+          "结果封存",
+          "报告材料"
+        ],
+        "reason": "采集样例正常，仅提供 CPU 计算能力。",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "check": "已通过必要环境检查（演示）"
+      },
+      {
+        "id": "NODE-DEMO-03",
+        "name": "备用推理节点",
+        "host": "vision-gpu-03",
+        "kind": "GPU",
+        "state": "offline",
+        "cpu": null,
+        "cpuCores": 32,
+        "memory": null,
+        "memoryTotal": 128,
+        "gpuUsed": null,
+        "gpuTotal": 2,
+        "gpuModel": "GPU 24 GB × 2（示例）",
+        "slotsUsed": null,
+        "slotsTotal": 2,
+        "heartbeat": "2026-09-10T01:58:10Z",
+        "runtime": "容器运行时 1.7 / Linux",
+        "agent": "执行代理 v0.3.1",
+        "capabilities": [
+          "图像推理",
+          "图像扰动"
+        ],
+        "reason": "心跳已中断；当前负载未知，不计入可用资源。",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "check": "当前无法检查"
+      }
+    ],
+    "users": [
+      {
+        "id": "USER-DEMO-001",
+        "name": "平台管理员 D",
+        "role": "admin",
+        "organization": "示例实验室",
+        "state": "active",
+        "projects": [
+          "all"
+        ],
+        "login": "2026-09-10 09:00",
+        "auth": "平台账号（演示）"
+      },
+      {
+        "id": "USER-DEMO-002",
+        "name": "测试负责人 A",
+        "role": "lead",
+        "organization": "示例实验室",
+        "state": "active",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "login": "2026-09-10 09:12",
+        "auth": "平台账号（演示）"
+      },
+      {
+        "id": "USER-DEMO-003",
+        "name": "测试工程师 B",
+        "role": "engineer",
+        "organization": "示例实验室",
+        "state": "active",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "login": "2026-09-10 09:28",
+        "auth": "平台账号（演示）"
+      },
+      {
+        "id": "USER-DEMO-004",
+        "name": "知识库管理员 E",
+        "role": "knowledge",
+        "organization": "示例实验室",
+        "state": "active",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "login": "2026-09-09 16:40",
+        "auth": "平台账号（演示）"
+      },
+      {
+        "id": "USER-DEMO-005",
+        "name": "只读查看者 C",
+        "role": "viewer",
+        "organization": "示例实验室",
+        "state": "active",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "login": "2026-09-09 15:20",
+        "auth": "平台账号（演示）"
+      }
+    ],
+    "permissions": [
+      [
+        "查看已授权项目",
+        "需另授业务角色",
+        "可用",
+        "可用",
+        "需另授业务角色",
+        "可用"
+      ],
+      [
+        "模型适配与任务执行",
+        "需另授业务角色",
+        "按授权可用",
+        "按授权可用",
+        "需另授业务角色",
+        "不可用"
+      ],
+      [
+        "任务阈值覆盖",
+        "需另授业务角色",
+        "允许项可改",
+        "只读",
+        "维护源规则",
+        "只读"
+      ],
+      [
+        "最终结果复核",
+        "需另授负责人角色",
+        "可用",
+        "不可用",
+        "需另授负责人角色",
+        "不可用"
+      ],
+      [
+        "用例与规则发布",
+        "需另授知识库角色",
+        "提交修订说明",
+        "不可用",
+        "可用",
+        "不可用"
+      ],
+      [
+        "系统资源与授权",
+        "可管理",
+        "业务摘要",
+        "业务摘要",
+        "业务摘要",
+        "授权摘要"
+      ],
+      [
+        "用户与操作日志",
+        "可查看",
+        "可查看",
+        "可查看",
+        "可查看",
+        "可查看"
+      ],
+      [
+        "报告 / 原始证据下载",
+        "分别授权",
+        "分别授权",
+        "分别授权",
+        "分别授权",
+        "分别授权"
+      ]
+    ],
+    "storages": [
+      {
+        "id": "STORAGE-DEMO-01",
+        "name": "测试输入库",
+        "alias": "test-inputs",
+        "kind": "对象存储",
+        "state": "online",
+        "used": 1.2,
+        "total": 4,
+        "access": "读取输入",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "purpose": "图像、标注及版本清单",
+        "checked": "2026-09-10 10:20",
+        "detail": "按项目授权选择数据版本；引用对象不暴露底层凭据。"
+      },
+      {
+        "id": "STORAGE-DEMO-02",
+        "name": "结果与证据库",
+        "alias": "result-evidence",
+        "kind": "对象存储",
+        "state": "online",
+        "used": 2.6,
+        "total": 4,
+        "access": "结果写入 / 授权读取",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "purpose": "指标、快照、日志及报告材料",
+        "checked": "2026-09-10 10:20",
+        "detail": "报告查看、报告下载与原始证据下载分别授权。"
+      },
+      {
+        "id": "STORAGE-DEMO-03",
+        "name": "历史归档库",
+        "alias": "archive",
+        "kind": "归档存储",
+        "state": "error",
+        "used": null,
+        "total": 8,
+        "access": "授权读取",
+        "projects": [
+          "PRJ-DEMO-001"
+        ],
+        "purpose": "归档结果与历史版本",
+        "checked": "2026-09-10 09:55",
+        "detail": "连接检查失败；容量使用情况未知，请联系管理员核查连接。"
+      }
+    ],
+    "adapters": [
+      {
+        "id": "PLUGIN-DEMO-01",
+        "name": "容器推理适配器",
+        "type": "模型框架",
+        "version": "1.0.0",
+        "state": "enabled",
+        "capability": "镜像摘要、输入清单与标准化输出",
+        "scope": "容器离线 / 目标检测",
+        "note": "平台执行插件。模型输入输出映射仍由各模型的契约修订单独保存。"
+      },
+      {
+        "id": "PLUGIN-DEMO-02",
+        "name": "图像与标注读取器",
+        "type": "数据格式",
+        "version": "1.0.0",
+        "state": "enabled",
+        "capability": "图像清单与目标检测标注",
+        "scope": "离线图像 / 标注版本",
+        "note": "执行前需核对样本 ID、标注覆盖和类别映射。"
+      },
+      {
+        "id": "PLUGIN-DEMO-03",
+        "name": "目标检测指标计算",
+        "type": "指标计算",
+        "version": "1.0.0",
+        "state": "enabled",
+        "capability": "mAP、Precision、Recall",
+        "scope": "标准化目标检测输出",
+        "note": "模型的验收阈值由所选规则版本决定。"
+      },
+      {
+        "id": "PLUGIN-DEMO-04",
+        "name": "图像扰动方法包",
+        "type": "扰动方法",
+        "version": "1.1.0",
+        "state": "enabled",
+        "capability": "噪声、亮度；单方法独立执行",
+        "scope": "准确性与鲁棒性测试",
+        "note": "此处只展示平台方法包版本；任务使用参数在任务快照中留存。"
+      },
+      {
+        "id": "PLUGIN-DEMO-05",
+        "name": "CARLA 开环连接器",
+        "type": "仿真平台",
+        "version": "待确认",
+        "state": "pending",
+        "capability": "能力登记占位",
+        "scope": "尚未接入实际仿真服务",
+        "note": "仅示意后续适配能力；不得视为当前容器原型已支持真实仿真执行。"
+      },
+      {
+        "id": "PLUGIN-DEMO-06",
+        "name": "技术报告模板",
+        "type": "报告模板",
+        "version": "v1",
+        "state": "enabled",
+        "capability": "八章技术测试报告",
+        "scope": "结果快照 / 复核版本",
+        "note": "原型生成本机 HTML；正式 PDF / DOCX 服务未接入。"
+      },
+      {
+        "id": "PLUGIN-DEMO-07",
+        "name": "旧版图像扰动方法包",
+        "type": "扰动方法",
+        "version": "1.0.0",
+        "state": "disabled",
+        "capability": "历史版本查阅",
+        "scope": "禁止新任务引用",
+        "note": "停用不改写历史任务所引用的版本。"
+      }
+    ],
+    "logs": [
+      {
+        "id": "AUDIT-DEMO-0001",
+        "at": "2026-09-12T03:26:18Z",
+        "actor": "lead",
+        "action": "项目配置保存",
+        "object": "道路感知模型验证",
+        "objectId": "PRJ-DEMO-001",
+        "result": "success",
+        "reason": "项目名称、成员和测试类型已按当前草稿保存。",
+        "before": "项目草稿",
+        "after": "项目配置已保存",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0001"
+      },
+      {
+        "id": "AUDIT-DEMO-0002",
+        "at": "2026-09-12T03:23:41Z",
+        "actor": "engineer",
+        "action": "用例配置保存",
+        "object": "基础准确性验证",
+        "objectId": "CASE-DEMO-001",
+        "result": "success",
+        "reason": "已固定样本范围、真值标注和规则版本，用于本项目后续运行。",
+        "before": "待配置",
+        "after": "待执行",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0002"
+      },
+      {
+        "id": "AUDIT-DEMO-0003",
+        "at": "2026-09-12T03:20:05Z",
+        "actor": "engineer",
+        "action": "运行启动",
+        "object": "模型推理",
+        "objectId": "RUN-DEMO-005",
+        "result": "success",
+        "reason": "输入、模型版本和契约修订已冻结，按当前运行快照开始执行。",
+        "before": "排队中",
+        "after": "执行中",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0003"
+      },
+      {
+        "id": "AUDIT-DEMO-0004",
+        "at": "2026-09-12T03:16:32Z",
+        "actor": "lead",
+        "action": "报告生成",
+        "object": "原始图像检测精度回归 · 内部评估报告",
+        "objectId": "REPORT-DEMO-003",
+        "result": "success",
+        "reason": "报告已按来源运行、复核记录和模板版本生成预览。",
+        "before": "等待生成",
+        "after": "预览就绪",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0004"
+      },
+      {
+        "id": "AUDIT-DEMO-0005",
+        "at": "2026-09-12T03:12:47Z",
+        "actor": "knowledge",
+        "action": "用例关联",
+        "object": "道路图像噪声与亮度验证",
+        "objectId": "CASE-DEMO-002",
+        "result": "success",
+        "reason": "已关联项目内可执行用例版本，未修改知识库原始用例。",
+        "before": "未关联",
+        "after": "已关联 v1",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0005"
+      },
+      {
+        "id": "AUDIT-DEMO-0006",
+        "at": "2026-09-12T03:08:19Z",
+        "actor": "lead",
+        "action": "结果复核",
+        "object": "基础准确性验证",
+        "objectId": "RESULT-DEMO-003",
+        "result": "success",
+        "reason": "已确认自动判定与复核说明，保留复核版本。",
+        "before": "待复核",
+        "after": "已复核 r1",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0006"
+      },
+      {
+        "id": "AUDIT-DEMO-0007",
+        "at": "2026-09-10T02:24:10Z",
+        "actor": "lead",
+        "action": "报告生成",
+        "object": "技术测试报告",
+        "objectId": "REPORT-DEMO-001",
+        "result": "success",
+        "reason": "生成请求已完成，保留来源快照。",
+        "before": "生成中",
+        "after": "预览就绪",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0007"
+      },
+      {
+        "id": "AUDIT-DEMO-0008",
+        "at": "2026-09-10T02:18:43Z",
+        "actor": "lead",
+        "action": "结果复核",
+        "object": "噪声与亮度鲁棒性验证",
+        "objectId": "RESULT-DEMO-001",
+        "result": "success",
+        "reason": "认可自动判定并填写复核依据。",
+        "before": "待复核",
+        "after": "已复核 r1",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0008"
+      },
+      {
+        "id": "AUDIT-DEMO-0009",
+        "at": "2026-09-10T02:13:02Z",
+        "actor": "engineer",
+        "action": "任务控制",
+        "object": "目标检测组合测试",
+        "objectId": "RUN-DEMO-001",
+        "result": "success",
+        "reason": "暂停回执已确认，已完成单元保留。",
+        "before": "执行中",
+        "after": "已暂停",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0009"
+      },
+      {
+        "id": "AUDIT-DEMO-0010",
+        "at": "2026-09-10T02:12:51Z",
+        "actor": "engineer",
+        "action": "任务控制",
+        "object": "目标检测组合测试",
+        "objectId": "RUN-DEMO-001",
+        "result": "unknown",
+        "reason": "指令已发出但回执待确认，后续应查询原请求。",
+        "before": "执行中",
+        "after": "待确认",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0010"
+      },
+      {
+        "id": "AUDIT-DEMO-0011",
+        "at": "2026-09-10T02:05:36Z",
+        "actor": "viewer",
+        "action": "报告导出",
+        "object": "技术测试报告",
+        "objectId": "REPORT-DEMO-001",
+        "result": "denied",
+        "reason": "未获报告下载授权，本次未导出文件。",
+        "before": "只读查看",
+        "after": "导出被拒绝",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0011"
+      },
+      {
+        "id": "AUDIT-DEMO-0012",
+        "at": "2026-09-10T01:58:10Z",
+        "actor": "admin",
+        "action": "资源检查",
+        "object": "备用推理节点",
+        "objectId": "NODE-DEMO-03",
+        "result": "failure",
+        "reason": "样例心跳中断，无法取得当前负载。",
+        "before": "在线",
+        "after": "离线",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0012"
+      },
+      {
+        "id": "AUDIT-DEMO-0013",
+        "at": "2026-09-10T01:55:20Z",
+        "actor": "admin",
+        "action": "存储检查",
+        "object": "历史归档库",
+        "objectId": "STORAGE-DEMO-03",
+        "result": "failure",
+        "reason": "连接检查失败，容量数据未更新。",
+        "before": "待检查",
+        "after": "连接异常",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0013"
+      },
+      {
+        "id": "AUDIT-DEMO-0014",
+        "at": "2026-09-10T01:48:11Z",
+        "actor": "admin",
+        "action": "权限变更",
+        "object": "测试输入库授权",
+        "objectId": "STORAGE-DEMO-01",
+        "result": "success",
+        "reason": "登记项目授权范围，未向界面返回连接凭据。",
+        "before": "未授权",
+        "after": "项目读取",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0014"
+      },
+      {
+        "id": "AUDIT-DEMO-0015",
+        "at": "2026-09-10T01:40:26Z",
+        "actor": "knowledge",
+        "action": "用例发布",
+        "object": "基础准确性演示用例",
+        "objectId": "CASE-ACC-001",
+        "result": "success",
+        "reason": "同一管理员编写、评审和发布，分别留痕。",
+        "before": "待发布",
+        "after": "已发布 v2",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0015"
+      },
+      {
+        "id": "AUDIT-DEMO-0016",
+        "at": "2026-09-10T01:32:08Z",
+        "actor": "engineer",
+        "action": "配置变更",
+        "object": "道路目标检测模型",
+        "objectId": "MODELVER-DEMO-001",
+        "result": "success",
+        "reason": "冻结适配配置修订，后续检查使用固定配置。",
+        "before": "修订草稿",
+        "after": "已冻结 r1",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0016"
+      },
+      {
+        "id": "AUDIT-DEMO-0017",
+        "at": "2026-09-10T01:28:15Z",
+        "actor": "engineer",
+        "action": "登录",
+        "object": "平台账号",
+        "objectId": "USER-DEMO-003",
+        "result": "success",
+        "reason": "平台账号认证完成（示例）。",
+        "before": "未登录",
+        "after": "已登录",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0017"
+      },
+      {
+        "id": "AUDIT-DEMO-0018",
+        "at": "2026-09-09T08:42:38Z",
+        "actor": "admin",
+        "action": "权限变更",
+        "object": "原始证据下载",
+        "objectId": "USER-DEMO-005",
+        "result": "success",
+        "reason": "未授予原始证据下载；报告查看与下载分别配置。",
+        "before": "报告只读",
+        "after": "报告只读",
+        "project": "PRJ-DEMO-001",
+        "request": "REQ-SYS-DEMO-0018"
+      }
+    ]
+  },
+  "audit": []
+}

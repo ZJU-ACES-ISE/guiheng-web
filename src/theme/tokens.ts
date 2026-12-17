@@ -1,0 +1,4 @@
+export const tokens = {
+  colorPrimary: '#0668EE', colorPrimaryHover: '#0B75FF', colorPrimaryActive: '#0454C8', colorBgLayout: '#EFEFEF', colorBgCard: '#FFFFFF', colorTextPrimary: '#191B1F', colorTextSecondary: '#555B63', colorTextTertiary: '#636C78', colorBorder: '#E0E1E4', colorSuccess: '#16805A', colorWarning: '#D97706', colorError: '#C93636', colorChartLight: '#D6E0FF', colorChartAccent: '#F4556B', radiusCard: 28, radiusControl: 10, radiusPill: 999, shadowCard: '0 2px 4px rgba(25,27,31,.04), 0 14px 32px rgba(25,27,31,.07)', shadowFloat:'0 8px 24px rgba(25,27,31,.14)', fontFamily:"'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif", fontMono:"'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace",
+} as const
+export type Tokens = typeof tokens
